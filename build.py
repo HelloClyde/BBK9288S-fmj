@@ -1,4 +1,4 @@
-"""Build the landscape adapter and package a local 9288T KF2 input for TSW600."""
+"""Build the landscape adapter and package a local 9288T KF2 input for V600."""
 
 import argparse
 from hashlib import sha256
