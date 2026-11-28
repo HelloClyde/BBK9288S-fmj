@@ -1,0 +1,80 @@
+#include "src/adapter.h"
+#include "src/native_9288t.h"
+
+T_GUI_RelocationTable *firmware;
+T_GUI_WndProc game_proc;
+T_GUI_HWND game_window;
+static T_GUI_RelocationTable game_gui;
+
+static void read_game_clock(unsigned char *hour, unsigned char *minute,
+                            unsigned char *second, unsigned short *year,
+                            unsigned short *month, unsigned short *day)
+{
+    TimeInfo time;
+    DateInfo date;
+    firmware->GetCurrDateTime(&time, &date);
+    *hour = time.hour;
+    *minute = time.minute;
+    *second = time.second;
+    *year = date.year;
+    *month = date.month;
+    *day = date.day;
+}
+
+static void unavailable_9288t_service(void) {}
+
+static T_GUI_HWND create_game_window(T_GUI_pMainWinCreate window)
+{
+    game_proc = window->MainWindowProc;
+    window->MainWindowProc = window_proc;
+    window->dwExStyle |= WS_EX_TOPMOST;
+    window->rx = HEIGHT;
+    window->by = WIDTH;
+    game_window = firmware->CreateMainWindow(window);
+    if (game_window && game_window != BB9288_HWND_INVALID) {
+        firmware->ShowStatusBarAndDesktop(FALSE, FALSE);
+        firmware->ShowWindow(game_window, SW_SHOWNORMAL);
+        firmware->SetActiveWindow(game_window);
+        firmware->SetFocus(game_window);
+        firmware->EnableKeyBoard();
+    }
+    return game_window;
+}
+
+static T_BOOL destroy_game_window(T_GUI_HWND window)
+{
+    if (window == game_window)
+        close_display();
+    return firmware->DestroyMainWindow(window);
+}
+
+__attribute__((section(".entry"), used))
+long start_landscape(void)
+{
+    firmware = native_gui_table;
+    if (!firmware || (unsigned int)firmware->SysBltFrame != 0x0203b9d4u)
+        return -1;
+
+    const unsigned int *source = (const unsigned int *)firmware;
+    unsigned int *destination = (unsigned int *)&game_gui;
+    for (unsigned int i = 0; i < sizeof(game_gui) / sizeof(*destination); ++i)
+        destination[i] = source[i];
+
+    game_gui.CreateMainWindow = create_game_window;
+    game_gui.DestroyMainWindow = destroy_game_window;
+    game_gui.GetMessage = get_game_message;
+    install_display_hooks(&game_gui);
+
+    destination[NATIVE_GUI_CLOCK / 4] = (unsigned int)read_game_clock;
+    destination[NATIVE_GUI_SERVICE_64C / 4] = (unsigned int)unavailable_9288t_service;
+    destination[NATIVE_GUI_SERVICE_694 / 4] = (unsigned int)unavailable_9288t_service;
+    destination[NATIVE_GUI_SERVICE_698 / 4] = (unsigned int)unavailable_9288t_service;
+    destination[NATIVE_GUI_SERVICE_6F4 / 4] = (unsigned int)unavailable_9288t_service;
+    destination[NATIVE_GUI_SERVICE_6F8 / 4] = (unsigned int)unavailable_9288t_service;
+    native_gui_table = &game_gui;
+    long result = native_main();
+    if (game_window && game_window != BB9288_HWND_INVALID)
+        firmware->ShowStatusBarAndDesktop(TRUE, TRUE);
+    native_gui_table = firmware;
+    return result;
+}

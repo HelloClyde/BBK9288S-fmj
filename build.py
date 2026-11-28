@@ -1,0 +1,173 @@
+"""Build the landscape adapter and package a local 9288T KF2 input for TSW600."""
+
+import argparse
+from hashlib import sha256
+from pathlib import Path
+import struct
+import subprocess
+import tempfile
+
+
+ROOT = Path(__file__).resolve().parent
+SOURCE_SHA256 = "0487c9a0ddcca4f383d020f662039c79393426c19d59744133e772eaaa5900e0"
+ORIGINAL_CODE = 0x248
+ORIGINAL_LIBRARY = 0x18514
+ADAPTER_OFFSET = 0x19000
+GAME_BASE = 0x02700000
+INPUT_PATCHES = {
+    "get_map_message": (0xE43C,),
+    "walk_map_step": (0xE4E0,),
+    "start_touch_battle": (0xEFAA, 0x11850),
+    "select_battle_command": (0x0338,),
+    "select_battle_target": (0x0912, 0x0B12, 0x0DC8, 0x0E14, 0x13C8),
+    "select_battle_spell": (0x09B8,),
+    "select_battle_item": (0x8336,),
+    "get_spell_message": (0x7C4E,),
+    "get_item_message": (0xA4E8,),
+    "get_page_message": (0x75DA, 0x89AA, 0x946A),
+    "get_description_message": (0x6A38,),
+    "get_spell_target_message": (0x9894,),
+    "capture_description": (0x6DB8, 0x6EF4, 0x7BFE, 0x97A6, 0xA4D4),
+    "get_touch_menu_message": (0x80B8, 0xC58E, 0xC7AE),
+    "select_touch_menu": (0x0B94, 0x1280, 0x8C04, 0x8C4E, 0x8C8C, 0x8CCA,
+                          0x8D0A, 0x8F92, 0x131D4),
+    "select_title_menu": (0xC41C,),
+    "select_save_slot": (0xC8DC, 0xC9AA),
+}
+TARGET_CODE = 0x310
+NAME = "伏魔记"
+SOURCES = (
+    "landscape.c",
+    "src/display.c",
+    "src/input.c",
+    "src/map.c",
+    "src/menus.c",
+)
+
+
+def build_adapter(sdk, toolchain, facade, work):
+    include = sdk / "Down_Include"
+    if not include.is_dir():
+        raise ValueError(f"SDK headers missing: {include}")
+    if not (facade / "9288s_sdk.h").is_file():
+        raise ValueError(f"BBasic SDK facade missing: {facade / '9288s_sdk.h'}")
+    headers = work / "sdk"
+    for header in include.rglob("*.h"):
+        destination = headers / header.relative_to(include)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(b"".join(
+            line.replace(b"\\", b"/") if line.lstrip().startswith(b"#include") else line
+            for line in header.read_bytes().splitlines(keepends=True)
+        ))
+
+    def run(exe, *args, **kwargs):
+        return subprocess.run([str(toolchain / "bin" / (exe + ".exe")), *map(str, args)],
+                              check=True, **kwargs)
+
+    probe = run("clang", "--target=s1c33-none-elf", "-Os", "-S", "-x", "c", "-", "-o", "-",
+                input="int f(int a, int b, int c, int d) { return d; }", text=True,
+                capture_output=True)
+    if "%r4, %r9" not in probe.stdout:
+        raise ValueError("The S1C33 compiler must use the BBK GNU33 ABI")
+
+    elf = work / "landscape.elf"
+    raw = work / "landscape.bin"
+    objects = []
+    for name in SOURCES:
+        source = ROOT / name
+        obj = work / source.with_suffix(".o").name
+        run("clang", "--target=s1c33-none-elf", "-DDL_DOWN", "-ffreestanding", "-fno-builtin",
+            "-fno-strict-aliasing", "-fno-jump-tables", "-Os", "-Wall", "-Wextra",
+            "-Wno-nonportable-include-path", "-I", headers, "-I", facade,
+            "-c", source, "-o", obj)
+        objects.append(obj)
+    run("ld.lld", "-T", ROOT / "landscape.ld", *objects, "-o", elf)
+    symbols = {}
+    report = run("llvm-readelf", "--symbols", "--wide", elf, text=True, capture_output=True)
+    for line in report.stdout.splitlines():
+        fields = line.split()
+        if len(fields) >= 8 and fields[3] == "FUNC" and fields[-1] in INPUT_PATCHES:
+            symbols[fields[-1]] = int(fields[1], 16) - GAME_BASE
+    if symbols.keys() != INPUT_PATCHES.keys():
+        raise ValueError(f"Adapter symbols missing: {INPUT_PATCHES.keys() - symbols.keys()}")
+    run("llvm-objcopy", "-O", "binary", elf, raw)
+    return raw.read_bytes(), symbols
+
+
+def patch_call(code, offset, target, opcode):
+    displacement = target - (offset + 4)
+    struct.pack_into("<3H", code, offset, 0xC000,
+                     0xC000 | (displacement >> 9), opcode | ((displacement >> 1) & 0xFF))
+
+
+def patch_executable(source, adapter, symbols):
+    if sha256(source).hexdigest() != SOURCE_SHA256:
+        raise ValueError("Unsupported original executable SHA-256")
+
+    # The third startup call runs the original game after its CRT setup.
+    # Redirect that call to the adapter, which delegates to the same entry.
+    code = bytearray(source[ORIGINAL_CODE:ORIGINAL_LIBRARY])
+    patch_call(code, 0x0C, ADAPTER_OFFSET, 0x1C00)
+    for name, calls in INPUT_PATCHES.items():
+        for offset in calls:
+            opcode = struct.unpack_from("<H", code, offset)[0] & 0xFF00
+            if opcode not in (0x1C00, 0x1D00):
+                raise ValueError(f"Expected a call instruction at {offset:#x}")
+            patch_call(code, offset - 4, symbols[name], opcode)
+    # The 9288T dictionary service at 0x98 is a startup readiness check.
+    # This slot is absent on the target; the game has no further dependency on it.
+    struct.pack_into("<H", code, 0xBBDC, 0x6C14)  # ld.w %r4, 1
+    # The 600 get_free expects the numeric drive index 0 for A:.
+    struct.pack_into("<H", code, 0xC914, 0x6C06)  # ld.w %r6, 0
+    code.extend(bytes(ADAPTER_OFFSET - len(code)))
+    code.extend(adapter)
+
+    # The D300 loader reads only the linked program. The game opens its own
+    # file and locates the unchanged LIB trailer from the end of the file.
+    header = bytearray(TARGET_CODE)
+    code_end = TARGET_CODE + len(code)
+    library = source[ORIGINAL_LIBRARY:-4] + struct.pack("<I", code_end)
+    struct.pack_into("<4sII", header, 0, b"D300", 0x80, code_end + len(library))
+    header[0x0C:0x10] = "游戏".encode("gbk")
+    struct.pack_into("<III", header, 0x14, 0x100, 0, 1)
+    header[0x20:0x2D] = "OS版本太低1".encode("gbk").ljust(13, b"\0")
+    struct.pack_into("<II", header, 0x50, 0xD500, 0x100)
+    struct.pack_into("<4s9I", header, 0x80, b"EXE\0", 0x80, 0x100, 0x210, 0, 0,
+                     TARGET_CODE, len(code), code_end, 0)
+    title = NAME.encode("gbk")
+    header[0xB0:0xB0 + len(title)] = title
+    struct.pack_into("<8H", header, 0x100, 16, 16, 0x200, 0, 32, 64, 0x200, 0)
+    header[0x110:0x210] = source[0x3C:0x13C]
+    header[0x210:0x310] = header[0x110:0x210]
+    return bytes(header + code + library)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("original", type=Path)
+    parser.add_argument("--sdk", type=Path, default=Path("D:/Downloads/app_env_9288s_/app_env_9288s"))
+    parser.add_argument("--toolchain", type=Path, default=ROOT.parent / "_tools/s1c33-9288")
+    parser.add_argument("--facade", type=Path,
+                        default=ROOT.parent / "_reference/BBK9288S-600-BBasic/src",
+                        help="directory containing 9288s_sdk.h")
+    parser.add_argument("-o", "--output", type=Path, default=ROOT / "dist" / (NAME + ".exe"))
+    args = parser.parse_args()
+    try:
+        if args.original.resolve() == args.output.resolve():
+            raise ValueError("Output must differ from the original executable")
+        source = args.original.read_bytes()
+        if sha256(source).hexdigest() != SOURCE_SHA256:
+            raise ValueError("Unsupported original executable SHA-256")
+        with tempfile.TemporaryDirectory(prefix="fumu600-") as work:
+            adapter = build_adapter(args.sdk, args.toolchain, args.facade, Path(work))
+            result = patch_executable(source, *adapter)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_bytes(result)
+        print(f"{args.output.resolve()} ({len(result)} bytes)")
+        print(f"SHA-256 {sha256(result).hexdigest()}")
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"{error}\n")
+
+
+if __name__ == "__main__":
+    main()
