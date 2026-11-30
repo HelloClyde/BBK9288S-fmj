@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-30",
+  "target": "BBK9288S",
+  "repository": "HelloClyde/BBK9288S-fmj",
+  "sdk_repository": "HelloClyde/BBK9288S-sdk",
+  "sdk_commit": "b5101489ac9524f5e75e3ca9115bf69a36861906",
+  "sdk_dependency_lock": {
+    "repository": "HelloClyde/BBK9288S-sdk",
+    "release": "build-deps-20261130",
+    "assets": {
+      "toolchain": {
+        "asset": "s1c33-9288-native-windows-x64.zip",
+        "sha256": "f878214b4c968e82a4a7228720e8a6c33132bc98cf055c55797e2696ec300d78",
+        "bytes": 53737263
+      },
+      "qemu": {
+        "asset": "qemu-9288s-component-windows-x64.zip",
+        "sha256": "1b14fb3e3d22e63661241dc42809547412904d890e035efed4011c99cfd8b8b6",
+        "bytes": 14899491
+      }
+    }
+  },
+  "build": {
+    "recovered_sha256": "54caa3021f6a7b9fd3288d097b9ea804190b5d674220cd30f8a542ae9e4af261",
+    "code_bytes": 470048,
+    "memory_limit_bytes": 1048576,
+    "resource_bytes": 701577,
+    "initialized_data_bytes": 8060,
+    "original_text_bytes": 90960,
+    "original_text_embedded": false,
+    "original_code_range_zeroed": true,
+    "resource_library_identical": true
+  },
+  "executable_bytes": 1172409,
+  "category": "娱乐",
+  "magic": "0x12345678",
+  "display": [
+    240,
+    160
+  ],
+  "native_component": {
+    "executable_sha256": "54caa3021f6a7b9fd3288d097b9ea804190b5d674220cd30f8a542ae9e4af261",
+    "raw_sha256": "b93ba5a0b69a22d4cc78f610dd7cd92e9cb190ee193ba8c9b866feb93022c683",
+    "qemu_sha256": "b6fba0350f667b15147bdd2f7a5c7f17c3b22213abc15f45658d3744c6a8071c",
+    "checks": [
+      "D300 type/magic/payload",
+      "SDK CRT entry at 0x02700000",
+      "entire BSS reset",
+      "SDK and recovered service table initialization",
+      "native CreateMainWindow ABI and 240x160 geometry",
+      "callback binding",
+      "failed-create return path",
+      "R15 and stack preserved",
+      "9288S self-resource filename selected in RAM",
+      "9288S direction/keypad mapping",
+      "native dialog down/up confirmation",
+      "three same-position dialog taps with delivered events",
+      "outside-origin and drag cancellation",
+      "no unknown-call fault"
+    ],
+    "gui_rendering": "not tested",
+    "hardware": "not tested"
+  },
+  "host_test_groups": 113,
+  "host_seconds": 196.708,
+  "handwritten_files_formatted": 165,
+  "production_sources": 86,
+  "host_sources": 78,
+  "original_gui_rendering_verified": false,
+  "hardware_verified": false,
+  "package_sha256": "83b6295157906b9cc8e2b98d9f0ffcab29401621fca262a948e084a316d5e48d",
+  "v600_build": {
+    "sha256": "810c030fcaa4ede9adb2095495edb4334ebc7e0c8b2970ae50ad77003838378f",
+    "bytes": 1172374,
+    "category": "游戏",
+    "magic": "0xD500",
+    "scope": "Build only; historical V600 native GUI tests are tied to their earlier hashes."
+  }
+}

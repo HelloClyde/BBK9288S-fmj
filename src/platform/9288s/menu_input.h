@@ -1,6 +1,6 @@
-#ifndef FUMU_PLATFORM_V600_MENU_INPUT_H
-#define FUMU_PLATFORM_V600_MENU_INPUT_H
-#include "platform/v600/sdk.h"
+#ifndef FUMU_PLATFORM_9288S_MENU_INPUT_H
+#define FUMU_PLATFORM_9288S_MENU_INPUT_H
+#include "platform/9288s/sdk.h"
 
 T_WORD start_touch_battle(T_WORD);
 T_WORD select_touch_menu(T_WORD, T_WORD, T_WORD, T_WORD, const void *, T_WORD, unsigned char *);

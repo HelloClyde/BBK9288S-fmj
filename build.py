@@ -1,4 +1,4 @@
-"""Compile the recovered C game and landscape adapter for V600."""
+"""Build Fumuji with BBK9288S-sdk; --target v600 retains the portrait port."""
 
 import argparse
 from hashlib import sha256
@@ -6,6 +6,8 @@ from pathlib import Path
 import struct
 import subprocess
 import tempfile
+import os
+import json
 from contextlib import nullcontext
 from tools.source_layout import production_sources, INCLUDE_DIRS
 
@@ -35,18 +37,24 @@ INPUT_PATCHES = {
                           0x8D0A, 0x8F92, 0x131D4),
     "select_title_menu": (0xC41C,),
     "select_save_slot": (0xC8DC, 0xC9AA),
+    "get_dialog_message": (0x125A4,),
 }
 TARGET_CODE = 0x310
 NAME = "伏魔记"
 
 
 
-def build_adapter(sdk, toolchain, facade, work, restored=False):
-    include = sdk / "Down_Include"
+def build_adapter(sdk, toolchain, facade, work, restored=False, target='v600'):
+    include = sdk / "vendor/Down_Include"
+    if not include.is_dir():
+        include = sdk / "Down_Include"
     if not include.is_dir():
         raise ValueError(f"SDK headers missing: {include}")
     if not (facade / "9288s_sdk.h").is_file():
-        raise ValueError(f"BBasic SDK facade missing: {facade / '9288s_sdk.h'}")
+        raise ValueError(f"SDK interface header missing: {facade / '9288s_sdk.h'}")
+    manifest = json.loads((toolchain / 'manifest.json').read_text(encoding='utf8'))
+    if manifest.get('abi') != '9288-gnu33-r6-r9-return-r4-reserved-r15':
+        raise ValueError('Use the BBK9288S-sdk native GNU33 ABI toolchain')
     headers = work / "sdk"
     for header in include.rglob("*.h"):
         destination = headers / header.relative_to(include)
@@ -70,6 +78,8 @@ def build_adapter(sdk, toolchain, facade, work, restored=False):
     raw = work / "landscape.bin"
     objects = []
     sources = production_sources(ROOT, legacy=not restored)
+    if restored and target == '9288s':
+        sources.append(sdk / 'runtime/9288s_crt.c')
     if restored:
         generated = sorted((ROOT / 'src/generated/9288t').glob('*.c'))
         # Small translation units keep compiler memory and optimization time bounded.
@@ -82,13 +92,15 @@ def build_adapter(sdk, toolchain, facade, work, restored=False):
         relative = source.relative_to(ROOT) if source.is_relative_to(ROOT) else Path(source.name)
         obj = work / "objects" / relative.with_suffix(".o")
         obj.parent.mkdir(parents=True, exist_ok=True)
-        run("clang", "--target=s1c33-none-elf", "-DDL_DOWN", *(['-DFUMU_RESTORED'] if restored else []), "-ffreestanding", "-fno-builtin",
+        run("clang", "--target=s1c33-none-elf", "-DDL_DOWN", *(['-DFUMU_RESTORED'] if restored else []),
+            '-DFUMU_TARGET_' + target.upper(), "-ffreestanding", "-fno-builtin",
             "-fno-strict-aliasing", "-fno-jump-tables", "-Os", "-Wall", "-Wextra",
             "-Wno-nonportable-include-path", "-Wno-unused-label", "-I", headers, "-I", facade,
             *[flag for directory in INCLUDE_DIRS for flag in ("-I", ROOT / directory)],
             "-c", source, "-o", obj)
         objects.append(obj)
-    run("ld.lld", "-T", ROOT / ("restored.ld" if restored else "landscape.ld"), *objects, "-o", elf)
+    linker = '9288s.ld' if restored and target == '9288s' else ('restored.ld' if restored else 'landscape.ld')
+    run("ld.lld", "-T", ROOT / linker, *objects, "-o", elf)
     symbols = {}
     report = run("llvm-readelf", "--symbols", "--wide", elf, text=True, capture_output=True)
     for line in report.stdout.splitlines():
@@ -159,16 +171,22 @@ def package_executable(source, code):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("original", type=Path)
-    parser.add_argument("--sdk", type=Path, default=Path("D:/Downloads/app_env_9288s_/app_env_9288s"))
-    parser.add_argument("--toolchain", type=Path, default=ROOT.parent / "_tools/s1c33-9288")
-    parser.add_argument("--facade", type=Path,
-                        default=ROOT.parent / "_reference/BBK9288S-600-BBasic/src",
-                        help="directory containing 9288s_sdk.h")
+    parser.add_argument('--target', choices=('9288s', 'v600'), default='9288s')
+    parser.add_argument("--sdk", type=Path, default=ROOT / 'sdk')
+    parser.add_argument("--toolchain", type=Path,
+                        help='SDK native toolchain; defaults to BBK9288S_TOOLCHAIN or sdk/.deps/toolchain')
+    parser.add_argument("--facade", type=Path, help="override the SDK include directory")
     parser.add_argument("-o", "--output", type=Path, default=ROOT / "dist" / (NAME + ".exe"))
     parser.add_argument('--legacy', action='store_true', help='build the old binary-patched adapter for comparison')
     parser.add_argument('--work-dir', type=Path, help='retain compiler objects, ELF and symbol tables for debugging')
     args = parser.parse_args()
     try:
+        if args.legacy and args.target != 'v600':
+            raise ValueError('--legacy is the historical V600 binary adapter; use --target v600 --legacy')
+        if not (args.sdk / 'include/9288s_sdk.h').is_file() and not args.facade:
+            raise ValueError('Initialize the SDK with git submodule update --init --recursive')
+        toolchain = args.toolchain or Path(os.environ.get('BBK9288S_TOOLCHAIN', args.sdk / '.deps/toolchain'))
+        facade = args.facade or args.sdk / 'include'
         if args.original.resolve() == args.output.resolve():
             raise ValueError("Output must differ from the original executable")
         source = args.original.read_bytes()
@@ -180,8 +198,12 @@ def main():
         if args.work_dir:
             args.work_dir.mkdir(parents=True, exist_ok=True)
         with nullcontext(args.work_dir) if args.work_dir else tempfile.TemporaryDirectory(prefix="fumu600-") as work:
-            adapter = build_adapter(args.sdk, args.toolchain, args.facade, Path(work), restored=not args.legacy)
-            result = patch_executable(source, *adapter) if args.legacy else package_executable(source, adapter[0])
+            adapter = build_adapter(args.sdk, toolchain, facade, Path(work), restored=not args.legacy, target=args.target)
+            if args.target == '9288s':
+                from tools.package_9288s import package
+                result = package(source, adapter[0], args.sdk, Path(work))
+            else:
+                result = patch_executable(source, *adapter) if args.legacy else package_executable(source, adapter[0])
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_bytes(result)
         print(f"{args.output.resolve()} ({len(result)} bytes)")

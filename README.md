@@ -1,42 +1,47 @@
-# 伏魔记 · 听说王 600（V600）
+# 伏魔记 · BBK9288S
 
-这个移植以 9288T 原版《伏魔记》为依据。默认构建已改为从 C 编译游戏主体，原版 EXE 只提供资源、图标和初始化数据，不再复制原版机器码。移植层把游戏的 240×160 画面旋转输出到听说王 600 的屏幕，并把按键转换成原游戏接受的键码。
+以 9288T 原版《伏魔记》为依据的 C 还原项目，仓库名为 `BBK9288S-fmj`。默认使用固定版本的 [BBK9288S-sdk](https://github.com/HelloClyde/BBK9288S-sdk) 编译和打包原版 9288S 的 D300 下载应用，画面为原生横向 240×160；保留 `--target v600` 构建听说王 600 的旋转版本。
 
-**398/398 个索引入口均已恢复为高层 C，覆盖全部 32,386 条非前缀指令；待恢复入口为 0。** 整个 `src` 已按 [game / platform / compat / generated 四层](src/README.md) 整理，游戏内部继续按职责划分。正式生成目录仅保留调用桥接，不再包含寄存器级业务函数。完整 113 组主机回归、最后 14 个入口的 5,600 组控制层差分、目标与 legacy 适配构建通过；本次整理后的构建已在模拟器验证启动、读档、地图菜单和移动、完整战斗、地图药品使用、重读和新游戏剧情。原 EXE 仍提供资源、图标与初始化数据。[范围与验证](docs/C还原进度.md) · [游戏主流程](docs/游戏主流程.md)
+**398/398 个索引入口已恢复为高层 C，覆盖 32,386 条非前缀指令。** 原 EXE 仅提供资源、图标和初始化数据，正式产物不复制原机器码。代码按 [game / platform / compat / generated 四层](src/README.md) 组织，完整 113 组主机回归通过。9288S 与 V600 的验证范围分别记录，历史 V600 截图不作为原版 9288S 的界面验证。见 [9288S 构建与验证](docs/9288S构建.md)、[C 还原进度](docs/C还原进度.md) 和 [游戏主流程](docs/游戏主流程.md)。
 
 ## 安装与操作
 
-先按下方命令构建，再把 `dist/伏魔记.exe` 放进听说王 600 的 `A:\系统\程序\`。退出 USB 模式后，从「系统 → 游戏」打开「伏魔记」。进入游戏后，把机器顺时针转 90°。
+先按下方命令构建，将 `dist/伏魔记.exe` 安装到原版 9288S 的 `A:\娱乐\伏魔记.exe`，从“娱乐”启动。此版本直接横屏显示，不需要旋转设备。完整原版固件与真机运行尚待验证。
 
-![听说王 600 模拟器中的横屏游戏画面](docs/landscape-preview.png)
+V600 使用 `dist/伏魔记-V600.exe`，安装时仍命名为 `伏魔记.exe`，放入 `A:\系统\程序\`，从「系统 → 游戏」进入并顺时针旋转设备 90°。
+
+![历史 V600 模拟器画面（非原版 9288S 界面验证）](docs/landscape-preview.png)
 
 | 输入 | 游戏操作 |
 | --- | --- |
 | 四个方向键 | 按横屏上看到的方向走动或选择 |
 | 确定 | 确认、互动和推进对话 |
+| 点击剧情对话框 | 松开时推进一页，效果与确定键相同；框外点按和拖动不推进 |
 | 退出 | 跳过序章、打开游戏菜单或返回，由游戏所在场景决定 |
 | 触屏点按 | 在地图上自动走路，选择菜单、存读档档位和战斗指令 |
 | 触屏上下拖动 | 在说明框里跟手滚动文字。在属性状态等分页界面，上滑下一页，下滑上一页 |
 
 在地图上点一个能到达的格子，角色会沿原版地图的道路走过去，绕开墙和挡路的角色。再次点地可以改目的地，按实体键可以中止自动走路。
 
-在地图上按退出键打开游戏菜单，再点菜单条目。手指在同一条目内轻点并松开时确认，拖动或点空白不会选中条目。在「系统」可以读档、存档或返回标题。标题上的「再续前缘」可以读取已有存档。在标题画面按退出键，回到听说王 600 的游戏列表。
+在地图上按退出键打开游戏菜单，再点菜单条目。手指在同一条目内轻点并松开时确认，拖动或点空白不会选中条目。在「系统」可以读档、存档或返回标题。标题上的「再续前缘」可以读取已有存档。在标题画面按退出键，返回设备的应用列表。
 
 战斗中可以点圆盘上的指令，再点子菜单、可见的法术和道具，或点需要选择的角色和敌人。实体方向键和确定键也能操作战斗。
 
 在物品说明框里按住文字上下拖动，松手后会停在当前阅读位置。「属性 → 状态」可以上下滑动翻页。在地图菜单里施法选人时，上下滑动右侧属性框可以切换人物属性页。
 
+剧情对白可直接点按对话框继续，长对白逐页点击。触屏操作和本轮验证范围见 [触屏操作说明](docs/触屏操作.md)。
+
 ## 源码与原版接口
 
 | 文件 | 职责 |
 | --- | --- |
-| [src/platform/v600/application.c](src/platform/v600/application.c) | 程序入口、窗口管理和固件服务适配 |
-| [src/platform/v600/display.c](src/platform/v600/display.c) | 横屏输出、绘图、文字和说明框滚动 |
-| [src/platform/v600/input.c](src/platform/v600/input.c) | 原生消息循环、方向键映射和滑动手势 |
-| [src/platform/v600/map_input.c](src/platform/v600/map_input.c) | 地图点按、碰撞、寻路和逐格移动 |
-| [src/platform/v600/menu_input.c](src/platform/v600/menu_input.c) | 标题、存读档、菜单和战斗点选 |
-| [src/platform/v600/context.h](src/platform/v600/context.h) | 固件、窗口状态与画布尺寸；各组件分别提供同名头文件 |
-| [src/platform/v600/coordinates.h](src/platform/v600/coordinates.h) | 横屏触摸坐标转换与拖动阈值 |
+| [src/platform/9288s/application.c](src/platform/9288s/application.c) | 程序入口、窗口管理和固件服务适配 |
+| [src/platform/9288s/display.c](src/platform/9288s/display.c) | 横屏输出、绘图、文字和说明框滚动 |
+| [src/platform/9288s/input.c](src/platform/9288s/input.c) | 原生消息循环、方向键映射和滑动手势 |
+| [src/platform/9288s/map_input.c](src/platform/9288s/map_input.c) | 地图点按、碰撞、寻路和逐格移动 |
+| [src/platform/9288s/menu_input.c](src/platform/9288s/menu_input.c) | 标题、存读档、菜单和战斗点选 |
+| [src/platform/9288s/context.h](src/platform/9288s/context.h) | 固件、窗口状态与画布尺寸；各组件分别提供同名头文件 |
+| [src/platform/9288s/coordinates.h](src/platform/9288s/coordinates.h) | 横屏触摸坐标转换与拖动阈值 |
 | [src/compat/9288t/native_api.h](src/compat/9288t/native_api.h) | 已确认的原版调用地址、C 参数类型和数据布局 |
 | [src/README.md](src/README.md) | 完整源码四层结构、接口归属与格式检查 |
 | [src/game/README.md](src/game/README.md) | 模块结构与接口说明：12 个职责目录、业务与 ABI 分层、构建清单 |
@@ -61,7 +66,7 @@
 
 程序段内 1707 条直接调用指向 381 个入口，加上已确认的程序入口和窗口回调，初始整理出 383 个入口；数值、文件和控制流分析又确认了十五个入口，目前为 398 个。软件浮点区段分析补入共享加法、单精度运算及比较包装的六个入口；另行补入的 `0x0270143E` 识别三组数字串。其中数字绘制区新增确认 `0x027001F8` 的独立“绘数并等待”函数体；索引校正与语义恢复分别记录。部分新补入口尚未发现直接调用，识别依据及行为见对应说明。索引中的调用地址指向 `call` 或 `call.d` 指令本身。用途未确认的条目保留空栏，间接调用入口只列了已确认的部分。[查看原版函数索引](原版函数索引.tsv)
 
-默认构建编译主体和适配层全部 C 文件。原来的直接调用点变为 C 调用；间接调用和跳转表按已确认地址分派到 C 函数。运行时没有原版机器码解释器。`build.py` 的 `INPUT_PATCHES` 记录 39 个适配调用点，恢复器将其变为带类型的 C 适配调用。
+默认构建编译主体和适配层全部 C 文件。原来的直接调用点变为 C 调用；间接调用和跳转表按已确认地址分派到 C 函数。运行时没有原版机器码解释器。`build.py` 的 `INPUT_PATCHES` 记录 40 个适配调用点，恢复器将其变为带类型的 C 适配调用。
 
 仓库中的 [原版反汇编清单](reference/原版反汇编.txt) 在汇编旁标出函数索引、直接调用地址和 C 适配函数对应的原版调用点。入口之间可能包含数据或尚未识别的间接调用入口，可用地址和调用关系定位改动位置。要从本地原版 EXE 重新生成清单，在项目目录运行以下命令。
 
@@ -71,38 +76,44 @@ python -X utf8 .\disassemble.py '..\original\伏魔记.exe' --decoder-dir '..\bb
 
 ## 构建
 
-构建需要 Python 3、本地 9288S SDK（含 `Down_Include`）、带 BBK GNU33 ABI 的 S1C33 工具链，以及 9288T 原版 `伏魔记.exe`。仓库提供移植源码和分析清单。原版 EXE、SDK 和编译工具需单独准备。
+构建需要 Windows、Python 3.11+、Git、GitHub CLI，以及指定版本的 9288T 原版 `伏魔记.exe`。SDK 为子模块，固定提交 `b5101489ac9524f5e75e3ca9115bf69a36861906`；SDK 和工具链附件目前是私有的，读取需要 `gh auth login` 的账号权限。
 
 ```powershell
-python -X utf8 .\build.py '..\original\伏魔记.exe' `
-  --sdk '..\app_env_9288s' `
-  --toolchain '..\s1c33-9288' `
-  --facade '..\BBK9288S-600-BBasic\src'
+git clone --recurse-submodules https://github.com/HelloClyde/BBK9288S-fmj.git
+cd BBK9288S-fmj
+python sdk/tools/bootstrap.py
+python -X utf8 build.py 'C:/path/to/原版伏魔记.exe'
 ```
 
-构建器按 SHA-256 校验输入版本，并检查生成的 C 文件与原版反汇编一致，然后编译 C 主体与适配层、制作 D300 文件头、更新资源尾部的文件偏移。链接脚本继续检查 1 MB 程序内存限制。
-
-重新生成 C、运行主机验证、检查产物没有嵌入原版程序段：
+输出 `dist/伏魔记.exe`，使用 SDK CRT、原版 Apmk 和 SDK 的图标／D300 校验。游戏 LIB 资源附在程序段之后，尾部偏移与总文件大小随打包更新；装载程序、初始化数据与 BSS 保持在 1 MiB 范围内。`--toolchain` 或 `BBK9288S_TOOLCHAIN` 可选择符合 SDK 原生 GNU33 ABI 的工具链；默认不再依赖开发机的外部 SDK 路径。
 
 ```powershell
-python -X utf8 .\tools\restore_c.py '..\original\伏魔记.exe'
+# 保留 ELF，执行无固件的原生入口／窗口 ABI 组件验证
+python -X utf8 build.py 'C:/path/to/原版伏魔记.exe' --work-dir build/9288s
+python -X utf8 tools/verify_9288s.py --build-dir build/9288s
+
+# 原有 V600 移植；安装到设备时文件名仍为“伏魔记.exe”
+python -X utf8 build.py 'C:/path/to/原版伏魔记.exe' --target v600 -o dist/伏魔记-V600.exe
+
+# 重新生成、主机回归与资源／原机器码审计
+python -X utf8 tools/restore_c.py 'C:/path/to/原版伏魔记.exe'
 python -X utf8 -m unittest discover -s tests -v
-python -X utf8 .\tools\audit_executable.py '..\original\伏魔记.exe' '.\dist\伏魔记.exe'
+python -X utf8 tools/audit_executable.py 'C:/path/to/原版伏魔记.exe' dist/伏魔记.exe
 ```
 
-主机验证需要 GCC（可通过 `CC` 指定；Windows 自动识别 MSYS2 UCRT64）。`--work-dir` 可保留 ELF 和对象文件用于调试。`--legacy` 仍可构建旧机器码补丁版用于对照，此模式不能称为 C 主体还原版。
+主机验证需要 GCC（可通过 `CC` 指定；Windows 自动识别 MSYS2 UCRT64）。`--target v600 --legacy` 可构建历史机器码补丁版用于对照，此模式不能称为 C 主体还原版。目录和验证详情见 [9288S 构建说明](docs/9288S构建.md)。
 
 ## 上游依赖与致谢
 
 移植以步步高 9288T 版《伏魔记》为基础，游戏及其资源来自原版。感谢原版开发团队及以下工具的维护者。
 
-- 构建使用 `BBK9288S-600-BBasic` 的 SDK 接口头文件，验证提交为 [`85390b4`](https://github.com/HelloClyde/BBK9288S-600-BBasic/commit/85390b4e0e1336f876f292a3045b21d08440b732)。
+- 当前 SDK 为 [BBK9288S-sdk](https://github.com/HelloClyde/BBK9288S-sdk)，以子模块固定；该 SDK 的接口头文件与 CRT 衍生自 `BBK9288S-600-BBasic`，原验证提交为 [`85390b4`](https://github.com/HelloClyde/BBK9288S-600-BBasic/commit/85390b4e0e1336f876f292a3045b21d08440b732)。
 - 反汇编清单使用 `bbk9288s-qemu` 的 S1C33 解码器，验证提交为 [`1bc4054`](https://github.com/HelloClyde/bbk9288s-qemu/commit/1bc4054ec2dfd263bbe593978ebcd320fc0d75b7)。
 - 本地 S1C33 工具链基于 [`llvm-s1c33` 的 `f6e7f2d`](https://github.com/autch/llvm-s1c33/commit/f6e7f2d31f56b80e74f116f96f6fac5ffb126cf7)，使用 BBK GNU33 ABI 补丁。
 
 ## 验证
 
-C 还原版的独立验证及边界见 [C 还原进度](docs/C还原进度.md)。本节以下保留此前二进制适配版的验证记录；尚未在 C 还原版完成同等范围的战斗和全流程复测。
+当前 9288S 版本的构建和组件验证见 [9288S 构建说明](docs/9288S构建.md)。C 还原与触屏功能的历史 V600 验证见 [C 还原进度](docs/C还原进度.md)。本节以下保留此前 V600 二进制适配版的记录。
 
 使用内核标识 `0100200701202201` 的听说王 600 固件在模拟器中验证了启动、序章、开局对话、四向移动、菜单、存读档和退出。重启模拟器后从「再续前缘」读取了先前保存的进度。模拟器面板为 160×240，截图顺时针转 90° 即为游戏画面。
 

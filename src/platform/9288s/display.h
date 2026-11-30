@@ -1,6 +1,6 @@
-#ifndef FUMU_PLATFORM_V600_DISPLAY_H
-#define FUMU_PLATFORM_V600_DISPLAY_H
-#include "platform/v600/sdk.h"
+#ifndef FUMU_PLATFORM_9288S_DISPLAY_H
+#define FUMU_PLATFORM_9288S_DISPLAY_H
+#include "platform/9288s/sdk.h"
 
 void install_display_hooks(T_GUI_RelocationTable *);
 void close_display(void);

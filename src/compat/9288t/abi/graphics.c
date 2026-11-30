@@ -94,6 +94,8 @@ static int poll_interaction(void *opaque, FumuGameEvent *event, unsigned int inp
         fumu_adapter_call(c, FUMU_HOOK_get_item_message);
     else if (input_source == FUMU_INPUT_EQUIPMENT_OVERVIEW)
         fumu_adapter_call(c, FUMU_HOOK_get_description_message);
+    else if (input_source == FUMU_INPUT_DIALOG)
+        fumu_adapter_call(c, FUMU_HOOK_get_dialog_message);
     else if (input_source)
         fumu_adapter_call(c, FUMU_HOOK_get_touch_menu_message);
     else

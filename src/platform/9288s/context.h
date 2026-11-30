@@ -1,6 +1,7 @@
-#ifndef FUMU_PLATFORM_V600_CONTEXT_H
-#define FUMU_PLATFORM_V600_CONTEXT_H
-#include "platform/v600/sdk.h"
+#ifndef FUMU_PLATFORM_9288S_CONTEXT_H
+#define FUMU_PLATFORM_9288S_CONTEXT_H
+#include "platform/9288s/sdk.h"
+#include "platform/9288s/target.h"
 
 enum
 {

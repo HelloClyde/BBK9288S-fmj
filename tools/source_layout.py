@@ -108,11 +108,12 @@ ABI_SOURCES=(
     "src/compat/9288t/abi/startup.c",
 )
 PLATFORM_SOURCES=(
-    "src/platform/v600/application.c",
-    "src/platform/v600/display.c",
-    "src/platform/v600/input.c",
-    "src/platform/v600/map_input.c",
-    "src/platform/v600/menu_input.c",
+    "src/platform/9288s/entry.c",
+    "src/platform/9288s/application.c",
+    "src/platform/9288s/display.c",
+    "src/platform/9288s/input.c",
+    "src/platform/9288s/map_input.c",
+    "src/platform/9288s/menu_input.c",
 )
 SHARED_RUNTIME=("src/compat/9288t/runtime.c",)
 TARGET_ONLY=("src/compat/9288t/bridge.c","src/compat/9288t/support.c")

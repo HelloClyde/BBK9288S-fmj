@@ -1,10 +1,10 @@
-#include "platform/v600/map_input.h"
+#include "platform/9288s/map_input.h"
 #include "compat/9288t/native_api.h"
-#include "platform/v600/context.h"
-#include "platform/v600/coordinates.h"
-#include "platform/v600/display.h"
-#include "platform/v600/input.h"
-#include "platform/v600/menu_input.h"
+#include "platform/9288s/context.h"
+#include "platform/9288s/coordinates.h"
+#include "platform/9288s/display.h"
+#include "platform/9288s/input.h"
+#include "platform/9288s/menu_input.h"
 
 enum
 {

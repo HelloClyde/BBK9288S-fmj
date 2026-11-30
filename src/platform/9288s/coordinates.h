@@ -1,16 +1,24 @@
-#ifndef FUMU_PLATFORM_V600_COORDINATES_H
-#define FUMU_PLATFORM_V600_COORDINATES_H
-#include "platform/v600/context.h"
+#ifndef FUMU_PLATFORM_9288S_COORDINATES_H
+#define FUMU_PLATFORM_9288S_COORDINATES_H
+#include "platform/9288s/context.h"
 
-/* The machine is held clockwise from portrait. */
+/* Keep touch points in the game's landscape coordinate system. */
 static inline int game_touch_x(T_GUI_LPARAM point)
 {
+#if FUMU_ROTATED_DISPLAY
     return WIDTH - 1 - (short)((T_UWORD)point >> 16);
+#else
+    return (short)point;
+#endif
 }
 
 static inline int game_touch_y(T_GUI_LPARAM point)
 {
+#if FUMU_ROTATED_DISPLAY
     return (short)point;
+#else
+    return (short)((T_UWORD)point >> 16);
+#endif
 }
 
 static inline int tap_moved(int x, int y, int press_x, int press_y)

@@ -1,8 +1,8 @@
-#include "platform/v600/application.h"
+#include "platform/9288s/application.h"
 #include "compat/9288t/native_api.h"
-#include "platform/v600/context.h"
-#include "platform/v600/display.h"
-#include "platform/v600/input.h"
+#include "platform/9288s/context.h"
+#include "platform/9288s/display.h"
+#include "platform/9288s/input.h"
 
 T_GUI_RelocationTable *firmware;
 T_GUI_WndProc game_proc;
@@ -35,8 +35,8 @@ static T_GUI_HWND create_game_window(T_GUI_pMainWinCreate window)
 #endif
     window->MainWindowProc = window_proc;
     window->dwExStyle |= WS_EX_TOPMOST;
-    window->rx = HEIGHT;
-    window->by = WIDTH;
+    window->rx = FUMU_LCD_WIDTH;
+    window->by = FUMU_LCD_HEIGHT;
     game_window = firmware->CreateMainWindow(window);
     if (game_window && game_window != BB9288_HWND_INVALID)
     {
@@ -59,7 +59,7 @@ static T_BOOL destroy_game_window(T_GUI_HWND window)
 __attribute__((section(".entry"), used)) long start_landscape(void)
 {
     firmware = native_gui_table;
-    if (!firmware || (unsigned int)firmware->SysBltFrame != 0x0203b9d4u)
+    if (!firmware || !firmware->SysBltFrame || !firmware->GetMessage || !firmware->CreateMainWindow)
         return -1;
 
     const unsigned int *source = (const unsigned int *)firmware;

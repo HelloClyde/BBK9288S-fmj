@@ -1,6 +1,6 @@
 {
-  "recovered_sha256": "5eb4e56124be15d8dd565cdcd3eff1e47c3b5e9e5b4eaf394eb87792961f7a88",
-  "code_bytes": 469541,
+  "recovered_sha256": "54caa3021f6a7b9fd3288d097b9ea804190b5d674220cd30f8a542ae9e4af261",
+  "code_bytes": 470048,
   "memory_limit_bytes": 1048576,
   "resource_bytes": 701577,
   "initialized_data_bytes": 8060,
@@ -442,7 +442,7 @@
     "restart_and_load_new_slot_3"
   ],
   "coverage_limitations": "All398 indexed entries have high-level C bodies; source identifiers/comments cannot be recovered exactly. Original data addresses and firmware ABI remain. No complete-story clear or physical hardware verification; not a standalone SDL engine.",
-  "shutdown_note": "Whole-src build closed normally and NAND flush completed; four original .game hashes unchanged.",
+  "shutdown_note": "Native 9288S CPU/ABI harness exited normally; no NAND is used. Prior V600 NAND/save checks remain historical evidence.",
   "save_section_tests": [
     "all_13_sections",
     "all_switch_table_entries",
@@ -537,7 +537,7 @@
     "file_length_tell_seek_tell_seek_and_null_handle"
   ],
   "temporary_storage_note": "Compilation and emulator temporary files used a dedicated D: directory after C: ran out of space; source and EXE outputs remain in the project.",
-  "fault_address": "0x02762a1c",
+  "fault_address": "0x02762c04",
   "actor_tests": [
     "all_four_partial_allocation_failures_keep_previous_blocks",
     "first_empty_slot_and_full_party",
@@ -601,9 +601,9 @@
   "repeated_build_verified_high_level_entries": 87,
   "repeated_build_verified_sha256": "fc99778cc8461f38953bc9fb6b87bea35c9f686fd00373a3fb3718a7ea4d1b77",
   "emulator_verified_high_level_entries": 398,
-  "emulator_verified_sha256": "5eb4e56124be15d8dd565cdcd3eff1e47c3b5e9e5b4eaf394eb87792961f7a88",
-  "runtime_regression_pending": false,
-  "build_fault_address": "0x02762a1c",
+  "emulator_verified_sha256": "54caa3021f6a7b9fd3288d097b9ea804190b5d674220cd30f8a542ae9e4af261",
+  "runtime_regression_pending": true,
+  "build_fault_address": "0x02762c04",
   "archive_tests": [
     "current_party_then_first_unique_temporary_then_previous_archive",
     "new_same_and_different_slot",
@@ -662,7 +662,7 @@
   },
   "compiler_runtime_note": "Variable unsigned division and remainder use __udivsi3/__umodsi3 backed by the existing verified C division algorithm.",
   "high_level_index_span_instructions": 32386,
-  "battle_runtime_pending": false,
+  "battle_runtime_pending": true,
   "previous_full_emulator_verification": {
     "recovered_sha256": "6245d8dda96c6f5343f9576238fcb8da102d66e70de3998355457d312b67284c",
     "high_level_recovered": 176,
@@ -693,7 +693,7 @@
     "scope": "Full basic scenario suite plus one synthetic complete battle. This is not all battle branches or a complete story playthrough."
   },
   "basic_runtime_regression_pending": true,
-  "emulator_verification_scope": "Whole-src build: startup, normal load, map/menu, complete small-bee battle, item use, touch attribute page, normal reload, end-game to title, new-game intro/story, normal NAND shutdown.",
+  "emulator_verification_scope": "Native CPU/ABI component only, mocked GUI; no complete 9288S firmware GUI or hardware acceptance.",
   "battle_round_tests": {
     "bases": [
       0,
@@ -743,33 +743,27 @@
   "unindexed_entry_candidates": [],
   "save_persistence_verified_high_level_entries": 362,
   "latest_emulator_verification": {
-    "revision": "whole-src-v1",
-    "sha256": "5eb4e56124be15d8dd565cdcd3eff1e47c3b5e9e5b4eaf394eb87792961f7a88",
-    "build_entries": 398,
-    "scope": "Whole-src build: startup, normal load, map/menu, complete small-bee battle, item use, touch attribute page, normal reload, end-game to title, new-game intro/story, normal NAND shutdown.",
-    "hp_before": 150,
-    "hp_after_battle": 144,
-    "experience_before": 0,
-    "experience_after": 2,
-    "enemy_records_cleared": true,
-    "hp_after_item": 150,
-    "bag_count_before": 6,
-    "bag_count_after": 5,
-    "normal_reload_state_matches": true,
-    "script_positions": [
-      889,
-      1239
+    "executable_sha256": "54caa3021f6a7b9fd3288d097b9ea804190b5d674220cd30f8a542ae9e4af261",
+    "raw_sha256": "b93ba5a0b69a22d4cc78f610dd7cd92e9cb190ee193ba8c9b866feb93022c683",
+    "qemu_sha256": "b6fba0350f667b15147bdd2f7a5c7f17c3b22213abc15f45658d3744c6a8071c",
+    "checks": [
+      "D300 type/magic/payload",
+      "SDK CRT entry at 0x02700000",
+      "entire BSS reset",
+      "SDK and recovered service table initialization",
+      "native CreateMainWindow ABI and 240x160 geometry",
+      "callback binding",
+      "failed-create return path",
+      "R15 and stack preserved",
+      "9288S self-resource filename selected in RAM",
+      "9288S direction/keypad mapping",
+      "native dialog down/up confirmation",
+      "three same-position dialog taps with delivered events",
+      "outside-origin and drag cancellation",
+      "no unknown-call fault"
     ],
-    "unknown_call_fault": 0,
-    "game_error": 0,
-    "save_files_unchanged": {
-      "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
-      "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
-      "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
-      "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
-    },
-    "normal_nand_shutdown": true,
-    "note": "No whole-story clear, hardware test or new cross-process save-write test in this batch."
+    "gui_rendering": "not tested",
+    "hardware": "not tested"
   },
   "screenshot_verified_high_level_entries": 398,
   "attribute_and_inventory_batch": {
@@ -1854,7 +1848,7 @@
     "fault_address": "0x027d05a0",
     "reproducible_build": true
   },
-  "executable_bytes": 1171902,
+  "executable_bytes": 1172409,
   "definition_ai_level_format_batch": {
     "entries": [
       "0x0271014a",
@@ -2120,7 +2114,7 @@
       "party_experience": 0
     }
   },
-  "host_tests_elapsed_seconds": 185.572,
+  "host_tests_elapsed_seconds": 196.708,
   "last_completed_battle_high_level_entries": 398,
   "graphics_batch": {
     "entries": {
@@ -2527,6 +2521,24 @@
       "host_test_groups_passed": 112,
       "host_tests_elapsed_seconds": 169.683,
       "build_fault_address": "0x02762a24"
+    },
+    {
+      "recovered_sha256": "5eb4e56124be15d8dd565cdcd3eff1e47c3b5e9e5b4eaf394eb87792961f7a88",
+      "code_bytes": 469541,
+      "executable_bytes": 1171902,
+      "high_level_recovered": 398,
+      "host_test_groups_passed": 113,
+      "host_tests_elapsed_seconds": 185.572,
+      "build_fault_address": "0x02762a1c"
+    },
+    {
+      "recovered_sha256": "cffe688a63619a75fcbd398d83176ad8fea7c35bd6d2cff17d57be5f50fdb53d",
+      "code_bytes": 470001,
+      "executable_bytes": 1172362,
+      "high_level_recovered": 398,
+      "host_test_groups_passed": 113,
+      "host_tests_elapsed_seconds": 174.487,
+      "build_fault_address": "0x02762be8"
     }
   ],
   "presentation_batch": {
@@ -2935,6 +2947,123 @@
       "fault_address": "0x02792f94",
       "nand_flush_confirmed": true,
       "scope": "Selected device regression at 285 covers title, old save, menus, one full synthetic bee battle, clean same-process reload, new-game opening, walking and application exit/reopen. Save overwrite followed by a new emulator process was not repeated; complete save-persistence proof remains 240. All skills/story branches remain unverified."
+    },
+    {
+      "revision": "whole-src-v1",
+      "sha256": "5eb4e56124be15d8dd565cdcd3eff1e47c3b5e9e5b4eaf394eb87792961f7a88",
+      "build_entries": 398,
+      "scope": "Whole-src build: startup, normal load, map/menu, complete small-bee battle, item use, touch attribute page, normal reload, end-game to title, new-game intro/story, normal NAND shutdown.",
+      "hp_before": 150,
+      "hp_after_battle": 144,
+      "experience_before": 0,
+      "experience_after": 2,
+      "enemy_records_cleared": true,
+      "hp_after_item": 150,
+      "bag_count_before": 6,
+      "bag_count_after": 5,
+      "normal_reload_state_matches": true,
+      "script_positions": [
+        889,
+        1239
+      ],
+      "unknown_call_fault": 0,
+      "game_error": 0,
+      "save_files_unchanged": {
+        "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+        "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+        "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+        "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+      },
+      "normal_nand_shutdown": true,
+      "note": "No whole-story clear, hardware test or new cross-process save-write test in this batch."
+    },
+    {
+      "revision": "touch-dialog-v1",
+      "date": "2026-11-30",
+      "sha256": "cffe688a63619a75fcbd398d83176ad8fea7c35bd6d2cff17d57be5f50fdb53d",
+      "scope": "Portrait and multi-page story dialog taps; outside/drag/hold rejection; battle ring, item submenu, item use and attack/victory; real-map obstacle detour; normal NAND shutdown.",
+      "dialog_positions": [
+        945,
+        974
+      ],
+      "dialog_outside_ignored": true,
+      "dialog_drag_ignored": true,
+      "dialog_hold_ignored_until_release": true,
+      "multipage_screens_differ": true,
+      "battle_bag_count_before": 6,
+      "battle_bag_count_after": 5,
+      "battle_enemies_cleared": true,
+      "battle_final_hp": 141,
+      "battle_final_experience": 2,
+      "route": {
+        "camera_before": [
+          9,
+          2,
+          24,
+          15
+        ],
+        "start": [
+          16,
+          7
+        ],
+        "goal": [
+          16,
+          11
+        ],
+        "path": [
+          [
+            16,
+            7
+          ],
+          [
+            17,
+            7
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            17,
+            9
+          ],
+          [
+            17,
+            10
+          ],
+          [
+            17,
+            11
+          ],
+          [
+            16,
+            11
+          ]
+        ],
+        "steps": 6,
+        "raw_touch": [
+          152,
+          119
+        ],
+        "encounter_before": "00",
+        "scope": "Only disable random encounters in RAM while testing route; real map and collision data unchanged"
+      },
+      "route_camera_after": [
+        9,
+        6,
+        24,
+        15
+      ],
+      "unknown_call_fault": 0,
+      "game_error": 0,
+      "save_files_unchanged": {
+        "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+        "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+        "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+        "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+      },
+      "normal_nand_shutdown": true,
+      "limitation": "In the emulator, repeated taps at exactly the same coordinates sometimes do not deliver down/up events to the application; adjacent-coordinate taps were used for page changes. Hardware behavior is unverified."
     }
   ],
   "battle322_verification": {
@@ -3231,7 +3360,7 @@
     "fixture_note": "Ability fixture wrote the existing count 1 and existing skill pair 03 01 unchanged; no effective actor/stat/skill state alteration. Independent NAND inherited the documented firmware settings from checkpoint 322."
   },
   "host_full_suite_verified_high_level_entries": 398,
-  "host_full_suite_verified_sha256": "5eb4e56124be15d8dd565cdcd3eff1e47c3b5e9e5b4eaf394eb87792961f7a88",
+  "host_full_suite_verified_sha256": "54caa3021f6a7b9fd3288d097b9ea804190b5d674220cd30f8a542ae9e4af261",
   "host_suite_scope": "113 full groups passed, including 5 source/module checks and all prior instruction differential suites.",
   "party_status_chain_batch": {
     "entries": {
@@ -4178,7 +4307,7 @@
     "final_state": "new game story/map",
     "note": "No whole-story clear,hardware test,new save overwrite or cross-process save-write persistence test in this batch."
   },
-  "last_completed_battle_sha256": "5eb4e56124be15d8dd565cdcd3eff1e47c3b5e9e5b4eaf394eb87792961f7a88",
+  "last_completed_battle_sha256": "cffe688a63619a75fcbd398d83176ad8fea7c35bd6d2cff17d57be5f50fdb53d",
   "source_layout_verification": {
     "before_functions": 674,
     "after_functions": 674,
@@ -4532,5 +4661,174 @@
     },
     "normal_nand_shutdown": true,
     "note": "No whole-story clear, hardware test or new cross-process save-write test in this batch."
+  },
+  "touch_verification": {
+    "revision": "touch-dialog-v1",
+    "date": "2026-11-30",
+    "sha256": "cffe688a63619a75fcbd398d83176ad8fea7c35bd6d2cff17d57be5f50fdb53d",
+    "scope": "Portrait and multi-page story dialog taps; outside/drag/hold rejection; battle ring, item submenu, item use and attack/victory; real-map obstacle detour; normal NAND shutdown.",
+    "dialog_positions": [
+      945,
+      974
+    ],
+    "dialog_outside_ignored": true,
+    "dialog_drag_ignored": true,
+    "dialog_hold_ignored_until_release": true,
+    "multipage_screens_differ": true,
+    "battle_bag_count_before": 6,
+    "battle_bag_count_after": 5,
+    "battle_enemies_cleared": true,
+    "battle_final_hp": 141,
+    "battle_final_experience": 2,
+    "route": {
+      "camera_before": [
+        9,
+        2,
+        24,
+        15
+      ],
+      "start": [
+        16,
+        7
+      ],
+      "goal": [
+        16,
+        11
+      ],
+      "path": [
+        [
+          16,
+          7
+        ],
+        [
+          17,
+          7
+        ],
+        [
+          17,
+          8
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          17,
+          10
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          16,
+          11
+        ]
+      ],
+      "steps": 6,
+      "raw_touch": [
+        152,
+        119
+      ],
+      "encounter_before": "00",
+      "scope": "Only disable random encounters in RAM while testing route; real map and collision data unchanged"
+    },
+    "route_camera_after": [
+      9,
+      6,
+      24,
+      15
+    ],
+    "unknown_call_fault": 0,
+    "game_error": 0,
+    "save_files_unchanged": {
+      "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+      "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+      "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+      "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+    },
+    "normal_nand_shutdown": true,
+    "limitation": "In the emulator, repeated taps at exactly the same coordinates sometimes do not deliver down/up events to the application; adjacent-coordinate taps were used for page changes. Hardware behavior is unverified."
+  },
+  "target": "BBK9288S",
+  "sdk_commit": "b5101489ac9524f5e75e3ca9115bf69a36861906",
+  "sdk_9288s_verification": {
+    "date": "2026-11-30",
+    "target": "BBK9288S",
+    "repository": "HelloClyde/BBK9288S-fmj",
+    "sdk_repository": "HelloClyde/BBK9288S-sdk",
+    "sdk_commit": "b5101489ac9524f5e75e3ca9115bf69a36861906",
+    "sdk_dependency_lock": {
+      "repository": "HelloClyde/BBK9288S-sdk",
+      "release": "build-deps-20261130",
+      "assets": {
+        "toolchain": {
+          "asset": "s1c33-9288-native-windows-x64.zip",
+          "sha256": "f878214b4c968e82a4a7228720e8a6c33132bc98cf055c55797e2696ec300d78",
+          "bytes": 53737263
+        },
+        "qemu": {
+          "asset": "qemu-9288s-component-windows-x64.zip",
+          "sha256": "1b14fb3e3d22e63661241dc42809547412904d890e035efed4011c99cfd8b8b6",
+          "bytes": 14899491
+        }
+      }
+    },
+    "build": {
+      "recovered_sha256": "54caa3021f6a7b9fd3288d097b9ea804190b5d674220cd30f8a542ae9e4af261",
+      "code_bytes": 470048,
+      "memory_limit_bytes": 1048576,
+      "resource_bytes": 701577,
+      "initialized_data_bytes": 8060,
+      "original_text_bytes": 90960,
+      "original_text_embedded": false,
+      "original_code_range_zeroed": true,
+      "resource_library_identical": true
+    },
+    "executable_bytes": 1172409,
+    "category": "娱乐",
+    "magic": "0x12345678",
+    "display": [
+      240,
+      160
+    ],
+    "native_component": {
+      "executable_sha256": "54caa3021f6a7b9fd3288d097b9ea804190b5d674220cd30f8a542ae9e4af261",
+      "raw_sha256": "b93ba5a0b69a22d4cc78f610dd7cd92e9cb190ee193ba8c9b866feb93022c683",
+      "qemu_sha256": "b6fba0350f667b15147bdd2f7a5c7f17c3b22213abc15f45658d3744c6a8071c",
+      "checks": [
+        "D300 type/magic/payload",
+        "SDK CRT entry at 0x02700000",
+        "entire BSS reset",
+        "SDK and recovered service table initialization",
+        "native CreateMainWindow ABI and 240x160 geometry",
+        "callback binding",
+        "failed-create return path",
+        "R15 and stack preserved",
+        "9288S self-resource filename selected in RAM",
+        "9288S direction/keypad mapping",
+        "native dialog down/up confirmation",
+        "three same-position dialog taps with delivered events",
+        "outside-origin and drag cancellation",
+        "no unknown-call fault"
+      ],
+      "gui_rendering": "not tested",
+      "hardware": "not tested"
+    },
+    "host_test_groups": 113,
+    "host_seconds": 196.708,
+    "handwritten_files_formatted": 165,
+    "production_sources": 86,
+    "host_sources": 78,
+    "original_gui_rendering_verified": false,
+    "hardware_verified": false,
+    "package_sha256": "83b6295157906b9cc8e2b98d9f0ffcab29401621fca262a948e084a316d5e48d",
+    "v600_build": {
+      "sha256": "810c030fcaa4ede9adb2095495edb4334ebc7e0c8b2970ae50ad77003838378f",
+      "bytes": 1172374,
+      "category": "游戏",
+      "magic": "0xD500",
+      "scope": "Build only; historical V600 native GUI tests are tied to their earlier hashes."
+    }
   }
 }

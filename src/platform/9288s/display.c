@@ -1,12 +1,12 @@
-#include "platform/v600/display.h"
+#include "platform/9288s/display.h"
 #include "compat/9288t/native_api.h"
-#include "platform/v600/context.h"
-#include "platform/v600/coordinates.h"
+#include "platform/9288s/context.h"
+#include "platform/9288s/coordinates.h"
 
 enum
 {
     GAME_PITCH = WIDTH / 4,
-    LCD_PITCH = HEIGHT / 4
+    LCD_PITCH = FUMU_LCD_WIDTH / 4
 };
 enum
 {
@@ -20,7 +20,7 @@ enum
 
 static T_GUI_HDC screen_dc;
 static unsigned char canvas[GAME_PITCH * HEIGHT];
-static unsigned char glyphs[LCD_PITCH * WIDTH];
+static unsigned char glyphs[LCD_PITCH * FUMU_LCD_HEIGHT];
 static int dirty;
 static int defer_paint;
 static int pen_x, pen_y;
@@ -45,14 +45,14 @@ static void write_pixel(unsigned char *row, int x, unsigned int color)
     *part = (*part & ~(3u << shift)) | ((color & 3u) << shift);
 }
 
-/* The 600 LCD uses portrait rows of 160 pixels in its normal 2bpp mode.
- * Keep the game canvas in its original layout and rotate only the output. */
+/* The 9288S displays the canvas directly; V600 needs portrait scan lines. */
 void present(void)
 {
     if (!screen_dc || !dirty)
         return;
     dirty = 0;
 
+#if FUMU_ROTATED_DISPLAY
     volatile unsigned char *lcd = (volatile unsigned char *)0x003c0000u;
     for (int row = 0; row < WIDTH; ++row)
     {
@@ -71,6 +71,9 @@ void present(void)
                 source += 4 * GAME_PITCH;
         }
     }
+#else
+    firmware->SysBltFrame(screen_dc, canvas);
+#endif
 }
 
 static int draw_virtual_picture(int x, int y, int w, int h, const unsigned char *image,

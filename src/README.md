@@ -17,7 +17,7 @@ src/
 │   ├── render/              绘图、画面备份和动画
 │   ├── ui/                  界面上下文、列表和消息
 │   └── runtime/             整数、格式化、字符串和软件浮点
-├── platform/v600/           固件、窗口、横屏显示和触屏输入
+├── platform/9288s/          SDK 入口、固件、显示和触屏输入
 ├── compat/9288t/            原数据视图、CPU 上下文与调用桥接
 │   └── abi/                 原地址入口与业务接口的绑定
 └── generated/9288t/         原地址包装、分派、初始化数据与覆盖清单
@@ -28,9 +28,11 @@ src/
 
 - 每个组件用同名 `.h` 暴露接口，模块协作使用 `internal.h` 或 `*_internal.h`。
 - 交易、战斗、动画和消息格式化的帮助函数由对应模块维护，不集中塞进 UI 公共接口。
+- `entry.c` 连接 SDK CRT 与恢复入口；`target.h` 选择 9288S 原生横屏或 V600 旋转坐标。
 - 平台层分别维护 `application.h`、`display.h`、`input.h`、`map_input.h`、`menu_input.h`；坐标转换位于 `coordinates.h`，固件状态位于 `context.h`。
 - 原地址和触屏栈帧的数据视图位于 `compat/9288t/native_api.h`；原 CPU 寄存器与 ABI 处理也仅在兼容层使用。
 - 字节序读写属于 `game/core/endian.h`，不需要依赖存档模块。
+- 剧情对白使用专用输入模式，框内点按由平台层转成确定键；战斗点选与地图寻路分别维护于 `menu_input.c` 和 `map_input.c`。操作和实测范围见 [触屏操作](../docs/触屏操作.md)。
 
 `game/` 不包含固件 SDK、CPU 上下文或生成入口。原数据地址、存档编码和触屏工作区布局保留，以维持已验证的原版行为。游戏模块的详细职责见 [game/README.md](game/README.md)。
 

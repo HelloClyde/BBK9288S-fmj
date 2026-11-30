@@ -1,10 +1,10 @@
 #include "compat/9288t/bridge.h"
 #include "generated/9288t/functions.h"
-#include "platform/v600/application.h"
-#include "platform/v600/display.h"
-#include "platform/v600/input.h"
-#include "platform/v600/map_input.h"
-#include "platform/v600/menu_input.h"
+#include "platform/9288s/application.h"
+#include "platform/9288s/display.h"
+#include "platform/9288s/input.h"
+#include "platform/9288s/map_input.h"
+#include "platform/9288s/menu_input.h"
 
 typedef FumuWord (*Service)(FumuWord, FumuWord, FumuWord, FumuWord, FumuWord, FumuWord, FumuWord,
                             FumuWord, FumuWord, FumuWord, FumuWord, FumuWord, FumuWord, FumuWord,
@@ -139,6 +139,9 @@ void fumu_adapter_call(FumuContext *c, unsigned int hook)
     case FUMU_HOOK_select_save_slot:
         result = select_save_slot(r[6]);
         break;
+    case FUMU_HOOK_get_dialog_message:
+        result = get_dialog_message(r[6], P(7));
+        break;
     default:
         fumu_fault(hook);
         return;
@@ -205,7 +208,10 @@ T_WORD restored_window_proc(T_GUI_HWND a, T_WORD b, T_GUI_WPARAM d, T_GUI_LPARAM
     return ENTER(0x13f22, a, b, d, e, 0, 0, 0);
 }
 
-__attribute__((section(".restored_entry"), used)) long start_restored(void)
+#ifdef FUMU_TARGET_V600
+__attribute__((section(".restored_entry"), used))
+#endif
+long start_restored(void)
 {
     /* Read the six firmware relocation tables and perform original C runtime
      * initialization, then let the landscape adapter install its GUI services. */

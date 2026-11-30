@@ -409,7 +409,7 @@
   "functions": 398,
   "instructions": 32386,
   "delay_slots": 3408,
-  "adapter_calls": 39,
+  "adapter_calls": 40,
   "indirect_and_branch_targets": 660,
   "entries": [
     {

@@ -1,6 +1,6 @@
-#ifndef FUMU_PLATFORM_V600_MAP_INPUT_H
-#define FUMU_PLATFORM_V600_MAP_INPUT_H
-#include "platform/v600/sdk.h"
+#ifndef FUMU_PLATFORM_9288S_MAP_INPUT_H
+#define FUMU_PLATFORM_9288S_MAP_INPUT_H
+#include "platform/9288s/sdk.h"
 
 T_WORD walk_map_step(unsigned char *);
 void cancel_map_touch(void);

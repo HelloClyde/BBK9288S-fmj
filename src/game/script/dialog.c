@@ -86,7 +86,7 @@ void fumu_script_show_dialog(FumuInteraction *ui, FumuScriptRuntime *script)
         draw_dialog_line(ui, text, cursor, bytes, 14, 77);
         for (;;)
         {
-            if (!fumu_ui_poll_event(ui, 0))
+            if (!fumu_ui_poll_event(ui, FUMU_INPUT_DIALOG))
                 continue;
             if (ui->event->message == FUMU_EVENT_EXIT)
             {

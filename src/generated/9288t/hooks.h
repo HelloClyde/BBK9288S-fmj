@@ -16,4 +16,5 @@ enum FumuHook {
     FUMU_HOOK_select_touch_menu,
     FUMU_HOOK_select_title_menu,
     FUMU_HOOK_select_save_slot,
+    FUMU_HOOK_get_dialog_message,
 };

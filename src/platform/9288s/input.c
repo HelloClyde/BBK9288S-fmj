@@ -1,10 +1,10 @@
-#include "platform/v600/input.h"
+#include "platform/9288s/input.h"
 #include "compat/9288t/native_api.h"
-#include "platform/v600/context.h"
-#include "platform/v600/coordinates.h"
-#include "platform/v600/display.h"
-#include "platform/v600/map_input.h"
-#include "platform/v600/menu_input.h"
+#include "platform/9288s/context.h"
+#include "platform/9288s/coordinates.h"
+#include "platform/9288s/display.h"
+#include "platform/9288s/map_input.h"
+#include "platform/9288s/menu_input.h"
 
 enum
 {
@@ -15,11 +15,19 @@ enum
 };
 
 static enum InputMode page_input;
+static enum InputMode previous_input;
 static int swipe_mode;
 static int swipe_x, swipe_y, swipe_offset;
+static int dialog_pressed, dialog_x, dialog_y;
 
 T_WORD read_paged_message(T_WORD filter, void *message, enum InputMode mode)
 {
+    if (previous_input != mode)
+    {
+        dialog_pressed = 0;
+        swipe_mode = SWIPE_NONE;
+        previous_input = mode;
+    }
     if (mode != INPUT_DESCRIPTION && mode != INPUT_SPELL_TARGET)
         hide_description();
     page_input = mode;
@@ -46,6 +54,43 @@ T_WORD get_spell_target_message(T_WORD filter, void *message)
 T_WORD get_map_message(T_WORD filter, void *message)
 {
     return read_paged_message(filter, message, INPUT_MAP);
+}
+
+T_WORD get_dialog_message(T_WORD filter, void *message)
+{
+    return read_paged_message(filter, message, INPUT_DIALOG);
+}
+
+static int dialog_contains(int x, int y)
+{
+    /* Story text occupies (9, 50/55)..(149, 95), with portraits reaching y=46. */
+    return x >= 9 && x <= 149 && y >= 46 && y <= 95;
+}
+
+static T_WORD dialog_touch(T_GUI_HWND window, T_WORD msg, T_GUI_WPARAM flags, T_GUI_LPARAM point)
+{
+    int x = game_touch_x(point), y = game_touch_y(point);
+    T_WORD result = firmware->DefaultMainWinProc(window, msg, flags, point);
+    if (msg == MSG_LBUTTONDOWN || msg == MSG_LBUTTONDBLCLK)
+    {
+        dialog_pressed = dialog_contains(x, y);
+        dialog_x = x;
+        dialog_y = y;
+    }
+    else if (msg == MSG_MOUSEMOVE)
+    {
+        if (tap_moved(x, y, dialog_x, dialog_y) || !dialog_contains(x, y))
+            dialog_pressed = 0;
+    }
+    else if (msg == MSG_LBUTTONUP)
+    {
+        int confirm =
+            dialog_pressed && dialog_contains(x, y) && !tap_moved(x, y, dialog_x, dialog_y);
+        dialog_pressed = 0;
+        if (confirm)
+            return game_proc(window, MSG_KEYDOWN, SCANCODE_ENTER, 0);
+    }
+    return result;
 }
 
 static T_WORD page_touch(T_GUI_HWND window, T_WORD msg, T_GUI_WPARAM flags, T_GUI_LPARAM point)
@@ -121,6 +166,9 @@ T_WORD window_proc(T_GUI_HWND window, T_WORD msg, T_GUI_WPARAM key, T_GUI_LPARAM
     if (page_input == INPUT_MAP && (msg == MSG_LBUTTONDOWN || msg == MSG_LBUTTONUP ||
                                     msg == MSG_LBUTTONDBLCLK || msg == MSG_MOUSEMOVE))
         return map_touch(window, msg, key, data);
+    if (page_input == INPUT_DIALOG && (msg == MSG_LBUTTONDOWN || msg == MSG_LBUTTONUP ||
+                                       msg == MSG_LBUTTONDBLCLK || msg == MSG_MOUSEMOVE))
+        return dialog_touch(window, msg, key, data);
     if ((page_input == INPUT_PAGE || page_input == INPUT_DESCRIPTION ||
          page_input == INPUT_SPELL_TARGET) &&
         (msg == MSG_LBUTTONDOWN || msg == MSG_LBUTTONUP || msg == MSG_LBUTTONDBLCLK ||
@@ -129,6 +177,7 @@ T_WORD window_proc(T_GUI_HWND window, T_WORD msg, T_GUI_WPARAM key, T_GUI_LPARAM
         return page_touch(window, msg, key, data);
     if (msg == MSG_KILLFOCUS)
     {
+        dialog_pressed = 0;
         swipe_mode = SWIPE_NONE;
         cancel_menu_press();
         cancel_map_touch();
@@ -137,6 +186,7 @@ T_WORD window_proc(T_GUI_HWND window, T_WORD msg, T_GUI_WPARAM key, T_GUI_LPARAM
     {
         if (msg == MSG_KEYDOWN)
         {
+            dialog_pressed = 0;
             swipe_mode = SWIPE_NONE;
             cancel_menu_press();
             cancel_map_touch();
@@ -147,19 +197,35 @@ T_WORD window_proc(T_GUI_HWND window, T_WORD msg, T_GUI_WPARAM key, T_GUI_LPARAM
         {
         case SCANCODE_CURSORUP:
         case SCANCODE_CURSORBLOCKUP:
+#if FUMU_ROTATED_DISPLAY
             key = SCANCODE_CURSORBLOCKRIGHT;
+#else
+            key = SCANCODE_CURSORBLOCKUP;
+#endif
             break;
         case SCANCODE_CURSORRIGHT:
         case SCANCODE_CURSORBLOCKRIGHT:
+#if FUMU_ROTATED_DISPLAY
             key = SCANCODE_CURSORBLOCKDOWN;
+#else
+            key = SCANCODE_CURSORBLOCKRIGHT;
+#endif
             break;
         case SCANCODE_CURSORDOWN:
         case SCANCODE_CURSORBLOCKDOWN:
+#if FUMU_ROTATED_DISPLAY
             key = SCANCODE_CURSORBLOCKLEFT;
+#else
+            key = SCANCODE_CURSORBLOCKDOWN;
+#endif
             break;
         case SCANCODE_CURSORLEFT:
         case SCANCODE_CURSORBLOCKLEFT:
+#if FUMU_ROTATED_DISPLAY
             key = SCANCODE_CURSORBLOCKUP;
+#else
+            key = SCANCODE_CURSORBLOCKLEFT;
+#endif
             break;
         case SCANCODE_KEYPADENTER:
             key = SCANCODE_ENTER;
@@ -175,6 +241,7 @@ T_WORD get_game_message(T_GUI_pMsg msg, T_GUI_HWND window)
 {
     if (page_input == INPUT_NORMAL)
     {
+        dialog_pressed = 0;
         swipe_mode = SWIPE_NONE;
         hide_description();
     }

@@ -629,7 +629,7 @@ L_1259e: /* 0x0271259e, a417 */
 L_125a0: /* 0x027125a4, 1da0 */
     fumu_push(c, 0x027125a8u);
     r[7] = fumu_add(c, r[7], 0x0000000cu); /* delay slot */
-    oracle_140e4(c, 0x027140e4u);
+    fumu_adapter_call(c, FUMU_HOOK_get_dialog_message);
     goto L_125a8;
 L_125a6: /* 0x027125a6, 60c7 */
     r[7] = fumu_add(c, r[7], 0x0000000cu);

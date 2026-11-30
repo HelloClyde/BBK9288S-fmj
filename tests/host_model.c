@@ -170,6 +170,9 @@ extern FumuWord test_item_count,test_item_frames[],test_choose_item_count,test_c
 extern FumuWord test_equipment_count,test_equipment_frames[];
 void fumu_adapter_call(FumuContext *c,unsigned int hook)
 {
+    if (test_input_enabled && hook==FUMU_HOOK_get_dialog_message) {
+        ++test_input_adapter_count;fumu_recovered_io(c,0x027140e4);return;
+    }
     if (test_input_enabled && hook==FUMU_HOOK_get_description_message) {
         unsigned int index=test_equipment_count++;if (index>=1024) abort();
         FumuWord *out=test_equipment_frames+9*index;out[0]=c->r[7];

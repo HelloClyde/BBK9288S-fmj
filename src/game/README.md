@@ -1,6 +1,6 @@
 # C 游戏模块结构
 
-业务代码按职责放在 `src/game/`。原 9288T 寄存器、栈帧与固件调用集中在 `src/compat/9288t/`，横屏与触屏适配位于 `src/platform/v600/`，自动生成入口位于 `src/generated/9288t/`。完整布局见 [src/README.md](../README.md)。
+业务代码按职责放在 `src/game/`。原 9288T 寄存器、栈帧与固件调用集中在 `src/compat/9288t/`，9288S / V600 显示与触屏适配位于 `src/platform/9288s/`，自动生成入口位于 `src/generated/9288t/`。完整布局见 [src/README.md](../README.md)。
 
 | 目录 | 职责与主要入口 |
 | --- | --- |

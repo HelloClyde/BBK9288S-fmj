@@ -1,6 +1,6 @@
 #ifndef FUMU_COMPAT_9288T_BRIDGE_H
 #define FUMU_COMPAT_9288T_BRIDGE_H
-#include "platform/v600/sdk.h"
+#include "platform/9288s/sdk.h"
 long restored_main(void);
 T_WORD restored_read_message(T_WORD, void *);
 T_WORD restored_draw_description(T_WORD, T_WORD, T_WORD, T_WORD, T_WORD, const T_BYTE *);
