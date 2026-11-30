@@ -1,0 +1,183 @@
+#include "platform/v600/input.h"
+#include "compat/9288t/native_api.h"
+#include "platform/v600/context.h"
+#include "platform/v600/coordinates.h"
+#include "platform/v600/display.h"
+#include "platform/v600/map_input.h"
+#include "platform/v600/menu_input.h"
+
+enum
+{
+    SWIPE_NONE,
+    SWIPE_PAGE,
+    SWIPE_DESCRIPTION,
+    SWIPE_SCROLLING
+};
+
+static enum InputMode page_input;
+static int swipe_mode;
+static int swipe_x, swipe_y, swipe_offset;
+
+T_WORD read_paged_message(T_WORD filter, void *message, enum InputMode mode)
+{
+    if (mode != INPUT_DESCRIPTION && mode != INPUT_SPELL_TARGET)
+        hide_description();
+    page_input = mode;
+    T_WORD result = native_read_message(filter, message);
+    page_input = INPUT_NORMAL;
+    return result;
+}
+
+T_WORD get_page_message(T_WORD filter, void *message)
+{
+    return read_paged_message(filter, message, INPUT_PAGE);
+}
+
+T_WORD get_description_message(T_WORD filter, void *message)
+{
+    return read_paged_message(filter, message, INPUT_DESCRIPTION);
+}
+
+T_WORD get_spell_target_message(T_WORD filter, void *message)
+{
+    return read_paged_message(filter, message, INPUT_SPELL_TARGET);
+}
+
+T_WORD get_map_message(T_WORD filter, void *message)
+{
+    return read_paged_message(filter, message, INPUT_MAP);
+}
+
+static T_WORD page_touch(T_GUI_HWND window, T_WORD msg, T_GUI_WPARAM flags, T_GUI_LPARAM point)
+{
+    int x = game_touch_x(point);
+    int y = game_touch_y(point);
+    T_WORD result = firmware->DefaultMainWinProc(window, msg, flags, point);
+    if (msg == MSG_LBUTTONDOWN || msg == MSG_LBUTTONDBLCLK)
+    {
+        swipe_x = x;
+        swipe_y = y;
+        swipe_mode = SWIPE_PAGE;
+        if (page_input == INPUT_SPELL_TARGET)
+        {
+            /* The native target window draws its attribute panel at (77, 32)–(198, 127). */
+            if (x < 77 || x > 198 || y < 32 || y > 127)
+                swipe_mode = SWIPE_NONE;
+        }
+        if ((page_input == INPUT_DESCRIPTION || page_input == INPUT_SPELL_TARGET) &&
+            description_visible())
+        {
+            int offset = description_offset_at(x, y);
+            if (offset >= 0)
+            {
+                swipe_mode = SWIPE_DESCRIPTION;
+                swipe_offset = offset;
+            }
+            else if (page_input == INPUT_DESCRIPTION)
+            {
+                swipe_mode = SWIPE_NONE;
+            }
+        }
+        return result;
+    }
+    if (swipe_mode == SWIPE_NONE)
+        return result;
+
+    int delta = swipe_y - y;
+    int sideways = x - swipe_x;
+    int distance = delta < 0 ? -delta : delta;
+    int vertical = sideways <= distance && sideways >= -distance;
+    if (swipe_mode == SWIPE_DESCRIPTION && vertical && distance >= 2)
+        swipe_mode = SWIPE_SCROLLING;
+    int mode = swipe_mode;
+    if (msg == MSG_LBUTTONUP)
+        swipe_mode = SWIPE_NONE;
+    if (mode == SWIPE_SCROLLING && description_visible())
+    {
+        scroll_description(swipe_offset + delta);
+    }
+    else if (mode == SWIPE_PAGE && msg == MSG_LBUTTONUP && distance >= 20 && vertical)
+    {
+        T_GUI_WPARAM key = delta > 0 ? SCANCODE_PAGEDOWN : SCANCODE_PAGEUP;
+        return game_proc(window, MSG_KEYDOWN, key, 0);
+    }
+    return result;
+}
+
+T_WORD window_proc(T_GUI_HWND window, T_WORD msg, T_GUI_WPARAM key, T_GUI_LPARAM data)
+{
+    /* The game handles Exit in its own menus and destroys the window on return. */
+    if (msg == MSG_ERASEBKGND || msg == MSG_CLOSE)
+        return 0;
+    if (msg == MSG_PAINT)
+    {
+        repaint_display(window);
+        return 0;
+    }
+    if ((msg == MSG_LBUTTONDOWN || msg == MSG_LBUTTONUP || msg == MSG_LBUTTONDBLCLK ||
+         msg == MSG_MOUSEMOVE) &&
+        menu_owns_touch(msg, data))
+        return touch_menu_message(window, msg, key, data);
+    if (page_input == INPUT_MAP && (msg == MSG_LBUTTONDOWN || msg == MSG_LBUTTONUP ||
+                                    msg == MSG_LBUTTONDBLCLK || msg == MSG_MOUSEMOVE))
+        return map_touch(window, msg, key, data);
+    if ((page_input == INPUT_PAGE || page_input == INPUT_DESCRIPTION ||
+         page_input == INPUT_SPELL_TARGET) &&
+        (msg == MSG_LBUTTONDOWN || msg == MSG_LBUTTONUP || msg == MSG_LBUTTONDBLCLK ||
+         (msg == MSG_MOUSEMOVE &&
+          (swipe_mode == SWIPE_DESCRIPTION || swipe_mode == SWIPE_SCROLLING))))
+        return page_touch(window, msg, key, data);
+    if (msg == MSG_KILLFOCUS)
+    {
+        swipe_mode = SWIPE_NONE;
+        cancel_menu_press();
+        cancel_map_touch();
+    }
+    if (msg == MSG_KEYDOWN || msg == MSG_KEYUP)
+    {
+        if (msg == MSG_KEYDOWN)
+        {
+            swipe_mode = SWIPE_NONE;
+            cancel_menu_press();
+            cancel_map_touch();
+            if (key == SCANCODE_ESCAPE)
+                hide_description();
+        }
+        switch (key)
+        {
+        case SCANCODE_CURSORUP:
+        case SCANCODE_CURSORBLOCKUP:
+            key = SCANCODE_CURSORBLOCKRIGHT;
+            break;
+        case SCANCODE_CURSORRIGHT:
+        case SCANCODE_CURSORBLOCKRIGHT:
+            key = SCANCODE_CURSORBLOCKDOWN;
+            break;
+        case SCANCODE_CURSORDOWN:
+        case SCANCODE_CURSORBLOCKDOWN:
+            key = SCANCODE_CURSORBLOCKLEFT;
+            break;
+        case SCANCODE_CURSORLEFT:
+        case SCANCODE_CURSORBLOCKLEFT:
+            key = SCANCODE_CURSORBLOCKUP;
+            break;
+        case SCANCODE_KEYPADENTER:
+            key = SCANCODE_ENTER;
+            break;
+        default:
+            break;
+        }
+    }
+    return game_proc(window, msg, key, data);
+}
+
+T_WORD get_game_message(T_GUI_pMsg msg, T_GUI_HWND window)
+{
+    if (page_input == INPUT_NORMAL)
+    {
+        swipe_mode = SWIPE_NONE;
+        hide_description();
+    }
+    present();
+    return firmware->GetMessage(msg, window ? window : game_window);
+}

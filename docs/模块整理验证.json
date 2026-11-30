@@ -1,0 +1,176 @@
+{
+  "structure": {
+    "original_functions": 601,
+    "current_functions": 601,
+    "body_tokens_match": true,
+    "per_function_binding_includes_match": true,
+    "platform_bindings_identical": true,
+    "game_modules": [
+      "app",
+      "combat",
+      "inventory",
+      "party",
+      "render",
+      "resources",
+      "runtime",
+      "save",
+      "script",
+      "ui",
+      "world"
+    ],
+    "game_sources": 51,
+    "abi_sources": 21,
+    "old_interaction_lines": 3175,
+    "notes": "Only private symbol names and the equivalent Words64/FumuBinary64 alias are normalized. Semantic operation pairs and original binding tables are verified separately.",
+    "revision": "domain-modules-v1",
+    "domain_directories": 12,
+    "production_sources": 75,
+    "source_registry": "tools/source_layout.py",
+    "module_guide": "src/game/README.md",
+    "module_checks": 4,
+    "original_binding_tables_identical": true,
+    "previous_executable_sha256": "dfa3d65540a0ce396c7911b27f6900cb4f92d2658de3f3f5ff786d11f7427182",
+    "executable_sha256": "721f4bf8800df6587e54de1d11804dac9dd6a935b12ae3cf270ed0184a96c3d1",
+    "source_list": {
+      "app": [
+        "application.c",
+        "cleanup.c",
+        "host.c",
+        "optional.c",
+        "presentation.c"
+      ],
+      "combat": [
+        "actions.c",
+        "animation.c",
+        "commands.c",
+        "control.c",
+        "presentation.c",
+        "rewards.c",
+        "round.c",
+        "rules.c",
+        "status.c"
+      ],
+      "inventory": [
+        "equipment.c",
+        "menu.c",
+        "trade.c",
+        "use.c"
+      ],
+      "party": [
+        "abilities.c",
+        "actors.c",
+        "progression.c",
+        "status.c"
+      ],
+      "render": [
+        "animation.c",
+        "graphics.c",
+        "surface.c"
+      ],
+      "resources": [
+        "resources.c"
+      ],
+      "runtime": [
+        "format.c",
+        "integer.c",
+        "numeric.c",
+        "softfloat.c",
+        "util.c"
+      ],
+      "save": [
+        "archive.c",
+        "files.c",
+        "load_menu.c",
+        "menu.c",
+        "records.c"
+      ],
+      "script": [
+        "dialog.c",
+        "script.c"
+      ],
+      "ui": [
+        "abilities.c",
+        "common.c",
+        "events.c",
+        "list.c",
+        "main_menu.c",
+        "messages.c"
+      ],
+      "world": [
+        "control.c",
+        "encounters.c",
+        "input.c",
+        "map.c",
+        "movement.c",
+        "npc.c",
+        "scene.c"
+      ]
+    },
+    "abi_files": [
+      "src/restored/abi/actor.c",
+      "src/restored/abi/archive.c",
+      "src/restored/abi/battle.c",
+      "src/restored/abi/display.c",
+      "src/restored/abi/filesystem.c",
+      "src/restored/abi/format.c",
+      "src/restored/abi/game.c",
+      "src/restored/abi/graphics.c",
+      "src/restored/abi/integer.c",
+      "src/restored/abi/io.c",
+      "src/restored/abi/libc.c",
+      "src/restored/abi/lifecycle.c",
+      "src/restored/abi/map.c",
+      "src/restored/abi/numeric.c",
+      "src/restored/abi/platform.c",
+      "src/restored/abi/resource.c",
+      "src/restored/abi/save.c",
+      "src/restored/abi/save_sections.c",
+      "src/restored/abi/script.c",
+      "src/restored/abi/softfloat.c",
+      "src/restored/abi/startup.c"
+    ],
+    "regression_note": "Migration initially omitted a function-local script binding include; restored,then2400 targeted script cases and112 full groups passed. In-function binding includes are included in the final comparison."
+  },
+  "build": {
+    "recovered_sha256": "721f4bf8800df6587e54de1d11804dac9dd6a935b12ae3cf270ed0184a96c3d1",
+    "code_bytes": 469549,
+    "memory_limit_bytes": 1048576,
+    "resource_bytes": 701577,
+    "initialized_data_bytes": 8060,
+    "original_text_bytes": 90960,
+    "original_text_embedded": false,
+    "original_code_range_zeroed": true,
+    "resource_library_identical": true
+  },
+  "host_groups": 112,
+  "host_seconds": 169.683,
+  "native": {
+    "revision": "domain-modules-v1",
+    "sha256": "721f4bf8800df6587e54de1d11804dac9dd6a935b12ae3cf270ed0184a96c3d1",
+    "build_entries": 398,
+    "scope": "Final modular build:startup,normal load,map/menu,complete small-bee battle,inventory item use,touch page,normal reload,end-game cleanup to title,new-game intro/story,normal NAND shutdown.",
+    "hp_before": 150,
+    "hp_after_battle": 144,
+    "experience_before": 0,
+    "experience_after": 2,
+    "enemy_records_cleared": true,
+    "hp_after_item": 150,
+    "bag_count_before": 6,
+    "bag_count_after": 5,
+    "normal_reload_state_matches": true,
+    "script_positions": [
+      889,
+      1239
+    ],
+    "unknown_call_fault": 0,
+    "game_error": 0,
+    "save_files_unchanged": {
+      "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+      "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+      "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+      "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+    },
+    "normal_nand_shutdown": true,
+    "note": "No whole-story clear,hardware test or new cross-process save-write persistence test in this batch."
+  }
+}

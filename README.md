@@ -1,6 +1,8 @@
 # 伏魔记 · 听说王 600（V600）
 
-这个移植使用 9288T 原版程序和资源。移植层把游戏的 240×160 画面旋转输出到听说王 600 的屏幕，并把按键转换成原游戏接受的键码。
+这个移植以 9288T 原版《伏魔记》为依据。默认构建已改为从 C 编译游戏主体，原版 EXE 只提供资源、图标和初始化数据，不再复制原版机器码。移植层把游戏的 240×160 画面旋转输出到听说王 600 的屏幕，并把按键转换成原游戏接受的键码。
+
+**398/398 个索引入口均已恢复为高层 C，覆盖全部 32,386 条非前缀指令；待恢复入口为 0。** 整个 `src` 已按 [game / platform / compat / generated 四层](src/README.md) 整理，游戏内部继续按职责划分。正式生成目录仅保留调用桥接，不再包含寄存器级业务函数。完整 113 组主机回归、最后 14 个入口的 5,600 组控制层差分、目标与 legacy 适配构建通过；本次整理后的构建已在模拟器验证启动、读档、地图菜单和移动、完整战斗、地图药品使用、重读和新游戏剧情。原 EXE 仍提供资源、图标与初始化数据。[范围与验证](docs/C还原进度.md) · [游戏主流程](docs/游戏主流程.md)
 
 ## 安装与操作
 
@@ -28,17 +30,38 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| [landscape.c](landscape.c) | 程序入口、窗口管理和固件服务适配 |
-| [src/display.c](src/display.c) | 横屏输出、绘图、文字和说明框滚动 |
-| [src/input.c](src/input.c) | 原生消息循环、方向键映射和滑动手势 |
-| [src/map.c](src/map.c) | 地图点按、碰撞、寻路和逐格移动 |
-| [src/menus.c](src/menus.c) | 标题、存读档、菜单和战斗点选 |
-| [src/adapter.h](src/adapter.h) | 移植模块之间的接口和横屏触摸坐标 |
-| [src/native_9288t.h](src/native_9288t.h) | 已确认的原版调用地址、C 参数类型和数据布局 |
+| [src/platform/v600/application.c](src/platform/v600/application.c) | 程序入口、窗口管理和固件服务适配 |
+| [src/platform/v600/display.c](src/platform/v600/display.c) | 横屏输出、绘图、文字和说明框滚动 |
+| [src/platform/v600/input.c](src/platform/v600/input.c) | 原生消息循环、方向键映射和滑动手势 |
+| [src/platform/v600/map_input.c](src/platform/v600/map_input.c) | 地图点按、碰撞、寻路和逐格移动 |
+| [src/platform/v600/menu_input.c](src/platform/v600/menu_input.c) | 标题、存读档、菜单和战斗点选 |
+| [src/platform/v600/context.h](src/platform/v600/context.h) | 固件、窗口状态与画布尺寸；各组件分别提供同名头文件 |
+| [src/platform/v600/coordinates.h](src/platform/v600/coordinates.h) | 横屏触摸坐标转换与拖动阈值 |
+| [src/compat/9288t/native_api.h](src/compat/9288t/native_api.h) | 已确认的原版调用地址、C 参数类型和数据布局 |
+| [src/README.md](src/README.md) | 完整源码四层结构、接口归属与格式检查 |
+| [src/game/README.md](src/game/README.md) | 模块结构与接口说明：12 个职责目录、业务与 ABI 分层、构建清单 |
+| [src/game/app/](src/game/app/) | 应用启动、窗口、局生命周期和清理 |
+| [src/game/world/](src/game/world/) | 地图、场景、NPC、移动与遭遇 |
+| [src/game/party/](src/game/party/) | 人物模型、属性、法术和升级 |
+| [src/game/inventory/](src/game/inventory/) | 背包、交易、装备和地图道具 |
+| [src/game/combat/](src/game/combat/) | 战斗规则、指令、动作、回合、状态和表现 |
+| [src/game/script/](src/game/script/) | 剧情字节码、事件、资源调用和对话 |
+| [src/game/save/](src/game/save/) | 存档编码、文件服务、归档和存读档菜单 |
+| [src/game/resources/](src/game/resources/) | 资源目录、定义装载和精灵绑定 |
+| [src/game/render/](src/game/render/) | 绘图、画面备份与时间轴动画 |
+| [src/game/ui/](src/game/ui/) | 事件上下文、主菜单、列表和文字界面 |
+| [src/game/runtime/](src/game/runtime/) | 字符串、整数、格式化、软件浮点和位运算 |
+| [src/game/core/](src/game/core/) | 32 位数据地址、内存访问与小端读写 |
+| [src/compat/9288t/abi/](src/compat/9288t/abi/) | 原地址入口到 C 业务接口的调用约定与固件绑定 |
+| [src/generated/9288t/](src/generated/9288t/) | 自动生成的原地址包装、覆盖清单和测试用原指令对照 |
+| [src/compat/9288t/runtime.c](src/compat/9288t/runtime.c) | 原 CPU 寄存器、标志和可寻址栈的兼容操作 |
+| [src/compat/9288t/bridge.c](src/compat/9288t/bridge.c) | 固件与横屏触屏层的调用桥接及回调重入 |
+| [tools/source_layout.py](tools/source_layout.py) | 目标构建与主机回归共用的模块源文件清单 |
+| [tools/restore_c.py](tools/restore_c.py) | 可重复生成与核对 C 实现，遇到未知指令或非法入口报错 |
 
-程序段内 1707 条直接调用指向 381 个入口，加上已确认的程序入口和窗口回调，共整理出 383 个入口。索引中的调用地址指向 `call` 或 `call.d` 指令本身。用途未确认的条目保留空栏，间接调用入口只列了已确认的部分。[查看原版函数索引](原版函数索引.tsv)
+程序段内 1707 条直接调用指向 381 个入口，加上已确认的程序入口和窗口回调，初始整理出 383 个入口；数值、文件和控制流分析又确认了十五个入口，目前为 398 个。软件浮点区段分析补入共享加法、单精度运算及比较包装的六个入口；另行补入的 `0x0270143E` 识别三组数字串。其中数字绘制区新增确认 `0x027001F8` 的独立“绘数并等待”函数体；索引校正与语义恢复分别记录。部分新补入口尚未发现直接调用，识别依据及行为见对应说明。索引中的调用地址指向 `call` 或 `call.d` 指令本身。用途未确认的条目保留空栏，间接调用入口只列了已确认的部分。[查看原版函数索引](原版函数索引.tsv)
 
-移植工程编译上述 C 文件，将适配代码接到原版的 S1C33 机器码上。`build.py` 的 `INPUT_PATCHES` 按适配入口记录原版调用位置。
+默认构建编译主体和适配层全部 C 文件。原来的直接调用点变为 C 调用；间接调用和跳转表按已确认地址分派到 C 函数。运行时没有原版机器码解释器。`build.py` 的 `INPUT_PATCHES` 记录 39 个适配调用点，恢复器将其变为带类型的 C 适配调用。
 
 仓库中的 [原版反汇编清单](reference/原版反汇编.txt) 在汇编旁标出函数索引、直接调用地址和 C 适配函数对应的原版调用点。入口之间可能包含数据或尚未识别的间接调用入口，可用地址和调用关系定位改动位置。要从本地原版 EXE 重新生成清单，在项目目录运行以下命令。
 
@@ -57,7 +80,17 @@ python -X utf8 .\build.py '..\original\伏魔记.exe' `
   --facade '..\BBK9288S-600-BBasic\src'
 ```
 
-构建器按 SHA-256 校验输入版本，然后编译显示和输入适配层、制作 D300 文件头，并更新原资源索引中的文件偏移。
+构建器按 SHA-256 校验输入版本，并检查生成的 C 文件与原版反汇编一致，然后编译 C 主体与适配层、制作 D300 文件头、更新资源尾部的文件偏移。链接脚本继续检查 1 MB 程序内存限制。
+
+重新生成 C、运行主机验证、检查产物没有嵌入原版程序段：
+
+```powershell
+python -X utf8 .\tools\restore_c.py '..\original\伏魔记.exe'
+python -X utf8 -m unittest discover -s tests -v
+python -X utf8 .\tools\audit_executable.py '..\original\伏魔记.exe' '.\dist\伏魔记.exe'
+```
+
+主机验证需要 GCC（可通过 `CC` 指定；Windows 自动识别 MSYS2 UCRT64）。`--work-dir` 可保留 ELF 和对象文件用于调试。`--legacy` 仍可构建旧机器码补丁版用于对照，此模式不能称为 C 主体还原版。
 
 ## 上游依赖与致谢
 
@@ -68,6 +101,8 @@ python -X utf8 .\build.py '..\original\伏魔记.exe' `
 - 本地 S1C33 工具链基于 [`llvm-s1c33` 的 `f6e7f2d`](https://github.com/autch/llvm-s1c33/commit/f6e7f2d31f56b80e74f116f96f6fac5ffb126cf7)，使用 BBK GNU33 ABI 补丁。
 
 ## 验证
+
+C 还原版的独立验证及边界见 [C 还原进度](docs/C还原进度.md)。本节以下保留此前二进制适配版的验证记录；尚未在 C 还原版完成同等范围的战斗和全流程复测。
 
 使用内核标识 `0100200701202201` 的听说王 600 固件在模拟器中验证了启动、序章、开局对话、四向移动、菜单、存读档和退出。重启模拟器后从「再续前缘」读取了先前保存的进度。模拟器面板为 160×240，截图顺时针转 90° 即为游戏画面。
 

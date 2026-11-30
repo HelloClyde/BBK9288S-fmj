@@ -1,0 +1,2804 @@
+{
+  "source_sha256": "0487c9a0ddcca4f383d020f662039c79393426c19d59744133e772eaaa5900e0",
+  "text_sha256": "bebd5ac51058dd7b7d6bf6a201bf01a2919decff547635914cb22166c7359fe4",
+  "listing_sha256": "796d63ecde4c2ea7a8e0321cf04397dc4f4f041002f05d8a48dc78be33955b9b",
+  "listing_digest_encoding": "UTF-8 with normalized LF newlines",
+  "level": "high-level C with original ABI entry wrappers",
+  "high_level_routines": {
+    "0x027066e8": "read_le16",
+    "0x027066f4": "read_le32",
+    "0x02706716": "write_le16",
+    "0x02706722": "write_le32",
+    "0x0270d7ee": "actor_unpack",
+    "0x0270da1a": "actor_pack",
+    "0x0270dc3a": "saved_actor_size",
+    "0x02700014": "initialize_service_tables",
+    "0x0270005e": "initialize_crt_state",
+    "0x0270349a": "backup_surface",
+    "0x02706340": "restore_surface",
+    "0x0270dd02": "save_section_unpack",
+    "0x0270e078": "save_section_pack",
+    "0x0270eaec": "front_interaction",
+    "0x0270eba0": "npc_at",
+    "0x0270ebe6": "map_event",
+    "0x027140e4": "read_game_event",
+    "0x02714172": "initialize_window",
+    "0x027155bc": "random",
+    "0x027155e6": "random_seed",
+    "0x027155ee": "strcat",
+    "0x02715602": "strlen",
+    "0x0271560e": "strncmp",
+    "0x02715628": "strcpy",
+    "0x02715634": "memcpy",
+    "0x02715644": "memset",
+    "0x02715652": "digit_or_zero",
+    "0x027162c8": "signed_quotient",
+    "0x027162ee": "unsigned_quotient",
+    "0x0271630c": "signed_remainder",
+    "0x02716332": "unsigned_remainder",
+    "0x027115e0": "script_set_encounter_text",
+    "0x02711df2": "script_consume_item_or_branch",
+    "0x0271206a": "script_branch_inventory_quantity",
+    "0x0271339c": "script_remove_up_to_99_or_branch",
+    "0x0271345e": "script_remove_one_or_branch",
+    "0x02711a44": "script_set_npc_motion_mode",
+    "0x02711ad4": "script_restore_hp_percent",
+    "0x02711bc8": "script_branch_actor_attribute",
+    "0x02711eb0": "script_random_branch",
+    "0x02711f26": "script_branch_variable_order",
+    "0x02712b0a": "script_set_save_prefix",
+    "0x02712bb2": "script_assign_actor_attribute",
+    "0x02712cda": "script_add_actor_attribute",
+    "0x02711444": "script_select_party_identity",
+    "0x0271146e": "script_save_and_remove_party_identity",
+    "0x02711912": "script_subtract_counter_floor_zero",
+    "0x02711956": "script_assign_counter_clamp_99999",
+    "0x02711bb0": "script_clear_npcs",
+    "0x02709edc": "clear_event_bit",
+    "0x02711668": "script_flag_6b37_on",
+    "0x02711680": "script_flag_6b37_off",
+    "0x02711fc8": "script_set_mode_2",
+    "0x02712024": "script_flag_6b3c_off",
+    "0x0271203c": "script_flag_6b3c_on",
+    "0x027122a6": "script_end_and_remember_location",
+    "0x027122d6": "script_jump",
+    "0x0271263a": "script_branch_variable_equal",
+    "0x027125ea": "script_skip_3",
+    "0x027125fa": "script_assign_variable",
+    "0x027126a6": "script_add_variable",
+    "0x027126ea": "script_subtract_variable",
+    "0x027127ae": "script_skip_13",
+    "0x02713210": "script_copy_variable",
+    "0x0271272e": "script_branch_event_set",
+    "0x02712806": "script_set_event",
+    "0x0271285c": "script_clear_event",
+    "0x027132fc": "script_branch_counter_below",
+    "0x027134d6": "script_set_mode_and_parameter",
+    "0x02713522": "script_flag_67b9_on",
+    "0x0271353a": "script_flag_67b9_off",
+    "0x02713602": "script_set_option_64f7",
+    "0x0271362c": "script_set_option_64f6",
+    "0x02715d70": "binary64_not_equal",
+    "0x02715d7c": "binary64_greater",
+    "0x02715d64": "binary64_not_equal_alias",
+    "0x0270bbba": "apply_prefix_sign16",
+    "0x027162a4": "leading_zero_count64",
+    "0x02715d88": "binary64_less_a",
+    "0x02715d94": "binary64_less_b",
+    "0x02715da0": "binary64_greater_b",
+    "0x02715dac": "binary64_bit_order",
+    "0x02715df2": "binary64_integer_bits",
+    "0x02715e6e": "int32_to_binary64",
+    "0x02715eea": "int32_to_binary32_truncate",
+    "0x02715660": "binary64_subtract",
+    "0x02715666": "binary64_add",
+    "0x0271586e": "binary32_subtract",
+    "0x02715874": "binary32_add",
+    "0x027159d8": "binary64_divide",
+    "0x02715bf6": "binary32_divide",
+    "0x02715f5c": "binary64_multiply",
+    "0x0271615c": "binary32_multiply",
+    "0x02713dbc": "file_seek_error",
+    "0x02713dd6": "file_read_error",
+    "0x02713df8": "file_write_error",
+    "0x02713e1a": "file_close_error",
+    "0x02713e34": "file_close_and_remove",
+    "0x0270dc40": "find_save_path",
+    "0x0270ceae": "remove_temporary_saves",
+    "0x0270d064": "read_save_summary",
+    "0x027065a0": "save_actor_file",
+    "0x0270667c": "save_actor_identity_retry",
+    "0x0270d730": "load_party_snapshot",
+    "0x0270cf4a": "load_actor_identity",
+    "0x0270d0d8": "load_game_snapshot",
+    "0x0270bd22": "initialize_resources_and_game_state",
+    "0x0270d192": "save_game_snapshot",
+    "0x02713bfe": "optional_request_noop",
+    "0x02713c00": "optional_stop_noop",
+    "0x02713c02": "optional_probe_returns_zero",
+    "0x02713c06": "optional_byte_option_noop",
+    "0x02713c08": "optional_word_option_noop",
+    "0x02706358": "resume_optional_request",
+    "0x0270acfc": "script_optional_request",
+    "0x027063ba": "allocate_first_empty_party_actor",
+    "0x02706416": "allocate_npc_slot",
+    "0x027100fc": "load_entity_definition",
+    "0x02707840": "decode_item_record",
+    "0x02709e64": "update_item_resource_event",
+    "0x0271014a": "load_actor_definition",
+    "0x0270aa3a": "add_inventory_item",
+    "0x0270ab0a": "remove_inventory_item",
+    "0x0270abac": "find_active_inventory_item",
+    "0x02706462": "select_party_actor_identity",
+    "0x027064ac": "allocate_actor_blocks",
+    "0x0270e400": "pack_actor_byte_result",
+    "0x0270e40c": "saved_actor_byte_size",
+    "0x027059da": "remove_party_actor_identity",
+    "0x02705acc": "remove_npc_slot",
+    "0x02713656": "release_heap_pointer",
+    "0x0270c1ca": "cleanup_game_resources",
+    "0x0270ac78": "end_game_to_title",
+    "0x0270d2b2": "merge_actor_archive",
+    "0x02700602": "initialize_battle_state",
+    "0x027023e0": "party_physical_hit",
+    "0x02702688": "battle_turn_order",
+    "0x02702bce": "tick_battle_effects",
+    "0x027031c6": "party_effect_amounts",
+    "0x02703ea2": "enemy_effect_amounts",
+    "0x02704b32": "choose_living_party_member",
+    "0x0270b7a6": "clamp_combat_stats",
+    "0x0270b4d6": "apply_equipment_and_consumable_effects",
+    "0x027104b2": "load_enemy_definition",
+    "0x027017ec": "choose_enemy_action",
+    "0x0270282c": "validate_party_action",
+    "0x0270f99c": "apply_level_progress",
+    "0x0270b640": "replace_equipment_attribute_effects",
+    "0x0270fbd0": "count_level_advances",
+    "0x0270ff38": "release_present_encounter_enemies",
+    "0x027010dc": "select_random_enemy_identities",
+    "0x0270251a": "update_defense_targets",
+    "0x02702fc2": "update_poses_with_neutral_actions",
+    "0x02704ff6": "apply_battle_text_request",
+    "0x0270b6ac": "adjust_combat_attribute",
+    "0x0270b76c": "adjust_wrapping_byte",
+    "0x0270b91c": "combine_stat_changes",
+    "0x02701400": "previous_party_command_slot",
+    "0x0270143e": "recognize_three_digit_group",
+    "0x0270148e": "clear_defense_poses",
+    "0x0270217e": "battle_outcome",
+    "0x02702572": "roll_automatic_defense",
+    "0x02702652": "restore_zero_hp_to_one",
+    "0x027029f2": "accumulate_battle_loot",
+    "0x02702a84": "roll_party_escape",
+    "0x027030f4": "clear_selected_statuses",
+    "0x02703184": "action_special_targeting",
+    "0x027039c2": "reduce_enemy_resource",
+    "0x027041be": "roll_attribute_check",
+    "0x02704226": "update_all_party_poses",
+    "0x0270425c": "update_party_pose",
+    "0x02704312": "settle_selected_enemies",
+    "0x02704346": "settle_defeated_enemy",
+    "0x0270441c": "release_and_clear_enemy",
+    "0x02704a72": "choose_present_party_member",
+    "0x02704c48": "choose_present_enemy",
+    "0x0270503c": "set_battle_text",
+    "0x02705080": "battle_text_length",
+    "0x02705564": "battle_effect_position",
+    "0x0270f244": "refresh_map_tile_cache",
+    "0x0270f74a": "append_spaces_using_byte_length",
+    "0x02710a42": "find_resource_directory_entry",
+    "0x027109ea": "resource_pointer",
+    "0x027103d2": "load_npc_definition",
+    "0x027106f4": "load_map_resources",
+    "0x0270cace": "rebind_npc_sprite_resources",
+    "0x0270cb4c": "rebind_party_sprite_resources",
+    "0x02710bd8": "resolve_resource_query",
+    "0x02710e18": "npc_sprite_frame_pointer",
+    "0x02714e98": "format_unsigned_digits",
+    "0x027154ae": "generate_decimal_digits",
+    "0x02700056": "format_stream_return_zero_stub",
+    "0x02714734": "format_output",
+    "0x02714702": "format_string",
+    "0x02714f6a": "format_binary64_segments",
+    "0x02714c1a": "format_conversion",
+    "0x02713666": "draw_byte_character",
+    "0x027136d0": "draw_two_byte_character",
+    "0x02710872": "draw_optional_resource_frame",
+    "0x0271092e": "draw_resource_frame_to_backbuffer",
+    "0x027107c6": "draw_resource_decimal_number",
+    "0x0270e934": "draw_active_party_map_sprite",
+    "0x02713742": "draw_text_twice",
+    "0x027137a4": "save_rectangle_pixels",
+    "0x027137ca": "restore_rectangle_pixels",
+    "0x02713a2a": "fill_screen_twice",
+    "0x02713ac4": "fill_inclusive_rectangle",
+    "0x02713b5a": "draw_image_area_twice",
+    "0x02713bcc": "draw_virtual_bitmap_rectangle",
+    "0x02713c40": "draw_two_plane_bitmap_size",
+    "0x02713e64": "invert_screen_rectangle",
+    "0x027141d6": "draw_line",
+    "0x02714246": "draw_rectangle_and_invalidate",
+    "0x027142b6": "display_or_copy_frame",
+    "0x02714318": "draw_two_plane_bitmap_rectangle",
+    "0x027144b6": "shift_byte_bit",
+    "0x027144d0": "exchange_leading_bits",
+    "0x02714548": "draw_raw_virtual_bitmap",
+    "0x0271456a": "image_plane_byte_length",
+    "0x0271459c": "draw_wrapped_mixed_width_text",
+    "0x027000d2": "draw_integer_characters",
+    "0x0270019a": "draw_debug_hex",
+    "0x027001d4": "draw_debug_hex_and_wait",
+    "0x027001e2": "draw_integer_at",
+    "0x027001f8": "draw_integer_at_and_wait",
+    "0x0271135a": "script_change_map_and_redraw",
+    "0x0271199e": "script_teach_ability",
+    "0x02711d8c": "script_scroll_inline_text",
+    "0x02712254": "script_move_npc",
+    "0x0270fe8a": "teach_ability_range",
+    "0x0270fe04": "resolve_level_up_and_learning",
+    "0x0270fd5e": "set_actor_level",
+    "0x0270ac0e": "script_set_actor_level",
+    "0x0270f342": "finish_battle_victory",
+    "0x0270587a": "spawn_entity_and_draw",
+    "0x02700774": "load_encounter_enemies",
+    "0x027114ac": "script_spawn_kind4_npc",
+    "0x02712154": "script_spawn_party_actor",
+    "0x027121ac": "script_spawn_kind2_npc",
+    "0x0270cbe0": "reload_current_map",
+    "0x027112c4": "restart_script_scene",
+    "0x027127be": "script_change_scene",
+    "0x02711518": "script_remove_map_npc_alias",
+    "0x027078d0": "select_ability_menu",
+    "0x0270093a": "choose_party_spell_action",
+    "0x027008b8": "choose_party_physical_target",
+    "0x02708386": "draw_actor_stat_pages",
+    "0x02709712": "apply_map_ability_to_selected_party",
+    "0x02709624": "run_map_ability_menu",
+    "0x02708872": "browse_party_status_pages",
+    "0x0270c8d4": "save_from_menu",
+    "0x02712054": "script_save_game",
+    "0x02709f0a": "select_item_menu",
+    "0x02708254": "select_filtered_item",
+    "0x0270998c": "select_trade_quantity",
+    "0x02709c60": "sell_items",
+    "0x0270a6a0": "buy_items",
+    "0x02711a2e": "script_sell_items",
+    "0x02713258": "script_buy_items",
+    "0x02700cb8": "choose_combined_party_action",
+    "0x027071bc": "compare_equipment_stats",
+    "0x02708d8a": "equip_from_inventory",
+    "0x027011ea": "choose_battle_item_action",
+    "0x02700b48": "choose_battle_other_command",
+    "0x027002f2": "choose_party_commands",
+    "0x02706f68": "equip_selected_inventory_slot",
+    "0x02706742": "browse_party_equipment",
+    "0x02710efc": "execute_script_bytecode",
+    "0x0271126c": "dispatch_script_event",
+    "0x0270ce66": "start_script_resource",
+    "0x02713552": "call_script_resource",
+    "0x027135e8": "call_optional_script",
+    "0x02713360": "script_call_resource",
+    "0x02710c10": "draw_large_map_npc",
+    "0x02710d10": "draw_grid_map_npc",
+    "0x02710be0": "draw_map_npc_by_kind",
+    "0x0270ea60": "draw_all_map_npcs",
+    "0x0270f002": "draw_cached_map_tile",
+    "0x0270efc6": "restore_npc_background_tiles",
+    "0x0270ea92": "erase_map_npc_and_present",
+    "0x0270f174": "draw_cached_map_and_snapshot",
+    "0x0270f12e": "draw_map_coordinate_overlay",
+    "0x02705764": "draw_battle_resource_to_frame",
+    "0x02705788": "draw_battle_resource_to_window",
+    "0x027014ba": "draw_battle_marker",
+    "0x027007c8": "draw_enemy_sprite",
+    "0x02703baa": "draw_battle_actor_status_panel",
+    "0x02705462": "draw_battle_scene",
+    "0x02705360": "draw_battle_message_border",
+    "0x02700176": "wait_confirm_or_escape",
+    "0x027057c2": "wait_timer_ticks_or_key",
+    "0x02714622": "wait_animation_timer_or_key",
+    "0x02703b2e": "view_battle_actor_status",
+    "0x0270cc0a": "confirm_dialog",
+    "0x0270c642": "select_save_slot",
+    "0x02713f22": "game_window_callback",
+    "0x02713c0a": "sum_clock_components",
+    "0x0270f09a": "show_encoded_map_error",
+    "0x02703af2": "draw_battle_layout_number",
+    "0x02713018": "show_embedded_picture",
+    "0x02713d6e": "open_file_and_cache_path",
+    "0x02714462": "file_length_preserving_position",
+    "0x02705ce4": "play_resource_timeline",
+    "0x02704cf2": "play_battle_effect",
+    "0x0270a8c0": "draw_description_page",
+    "0x0271383c": "show_centered_message",
+    "0x027122fc": "script_show_dialog",
+    "0x0270aed2": "script_choose_two",
+    "0x02707e04": "select_text_list",
+    "0x02712892": "script_face_entities",
+    "0x027129fa": "script_set_entity_pose",
+    "0x0270eca8": "choose_npc_roaming_destination",
+    "0x027046da": "animate_party_maneuver",
+    "0x02704890": "animate_party_retreat",
+    "0x02705276": "draw_battle_change_number",
+    "0x027049ae": "draw_battle_actor_pose",
+    "0x0270f788": "show_party_stat_comparison",
+    "0x0270f482": "show_battle_rewards",
+    "0x02705c9a": "advance_npc_frame_and_redraw_map",
+    "0x0270ef28": "advance_npc_frame_after_background_restore",
+    "0x0270e8ee": "redraw_dirty_map_layers",
+    "0x027113dc": "script_set_camera_and_redraw",
+    "0x02712218": "script_erase_and_remove_npc",
+    "0x0270ac84": "script_start_npc_animation",
+    "0x02712b82": "script_redraw_map",
+    "0x02711fd2": "script_show_timed_message",
+    "0x02713416": "script_show_waiting_message",
+    "0x02712b62": "script_show_map_name",
+    "0x02706556": "show_saving_message",
+    "0x0270f6d6": "show_actor_level_message",
+    "0x02705836": "load_map_and_show_camera",
+    "0x02710eae": "show_message_and_grant_item",
+    "0x0270c602": "find_last_intro_animation",
+    "0x027112ea": "load_current_script_resource",
+    "0x02704466": "animate_party_action",
+    "0x027055d0": "animate_battle_reaction",
+    "0x02705b18": "move_npc_to_script_coordinates",
+    "0x0270eda8": "step_roaming_npc_with_collision",
+    "0x0271306e": "script_choose_fixed_width_list",
+    "0x02712f8a": "scroll_text_with_embedded_pictures",
+    "0x0270f5c4": "present_and_grant_battle_loot",
+    "0x0270ffca": "attempt_steal_enemy_item",
+    "0x0270fc90": "show_two_line_panel",
+    "0x02703a10": "draw_party_command_panel",
+    "0x02703022": "animate_new_battle_statuses",
+    "0x0270c4e6": "select_intro_animation",
+    "0x027025dc": "play_defeat_animation_and_restore_zero_hp",
+    "0x027003cc": "select_battle_command_ring",
+    "0x02700e6c": "select_battle_target",
+    "0x027050c4": "show_battle_change_sequence",
+    "0x02712e5a": "scroll_resource_text",
+    "0x02703dfe": "apply_party_inflicted_statuses",
+    "0x0270fc1c": "learn_ability_and_notify",
+    "0x0270ec2c": "update_all_npc_motion",
+    "0x0270ffaa": "run_steal_action",
+    "0x0270ba1a": "apply_party_combat_modifiers",
+    "0x0270badc": "apply_enemy_combat_modifiers",
+    "0x0270adae": "script_play_resource_animation",
+    "0x02711520": "script_grant_item_and_notify",
+    "0x02711870": "script_grant_money_and_notify",
+    "0x0270bc9a": "report_game_error",
+    "0x0270c3a6": "play_opening_splash",
+    "0x0270b164": "apply_party_combat_effect",
+    "0x0270b322": "apply_enemy_combat_effect",
+    "0x027034b2": "apply_party_effect_targets",
+    "0x027034ee": "apply_enemy_effect_targets",
+    "0x027057ac": "show_battle_change_call",
+    "0x02702b38": "apply_party_regeneration",
+    "0x02702ed6": "apply_poison_tick",
+    "0x027033e0": "restore_party_drained_totals",
+    "0x027040fe": "restore_enemy_drained_totals",
+    "0x027038e6": "drain_enemy_resource_and_restore_actor",
+    "0x02702354": "resolve_party_physical_hit",
+    "0x02702d48": "apply_confusion_hit",
+    "0x02701f8e": "resolve_enemy_physical_hit",
+    "0x02701f4e": "run_party_physical_attack",
+    "0x0270221e": "run_combined_party_attack",
+    "0x02701a02": "resolve_party_ability",
+    "0x02701cdc": "resolve_enemy_ability",
+    "0x0270353c": "use_supporting_battle_item",
+    "0x02703708": "use_attacking_battle_item",
+    "0x027016a6": "dispatch_party_action",
+    "0x02701772": "dispatch_enemy_action",
+    "0x027014ec": "run_battle_round",
+    "0x02700000": "application_entry",
+    "0x02700214": "run_battle",
+    "0x02701178": "dispatch_before_round_events",
+    "0x02708a46": "open_map_menu",
+    "0x0270917e": "choose_map_item",
+    "0x027092a4": "use_map_item",
+    "0x0270bbce": "run_application_window",
+    "0x0270bc26": "run_game_session",
+    "0x0270c406": "start_or_load_game",
+    "0x0270c99e": "load_from_menu",
+    "0x0270e416": "map_event_loop",
+    "0x0270e562": "walk_map_step",
+    "0x0270ef7a": "roll_map_encounter",
+    "0x02711698": "script_start_battle"
+  },
+  "original_text_bytes": 90960,
+  "original_text_bytes_copied_to_output": 0,
+  "functions": 398,
+  "instructions": 32386,
+  "delay_slots": 3408,
+  "adapter_calls": 39,
+  "indirect_and_branch_targets": 660,
+  "entries": [
+    {
+      "address": "0x02700000",
+      "file": "f_00000.c",
+      "instructions": 4,
+      "purpose": "启动 / 程序入口"
+    },
+    {
+      "address": "0x02700014",
+      "file": "f_00014.c",
+      "instructions": 14,
+      "purpose": "启动 / initialize_service_tables"
+    },
+    {
+      "address": "0x02700056",
+      "file": "f_00056.c",
+      "instructions": 4,
+      "purpose": "format_stream_return_zero_stub"
+    },
+    {
+      "address": "0x0270005e",
+      "file": "f_0005e.c",
+      "instructions": 25,
+      "purpose": "启动 / initialize_crt_state"
+    },
+    {
+      "address": "0x027000d2",
+      "file": "f_000d2.c",
+      "instructions": 73,
+      "purpose": ""
+    },
+    {
+      "address": "0x02700176",
+      "file": "f_00176.c",
+      "instructions": 16,
+      "purpose": "消息与交互 / wait_confirm_or_escape"
+    },
+    {
+      "address": "0x0270019a",
+      "file": "f_0019a.c",
+      "instructions": 24,
+      "purpose": ""
+    },
+    {
+      "address": "0x027001d4",
+      "file": "f_001d4.c",
+      "instructions": 3,
+      "purpose": ""
+    },
+    {
+      "address": "0x027001e2",
+      "file": "f_001e2.c",
+      "instructions": 9,
+      "purpose": ""
+    },
+    {
+      "address": "0x027001f8",
+      "file": "f_001f8.c",
+      "instructions": 10,
+      "purpose": "绘图 / draw_integer_at_and_wait"
+    },
+    {
+      "address": "0x02700214",
+      "file": "f_00214.c",
+      "instructions": 58,
+      "purpose": "战斗 / 启动原版战斗"
+    },
+    {
+      "address": "0x027002f2",
+      "file": "f_002f2.c",
+      "instructions": 84,
+      "purpose": ""
+    },
+    {
+      "address": "0x027003cc",
+      "file": "f_003cc.c",
+      "instructions": 209,
+      "purpose": "消息与交互 / select_battle_command_ring"
+    },
+    {
+      "address": "0x02700602",
+      "file": "f_00602.c",
+      "instructions": 120,
+      "purpose": "战斗 / 初始化战斗计时、状态和临时表"
+    },
+    {
+      "address": "0x02700774",
+      "file": "f_00774.c",
+      "instructions": 33,
+      "purpose": ""
+    },
+    {
+      "address": "0x027007c8",
+      "file": "f_007c8.c",
+      "instructions": 97,
+      "purpose": "场景绘制 / draw_enemy_sprite"
+    },
+    {
+      "address": "0x027008b8",
+      "file": "f_008b8.c",
+      "instructions": 46,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270093a",
+      "file": "f_0093a.c",
+      "instructions": 174,
+      "purpose": ""
+    },
+    {
+      "address": "0x02700b48",
+      "file": "f_00b48.c",
+      "instructions": 138,
+      "purpose": "战斗 / 选择围攻、道具、防御、逃跑或状态"
+    },
+    {
+      "address": "0x02700cb8",
+      "file": "f_00cb8.c",
+      "instructions": 152,
+      "purpose": ""
+    },
+    {
+      "address": "0x02700e6c",
+      "file": "f_00e6c.c",
+      "instructions": 236,
+      "purpose": "消息与交互 / select_battle_target"
+    },
+    {
+      "address": "0x027010dc",
+      "file": "f_010dc.c",
+      "instructions": 54,
+      "purpose": "战斗 / select_random_enemy_identities"
+    },
+    {
+      "address": "0x02701178",
+      "file": "f_01178.c",
+      "instructions": 37,
+      "purpose": ""
+    },
+    {
+      "address": "0x027011ea",
+      "file": "f_011ea.c",
+      "instructions": 194,
+      "purpose": ""
+    },
+    {
+      "address": "0x02701400",
+      "file": "f_01400.c",
+      "instructions": 26,
+      "purpose": "战斗 / 返回上一个可编辑队员指令槽"
+    },
+    {
+      "address": "0x0270143e",
+      "file": "f_0143e.c",
+      "instructions": 28,
+      "purpose": "数字串 / 识别 123、456、789 三组数字串"
+    },
+    {
+      "address": "0x0270148e",
+      "file": "f_0148e.c",
+      "instructions": 18,
+      "purpose": "战斗 / 清除三名队员的防御姿态"
+    },
+    {
+      "address": "0x027014ba",
+      "file": "f_014ba.c",
+      "instructions": 21,
+      "purpose": "场景绘制 / draw_battle_marker"
+    },
+    {
+      "address": "0x027014ec",
+      "file": "f_014ec.c",
+      "instructions": 155,
+      "purpose": "战斗技能与道具 / run_battle_round"
+    },
+    {
+      "address": "0x027016a6",
+      "file": "f_016a6.c",
+      "instructions": 76,
+      "purpose": "战斗技能与道具 / dispatch_party_action"
+    },
+    {
+      "address": "0x02701772",
+      "file": "f_01772.c",
+      "instructions": 45,
+      "purpose": "战斗技能与道具 / dispatch_enemy_action"
+    },
+    {
+      "address": "0x027017ec",
+      "file": "f_017ec.c",
+      "instructions": 167,
+      "purpose": "战斗 / choose_enemy_action"
+    },
+    {
+      "address": "0x02701a02",
+      "file": "f_01a02.c",
+      "instructions": 301,
+      "purpose": "战斗技能与道具 / resolve_party_ability"
+    },
+    {
+      "address": "0x02701cdc",
+      "file": "f_01cdc.c",
+      "instructions": 253,
+      "purpose": "战斗技能与道具 / resolve_enemy_ability"
+    },
+    {
+      "address": "0x02701f4e",
+      "file": "f_01f4e.c",
+      "instructions": 23,
+      "purpose": "战斗效果 / run_party_physical_attack"
+    },
+    {
+      "address": "0x02701f8e",
+      "file": "f_01f8e.c",
+      "instructions": 185,
+      "purpose": "战斗效果 / resolve_enemy_physical_hit"
+    },
+    {
+      "address": "0x0270217e",
+      "file": "f_0217e.c",
+      "instructions": 68,
+      "purpose": "战斗 / 检查敌方清空或我方全部倒地"
+    },
+    {
+      "address": "0x0270221e",
+      "file": "f_0221e.c",
+      "instructions": 126,
+      "purpose": "战斗效果 / run_combined_party_attack"
+    },
+    {
+      "address": "0x02702354",
+      "file": "f_02354.c",
+      "instructions": 54,
+      "purpose": "战斗效果 / resolve_party_physical_hit"
+    },
+    {
+      "address": "0x027023e0",
+      "file": "f_023e0.c",
+      "instructions": 120,
+      "purpose": "战斗 / 我方物理命中、伤害及敌方生命扣减"
+    },
+    {
+      "address": "0x0270251a",
+      "file": "f_0251a.c",
+      "instructions": 29,
+      "purpose": "战斗 / update_defense_targets"
+    },
+    {
+      "address": "0x02702572",
+      "file": "f_02572.c",
+      "instructions": 38,
+      "purpose": "战斗 / 随机设置队员的自动防御标记"
+    },
+    {
+      "address": "0x027025dc",
+      "file": "f_025dc.c",
+      "instructions": 39,
+      "purpose": "play_defeat_animation_and_restore_zero_hp"
+    },
+    {
+      "address": "0x02702652",
+      "file": "f_02652.c",
+      "instructions": 23,
+      "purpose": "战斗 / 将已分配队员的零生命恢复为一"
+    },
+    {
+      "address": "0x02702688",
+      "file": "f_02688.c",
+      "instructions": 184,
+      "purpose": "战斗 / 按速度稳定排序双方六个行动槽"
+    },
+    {
+      "address": "0x0270282c",
+      "file": "f_0282c.c",
+      "instructions": 174,
+      "purpose": "战斗 / validate_party_action"
+    },
+    {
+      "address": "0x027029f2",
+      "file": "f_029f2.c",
+      "instructions": 60,
+      "purpose": "战斗 / 在九个战利品槽中合并种类和数量"
+    },
+    {
+      "address": "0x02702a84",
+      "file": "f_02a84.c",
+      "instructions": 64,
+      "purpose": "战斗 / 按队员与首名敌人属性掷逃跑判定"
+    },
+    {
+      "address": "0x02702b38",
+      "file": "f_02b38.c",
+      "instructions": 57,
+      "purpose": "战斗效果 / apply_party_regeneration"
+    },
+    {
+      "address": "0x02702bce",
+      "file": "f_02bce.c",
+      "instructions": 164,
+      "purpose": "战斗 / 递减七类状态持续回合并清除到期效果"
+    },
+    {
+      "address": "0x02702d48",
+      "file": "f_02d48.c",
+      "instructions": 148,
+      "purpose": "战斗效果 / apply_confusion_hit"
+    },
+    {
+      "address": "0x02702ed6",
+      "file": "f_02ed6.c",
+      "instructions": 86,
+      "purpose": "战斗效果 / apply_poison_tick"
+    },
+    {
+      "address": "0x02702fc2",
+      "file": "f_02fc2.c",
+      "instructions": 40,
+      "purpose": "战斗 / update_poses_with_neutral_actions"
+    },
+    {
+      "address": "0x02703022",
+      "file": "f_03022.c",
+      "instructions": 86,
+      "purpose": "animate_new_battle_statuses"
+    },
+    {
+      "address": "0x027030f4",
+      "file": "f_030f4.c",
+      "instructions": 59,
+      "purpose": "战斗 / 按掩码解除双方七种持续状态"
+    },
+    {
+      "address": "0x02703184",
+      "file": "f_03184.c",
+      "instructions": 28,
+      "purpose": "战斗 / 判断动作的特殊目标规则"
+    },
+    {
+      "address": "0x027031c6",
+      "file": "f_031c6.c",
+      "instructions": 220,
+      "purpose": "战斗 / 计算我方技能对三名敌人的生命、法力变化量"
+    },
+    {
+      "address": "0x027033e0",
+      "file": "f_033e0.c",
+      "instructions": 76,
+      "purpose": "战斗效果 / restore_party_drained_totals"
+    },
+    {
+      "address": "0x0270349a",
+      "file": "f_0349a.c",
+      "instructions": 5,
+      "purpose": "显示 / backup_surface"
+    },
+    {
+      "address": "0x027034b2",
+      "file": "f_034b2.c",
+      "instructions": 25,
+      "purpose": "战斗效果 / apply_party_effect_targets"
+    },
+    {
+      "address": "0x027034ee",
+      "file": "f_034ee.c",
+      "instructions": 34,
+      "purpose": "战斗效果 / apply_enemy_effect_targets"
+    },
+    {
+      "address": "0x0270353c",
+      "file": "f_0353c.c",
+      "instructions": 175,
+      "purpose": "战斗技能与道具 / use_supporting_battle_item"
+    },
+    {
+      "address": "0x02703708",
+      "file": "f_03708.c",
+      "instructions": 186,
+      "purpose": "战斗技能与道具 / use_attacking_battle_item"
+    },
+    {
+      "address": "0x027038e6",
+      "file": "f_038e6.c",
+      "instructions": 87,
+      "purpose": "战斗效果 / drain_enemy_resource_and_restore_actor"
+    },
+    {
+      "address": "0x027039c2",
+      "file": "f_039c2.c",
+      "instructions": 30,
+      "purpose": "战斗 / 扣减敌人的生命或法力并在零处饱和"
+    },
+    {
+      "address": "0x02703a10",
+      "file": "f_03a10.c",
+      "instructions": 68,
+      "purpose": "draw_party_command_panel"
+    },
+    {
+      "address": "0x02703af2",
+      "file": "f_03af2.c",
+      "instructions": 20,
+      "purpose": "消息与交互 / draw_battle_layout_number"
+    },
+    {
+      "address": "0x02703b2e",
+      "file": "f_03b2e.c",
+      "instructions": 44,
+      "purpose": "消息与交互 / view_battle_actor_status"
+    },
+    {
+      "address": "0x02703baa",
+      "file": "f_03baa.c",
+      "instructions": 233,
+      "purpose": "场景绘制 / draw_battle_actor_status_panel"
+    },
+    {
+      "address": "0x02703dfe",
+      "file": "f_03dfe.c",
+      "instructions": 63,
+      "purpose": "消息与交互 / apply_party_inflicted_statuses"
+    },
+    {
+      "address": "0x02703ea2",
+      "file": "f_03ea2.c",
+      "instructions": 246,
+      "purpose": "战斗 / 计算敌方技能对三名队员的生命、法力变化量"
+    },
+    {
+      "address": "0x027040fe",
+      "file": "f_040fe.c",
+      "instructions": 79,
+      "purpose": "战斗效果 / restore_enemy_drained_totals"
+    },
+    {
+      "address": "0x027041be",
+      "file": "f_041be.c",
+      "instructions": 39,
+      "purpose": "战斗 / 按双方属性门槛掷随机状态判定"
+    },
+    {
+      "address": "0x02704226",
+      "file": "f_04226.c",
+      "instructions": 22,
+      "purpose": "战斗 / 更新三名队员的战斗姿态"
+    },
+    {
+      "address": "0x0270425c",
+      "file": "f_0425c.c",
+      "instructions": 67,
+      "purpose": "战斗 / 更新倒地、受控、濒危和防御姿态"
+    },
+    {
+      "address": "0x02704312",
+      "file": "f_04312.c",
+      "instructions": 19,
+      "purpose": "战斗 / 结算选定敌人或全部敌人的死亡"
+    },
+    {
+      "address": "0x02704346",
+      "file": "f_04346.c",
+      "instructions": 70,
+      "purpose": "战斗 / 累计死亡敌人奖励并判定掉落"
+    },
+    {
+      "address": "0x0270441c",
+      "file": "f_0441c.c",
+      "instructions": 26,
+      "purpose": "战斗 / 释放敌人图像并清空敌人记录"
+    },
+    {
+      "address": "0x02704466",
+      "file": "f_04466.c",
+      "instructions": 225,
+      "purpose": "animate_party_action"
+    },
+    {
+      "address": "0x027046da",
+      "file": "f_046da.c",
+      "instructions": 157,
+      "purpose": "战斗 / 队员循环轨迹动画"
+    },
+    {
+      "address": "0x02704890",
+      "file": "f_04890.c",
+      "instructions": 94,
+      "purpose": "战斗 / 队员退场轨迹动画"
+    },
+    {
+      "address": "0x027049ae",
+      "file": "f_049ae.c",
+      "instructions": 76,
+      "purpose": "战斗 / 按状态绘制队员或敌人姿态"
+    },
+    {
+      "address": "0x02704a72",
+      "file": "f_04a72.c",
+      "instructions": 81,
+      "purpose": "战斗 / 切换或统计有身份的队员，允许倒地"
+    },
+    {
+      "address": "0x02704b32",
+      "file": "f_04b32.c",
+      "instructions": 113,
+      "purpose": "战斗 / 切换存活队员或统计可选队员"
+    },
+    {
+      "address": "0x02704c48",
+      "file": "f_04c48.c",
+      "instructions": 72,
+      "purpose": "战斗 / 切换或统计有身份的敌人"
+    },
+    {
+      "address": "0x02704cf2",
+      "file": "f_04cf2.c",
+      "instructions": 295,
+      "purpose": "战斗 / 播放战斗效果动画"
+    },
+    {
+      "address": "0x02704ff6",
+      "file": "f_04ff6.c",
+      "instructions": 19,
+      "purpose": "战斗 / apply_battle_text_request"
+    },
+    {
+      "address": "0x0270503c",
+      "file": "f_0503c.c",
+      "instructions": 28,
+      "purpose": "战斗 / 写入最多八字节战斗文字并终止"
+    },
+    {
+      "address": "0x02705080",
+      "file": "f_05080.c",
+      "instructions": 27,
+      "purpose": "战斗 / 求战斗文字的限长字节数"
+    },
+    {
+      "address": "0x027050c4",
+      "file": "f_050c4.c",
+      "instructions": 154,
+      "purpose": "消息与交互 / show_battle_change_sequence"
+    },
+    {
+      "address": "0x02705276",
+      "file": "f_05276.c",
+      "instructions": 95,
+      "purpose": "战斗 / 绘制数值变化与正负图标"
+    },
+    {
+      "address": "0x02705360",
+      "file": "f_05360.c",
+      "instructions": 108,
+      "purpose": "场景绘制 / draw_battle_message_border"
+    },
+    {
+      "address": "0x02705462",
+      "file": "f_05462.c",
+      "instructions": 96,
+      "purpose": "场景绘制 / draw_battle_scene"
+    },
+    {
+      "address": "0x02705564",
+      "file": "f_05564.c",
+      "instructions": 38,
+      "purpose": "战斗 / 取得战斗目标特效的字节坐标"
+    },
+    {
+      "address": "0x027055d0",
+      "file": "f_055d0.c",
+      "instructions": 152,
+      "purpose": "animate_battle_reaction"
+    },
+    {
+      "address": "0x02705764",
+      "file": "f_05764.c",
+      "instructions": 16,
+      "purpose": "场景绘制 / draw_battle_resource_to_frame"
+    },
+    {
+      "address": "0x02705788",
+      "file": "f_05788.c",
+      "instructions": 16,
+      "purpose": "场景绘制 / draw_battle_resource_to_window"
+    },
+    {
+      "address": "0x027057ac",
+      "file": "f_057ac.c",
+      "instructions": 9,
+      "purpose": "战斗效果 / show_battle_change_call"
+    },
+    {
+      "address": "0x027057c2",
+      "file": "f_057c2.c",
+      "instructions": 45,
+      "purpose": "消息与交互 / wait_timer_ticks_or_key"
+    },
+    {
+      "address": "0x02705836",
+      "file": "f_05836.c",
+      "instructions": 18,
+      "purpose": "load_map_and_show_camera"
+    },
+    {
+      "address": "0x0270587a",
+      "file": "f_0587a.c",
+      "instructions": 115,
+      "purpose": ""
+    },
+    {
+      "address": "0x027059da",
+      "file": "f_059da.c",
+      "instructions": 95,
+      "purpose": "人物管理 / remove_party_actor_identity"
+    },
+    {
+      "address": "0x02705acc",
+      "file": "f_05acc.c",
+      "instructions": 29,
+      "purpose": "人物管理 / remove_npc_slot"
+    },
+    {
+      "address": "0x02705b18",
+      "file": "f_05b18.c",
+      "instructions": 141,
+      "purpose": "move_npc_to_script_coordinates"
+    },
+    {
+      "address": "0x02705c9a",
+      "file": "f_05c9a.c",
+      "instructions": 21,
+      "purpose": "advance_npc_frame_and_redraw_map"
+    },
+    {
+      "address": "0x02705ce4",
+      "file": "f_05ce4.c",
+      "instructions": 602,
+      "purpose": "动画 / 播放资源时间轴"
+    },
+    {
+      "address": "0x02706340",
+      "file": "f_06340.c",
+      "instructions": 5,
+      "purpose": "显示 / restore_surface"
+    },
+    {
+      "address": "0x02706358",
+      "file": "f_06358.c",
+      "instructions": 26,
+      "purpose": ""
+    },
+    {
+      "address": "0x027063ba",
+      "file": "f_063ba.c",
+      "instructions": 35,
+      "purpose": "人物管理 / allocate_first_empty_party_actor"
+    },
+    {
+      "address": "0x02706416",
+      "file": "f_06416.c",
+      "instructions": 28,
+      "purpose": "人物管理 / allocate_npc_slot"
+    },
+    {
+      "address": "0x02706462",
+      "file": "f_06462.c",
+      "instructions": 28,
+      "purpose": "人物管理 / select_party_actor_identity"
+    },
+    {
+      "address": "0x027064ac",
+      "file": "f_064ac.c",
+      "instructions": 66,
+      "purpose": "人物管理 / allocate_actor_blocks"
+    },
+    {
+      "address": "0x02706556",
+      "file": "f_06556.c",
+      "instructions": 24,
+      "purpose": "show_saving_message"
+    },
+    {
+      "address": "0x027065a0",
+      "file": "f_065a0.c",
+      "instructions": 70,
+      "purpose": "存档文件 / save_actor_file"
+    },
+    {
+      "address": "0x0270667c",
+      "file": "f_0667c.c",
+      "instructions": 43,
+      "purpose": "存档文件 / save_actor_identity_retry"
+    },
+    {
+      "address": "0x027066e8",
+      "file": "f_066e8.c",
+      "instructions": 5,
+      "purpose": "存档格式 / 读取小端16位整数"
+    },
+    {
+      "address": "0x027066f4",
+      "file": "f_066f4.c",
+      "instructions": 14,
+      "purpose": "存档格式 / 读取小端32位整数"
+    },
+    {
+      "address": "0x02706716",
+      "file": "f_06716.c",
+      "instructions": 5,
+      "purpose": "存档格式 / 写入小端16位整数"
+    },
+    {
+      "address": "0x02706722",
+      "file": "f_06722.c",
+      "instructions": 13,
+      "purpose": "存档格式 / 写入小端32位整数"
+    },
+    {
+      "address": "0x02706742",
+      "file": "f_06742.c",
+      "instructions": 660,
+      "purpose": ""
+    },
+    {
+      "address": "0x02706f68",
+      "file": "f_06f68.c",
+      "instructions": 218,
+      "purpose": ""
+    },
+    {
+      "address": "0x027071bc",
+      "file": "f_071bc.c",
+      "instructions": 552,
+      "purpose": ""
+    },
+    {
+      "address": "0x02707840",
+      "file": "f_07840.c",
+      "instructions": 45,
+      "purpose": "decode_item_record"
+    },
+    {
+      "address": "0x027078d0",
+      "file": "f_078d0.c",
+      "instructions": 421,
+      "purpose": "法术 / 选择法术"
+    },
+    {
+      "address": "0x02707e04",
+      "file": "f_07e04.c",
+      "instructions": 455,
+      "purpose": "菜单 / 通用文字列表选择"
+    },
+    {
+      "address": "0x02708254",
+      "file": "f_08254.c",
+      "instructions": 132,
+      "purpose": "道具 / 筛选并选择道具"
+    },
+    {
+      "address": "0x02708386",
+      "file": "f_08386.c",
+      "instructions": 393,
+      "purpose": "人物属性 / 绘制人物属性页"
+    },
+    {
+      "address": "0x02708872",
+      "file": "f_08872.c",
+      "instructions": 171,
+      "purpose": ""
+    },
+    {
+      "address": "0x02708a46",
+      "file": "f_08a46.c",
+      "instructions": 295,
+      "purpose": "菜单 / 打开地图游戏菜单"
+    },
+    {
+      "address": "0x02708d8a",
+      "file": "f_08d8a.c",
+      "instructions": 375,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270917e",
+      "file": "f_0917e.c",
+      "instructions": 108,
+      "purpose": ""
+    },
+    {
+      "address": "0x027092a4",
+      "file": "f_092a4.c",
+      "instructions": 332,
+      "purpose": ""
+    },
+    {
+      "address": "0x02709624",
+      "file": "f_09624.c",
+      "instructions": 81,
+      "purpose": "法术 / 处理地图菜单里的施法流程"
+    },
+    {
+      "address": "0x02709712",
+      "file": "f_09712.c",
+      "instructions": 231,
+      "purpose": "法术 / 选择地图施法目标并查看属性"
+    },
+    {
+      "address": "0x0270998c",
+      "file": "f_0998c.c",
+      "instructions": 241,
+      "purpose": ""
+    },
+    {
+      "address": "0x02709c60",
+      "file": "f_09c60.c",
+      "instructions": 161,
+      "purpose": ""
+    },
+    {
+      "address": "0x02709e64",
+      "file": "f_09e64.c",
+      "instructions": 44,
+      "purpose": "update_item_resource_event"
+    },
+    {
+      "address": "0x02709edc",
+      "file": "f_09edc.c",
+      "instructions": 21,
+      "purpose": "剧情脚本 / clear_event_bit"
+    },
+    {
+      "address": "0x02709f0a",
+      "file": "f_09f0a.c",
+      "instructions": 683,
+      "purpose": "道具 / 显示道具选择和说明界面"
+    },
+    {
+      "address": "0x0270a6a0",
+      "file": "f_0a6a0.c",
+      "instructions": 172,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270a8c0",
+      "file": "f_0a8c0.c",
+      "instructions": 179,
+      "purpose": "文本 / 绘制并排版分页说明"
+    },
+    {
+      "address": "0x0270aa3a",
+      "file": "f_0aa3a.c",
+      "instructions": 71,
+      "purpose": "人物 / add_inventory_item"
+    },
+    {
+      "address": "0x0270ab0a",
+      "file": "f_0ab0a.c",
+      "instructions": 58,
+      "purpose": "人物 / remove_inventory_item"
+    },
+    {
+      "address": "0x0270abac",
+      "file": "f_0abac.c",
+      "instructions": 39,
+      "purpose": "人物 / find_active_inventory_item"
+    },
+    {
+      "address": "0x0270ac0e",
+      "file": "f_0ac0e.c",
+      "instructions": 31,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270ac78",
+      "file": "f_0ac78.c",
+      "instructions": 3,
+      "purpose": "生命周期 / end_game_to_title"
+    },
+    {
+      "address": "0x0270ac84",
+      "file": "f_0ac84.c",
+      "instructions": 38,
+      "purpose": "script_start_npc_animation"
+    },
+    {
+      "address": "0x0270acfc",
+      "file": "f_0acfc.c",
+      "instructions": 50,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270adae",
+      "file": "f_0adae.c",
+      "instructions": 85,
+      "purpose": "消息与交互 / script_play_resource_animation"
+    },
+    {
+      "address": "0x0270aed2",
+      "file": "f_0aed2.c",
+      "instructions": 226,
+      "purpose": "剧情 / 两项选择与脚本分支"
+    },
+    {
+      "address": "0x0270b164",
+      "file": "f_0b164.c",
+      "instructions": 172,
+      "purpose": "战斗效果 / apply_party_combat_effect"
+    },
+    {
+      "address": "0x0270b322",
+      "file": "f_0b322.c",
+      "instructions": 170,
+      "purpose": "战斗效果 / apply_enemy_combat_effect"
+    },
+    {
+      "address": "0x0270b4d6",
+      "file": "f_0b4d6.c",
+      "instructions": 137,
+      "purpose": "apply_equipment_and_consumable_effects"
+    },
+    {
+      "address": "0x0270b640",
+      "file": "f_0b640.c",
+      "instructions": 45,
+      "purpose": "战斗 / replace_equipment_attribute_effects"
+    },
+    {
+      "address": "0x0270b6ac",
+      "file": "f_0b6ac.c",
+      "instructions": 90,
+      "purpose": "战斗 / adjust_combat_attribute"
+    },
+    {
+      "address": "0x0270b76c",
+      "file": "f_0b76c.c",
+      "instructions": 26,
+      "purpose": "战斗 / adjust_wrapping_byte"
+    },
+    {
+      "address": "0x0270b7a6",
+      "file": "f_0b7a6.c",
+      "instructions": 108,
+      "purpose": "人物 / 限制人物、敌人属性并约束当前生命法力"
+    },
+    {
+      "address": "0x0270b91c",
+      "file": "f_0b91c.c",
+      "instructions": 77,
+      "purpose": "战斗 / combine_stat_changes"
+    },
+    {
+      "address": "0x0270ba1a",
+      "file": "f_0ba1a.c",
+      "instructions": 74,
+      "purpose": "消息与交互 / apply_party_combat_modifiers"
+    },
+    {
+      "address": "0x0270badc",
+      "file": "f_0badc.c",
+      "instructions": 85,
+      "purpose": "消息与交互 / apply_enemy_combat_modifiers"
+    },
+    {
+      "address": "0x0270bbba",
+      "file": "f_0bbba.c",
+      "instructions": 9,
+      "purpose": "数值 / apply_prefix_sign16"
+    },
+    {
+      "address": "0x0270bbce",
+      "file": "f_0bbce.c",
+      "instructions": 28,
+      "purpose": "启动 / 原版游戏主入口"
+    },
+    {
+      "address": "0x0270bc26",
+      "file": "f_0bc26.c",
+      "instructions": 29,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270bc9a",
+      "file": "f_0bc9a.c",
+      "instructions": 44,
+      "purpose": "消息与交互 / report_game_error"
+    },
+    {
+      "address": "0x0270bd22",
+      "file": "f_0bd22.c",
+      "instructions": 366,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270c1ca",
+      "file": "f_0c1ca.c",
+      "instructions": 148,
+      "purpose": "生命周期 / cleanup_game_resources"
+    },
+    {
+      "address": "0x0270c3a6",
+      "file": "f_0c3a6.c",
+      "instructions": 29,
+      "purpose": "消息与交互 / play_opening_splash"
+    },
+    {
+      "address": "0x0270c406",
+      "file": "f_0c406.c",
+      "instructions": 75,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270c4e6",
+      "file": "f_0c4e6.c",
+      "instructions": 106,
+      "purpose": "菜单 / select_intro_animation"
+    },
+    {
+      "address": "0x0270c602",
+      "file": "f_0c602.c",
+      "instructions": 25,
+      "purpose": "find_last_intro_animation"
+    },
+    {
+      "address": "0x0270c642",
+      "file": "f_0c642.c",
+      "instructions": 242,
+      "purpose": "消息与交互 / select_save_slot"
+    },
+    {
+      "address": "0x0270c8d4",
+      "file": "f_0c8d4.c",
+      "instructions": 67,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270c99e",
+      "file": "f_0c99e.c",
+      "instructions": 84,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270cace",
+      "file": "f_0cace.c",
+      "instructions": 48,
+      "purpose": "rebind_npc_sprite_resources"
+    },
+    {
+      "address": "0x0270cb4c",
+      "file": "f_0cb4c.c",
+      "instructions": 54,
+      "purpose": "rebind_party_sprite_resources"
+    },
+    {
+      "address": "0x0270cbe0",
+      "file": "f_0cbe0.c",
+      "instructions": 9,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270cc0a",
+      "file": "f_0cc0a.c",
+      "instructions": 180,
+      "purpose": "消息与交互 / confirm_dialog"
+    },
+    {
+      "address": "0x0270ce66",
+      "file": "f_0ce66.c",
+      "instructions": 20,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270ceae",
+      "file": "f_0ceae.c",
+      "instructions": 52,
+      "purpose": "存档文件 / remove_temporary_saves"
+    },
+    {
+      "address": "0x0270cf4a",
+      "file": "f_0cf4a.c",
+      "instructions": 92,
+      "purpose": "存档文件 / load_actor_identity"
+    },
+    {
+      "address": "0x0270d064",
+      "file": "f_0d064.c",
+      "instructions": 42,
+      "purpose": "存档文件 / read_save_summary"
+    },
+    {
+      "address": "0x0270d0d8",
+      "file": "f_0d0d8.c",
+      "instructions": 67,
+      "purpose": "存档文件 / load_game_snapshot"
+    },
+    {
+      "address": "0x0270d192",
+      "file": "f_0d192.c",
+      "instructions": 96,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270d2b2",
+      "file": "f_0d2b2.c",
+      "instructions": 362,
+      "purpose": "人物存档合并 / merge_actor_archive"
+    },
+    {
+      "address": "0x0270d730",
+      "file": "f_0d730.c",
+      "instructions": 71,
+      "purpose": "存档文件 / load_party_snapshot"
+    },
+    {
+      "address": "0x0270d7ee",
+      "file": "f_0d7ee.c",
+      "instructions": 174,
+      "purpose": "存读档 / 从163字节记录恢复人物及其四个数据块"
+    },
+    {
+      "address": "0x0270da1a",
+      "file": "f_0da1a.c",
+      "instructions": 171,
+      "purpose": "存读档 / 将人物及其四个数据块打包为163字节记录"
+    },
+    {
+      "address": "0x0270dc3a",
+      "file": "f_0dc3a.c",
+      "instructions": 2,
+      "purpose": "存档 / 返回人物存档记录长度 163"
+    },
+    {
+      "address": "0x0270dc40",
+      "file": "f_0dc40.c",
+      "instructions": 66,
+      "purpose": "存档文件 / find_save_path"
+    },
+    {
+      "address": "0x0270dd02",
+      "file": "f_0dd02.c",
+      "instructions": 277,
+      "purpose": "存档 / 恢复 13 类全局存档段"
+    },
+    {
+      "address": "0x0270e078",
+      "file": "f_0e078.c",
+      "instructions": 283,
+      "purpose": "存档 / 编码 13 类全局存档段"
+    },
+    {
+      "address": "0x0270e400",
+      "file": "f_0e400.c",
+      "instructions": 4,
+      "purpose": "人物管理 / pack_actor_byte_result"
+    },
+    {
+      "address": "0x0270e40c",
+      "file": "f_0e40c.c",
+      "instructions": 3,
+      "purpose": "人物管理 / saved_actor_byte_size"
+    },
+    {
+      "address": "0x0270e416",
+      "file": "f_0e416.c",
+      "instructions": 108,
+      "purpose": "地图 / 处理地图消息和移动"
+    },
+    {
+      "address": "0x0270e562",
+      "file": "f_0e562.c",
+      "instructions": 274,
+      "purpose": "地图 / 处理一次原版方向键移动"
+    },
+    {
+      "address": "0x0270e8ee",
+      "file": "f_0e8ee.c",
+      "instructions": 17,
+      "purpose": "redraw_dirty_map_layers"
+    },
+    {
+      "address": "0x0270e934",
+      "file": "f_0e934.c",
+      "instructions": 114,
+      "purpose": "draw_active_party_map_sprite"
+    },
+    {
+      "address": "0x0270ea60",
+      "file": "f_0ea60.c",
+      "instructions": 20,
+      "purpose": "场景绘制 / draw_all_map_npcs"
+    },
+    {
+      "address": "0x0270ea92",
+      "file": "f_0ea92.c",
+      "instructions": 29,
+      "purpose": "场景绘制 / erase_map_npc_and_present"
+    },
+    {
+      "address": "0x0270eaec",
+      "file": "f_0eaec.c",
+      "instructions": 72,
+      "purpose": "地图 / 查询主角朝向前方的地图事件或人物"
+    },
+    {
+      "address": "0x0270eba0",
+      "file": "f_0eba0.c",
+      "instructions": 30,
+      "purpose": "地图 / 检查指定格子有无人物"
+    },
+    {
+      "address": "0x0270ebe6",
+      "file": "f_0ebe6.c",
+      "instructions": 27,
+      "purpose": "地图 / 读取指定格子的事件编号"
+    },
+    {
+      "address": "0x0270ec2c",
+      "file": "f_0ec2c.c",
+      "instructions": 44,
+      "purpose": "消息与交互 / update_all_npc_motion"
+    },
+    {
+      "address": "0x0270eca8",
+      "file": "f_0eca8.c",
+      "instructions": 91,
+      "purpose": "地图 / NPC 倒计时与随机目标"
+    },
+    {
+      "address": "0x0270eda8",
+      "file": "f_0eda8.c",
+      "instructions": 141,
+      "purpose": "step_roaming_npc_with_collision"
+    },
+    {
+      "address": "0x0270ef28",
+      "file": "f_0ef28.c",
+      "instructions": 27,
+      "purpose": "advance_npc_frame_after_background_restore"
+    },
+    {
+      "address": "0x0270ef7a",
+      "file": "f_0ef7a.c",
+      "instructions": 22,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270efc6",
+      "file": "f_0efc6.c",
+      "instructions": 24,
+      "purpose": "场景绘制 / restore_npc_background_tiles"
+    },
+    {
+      "address": "0x0270f002",
+      "file": "f_0f002.c",
+      "instructions": 58,
+      "purpose": "场景绘制 / draw_cached_map_tile"
+    },
+    {
+      "address": "0x0270f09a",
+      "file": "f_0f09a.c",
+      "instructions": 53,
+      "purpose": "消息与交互 / show_encoded_map_error"
+    },
+    {
+      "address": "0x0270f12e",
+      "file": "f_0f12e.c",
+      "instructions": 24,
+      "purpose": "场景绘制 / draw_map_coordinate_overlay"
+    },
+    {
+      "address": "0x0270f174",
+      "file": "f_0f174.c",
+      "instructions": 76,
+      "purpose": "场景绘制 / draw_cached_map_and_snapshot"
+    },
+    {
+      "address": "0x0270f244",
+      "file": "f_0f244.c",
+      "instructions": 97,
+      "purpose": "地图 / 刷新 15×10 格缓存并填充地图外边框"
+    },
+    {
+      "address": "0x0270f342",
+      "file": "f_0f342.c",
+      "instructions": 104,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270f482",
+      "file": "f_0f482.c",
+      "instructions": 102,
+      "purpose": "战斗 / 经验与金钱奖励提示"
+    },
+    {
+      "address": "0x0270f5c4",
+      "file": "f_0f5c4.c",
+      "instructions": 92,
+      "purpose": "present_and_grant_battle_loot"
+    },
+    {
+      "address": "0x0270f6d6",
+      "file": "f_0f6d6.c",
+      "instructions": 39,
+      "purpose": "show_actor_level_message"
+    },
+    {
+      "address": "0x0270f74a",
+      "file": "f_0f74a.c",
+      "instructions": 22,
+      "purpose": "文本 / append_spaces_using_byte_length"
+    },
+    {
+      "address": "0x0270f788",
+      "file": "f_0f788.c",
+      "instructions": 197,
+      "purpose": "界面 / 队员属性比较面板"
+    },
+    {
+      "address": "0x0270f99c",
+      "file": "f_0f99c.c",
+      "instructions": 196,
+      "purpose": "战斗 / apply_level_progress"
+    },
+    {
+      "address": "0x0270fbd0",
+      "file": "f_0fbd0.c",
+      "instructions": 33,
+      "purpose": "战斗 / count_level_advances"
+    },
+    {
+      "address": "0x0270fc1c",
+      "file": "f_0fc1c.c",
+      "instructions": 42,
+      "purpose": "消息与交互 / learn_ability_and_notify"
+    },
+    {
+      "address": "0x0270fc90",
+      "file": "f_0fc90.c",
+      "instructions": 74,
+      "purpose": "show_two_line_panel"
+    },
+    {
+      "address": "0x0270fd5e",
+      "file": "f_0fd5e.c",
+      "instructions": 60,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270fe04",
+      "file": "f_0fe04.c",
+      "instructions": 47,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270fe8a",
+      "file": "f_0fe8a.c",
+      "instructions": 64,
+      "purpose": ""
+    },
+    {
+      "address": "0x0270ff38",
+      "file": "f_0ff38.c",
+      "instructions": 43,
+      "purpose": "战斗 / release_present_encounter_enemies"
+    },
+    {
+      "address": "0x0270ffaa",
+      "file": "f_0ffaa.c",
+      "instructions": 11,
+      "purpose": "消息与交互 / run_steal_action"
+    },
+    {
+      "address": "0x0270ffca",
+      "file": "f_0ffca.c",
+      "instructions": 105,
+      "purpose": "attempt_steal_enemy_item"
+    },
+    {
+      "address": "0x027100fc",
+      "file": "f_100fc.c",
+      "instructions": 29,
+      "purpose": "load_entity_definition"
+    },
+    {
+      "address": "0x0271014a",
+      "file": "f_1014a.c",
+      "instructions": 220,
+      "purpose": "人物 / load_actor_definition"
+    },
+    {
+      "address": "0x027103d2",
+      "file": "f_103d2.c",
+      "instructions": 78,
+      "purpose": "load_npc_definition"
+    },
+    {
+      "address": "0x027104b2",
+      "file": "f_104b2.c",
+      "instructions": 195,
+      "purpose": "战斗 / load_enemy_definition"
+    },
+    {
+      "address": "0x027106f4",
+      "file": "f_106f4.c",
+      "instructions": 64,
+      "purpose": "load_map_resources"
+    },
+    {
+      "address": "0x027107c6",
+      "file": "f_107c6.c",
+      "instructions": 75,
+      "purpose": "draw_resource_decimal_number"
+    },
+    {
+      "address": "0x02710872",
+      "file": "f_10872.c",
+      "instructions": 78,
+      "purpose": "draw_optional_resource_frame"
+    },
+    {
+      "address": "0x0271092e",
+      "file": "f_1092e.c",
+      "instructions": 74,
+      "purpose": "draw_resource_frame_to_backbuffer"
+    },
+    {
+      "address": "0x027109ea",
+      "file": "f_109ea.c",
+      "instructions": 33,
+      "purpose": "资源 / resource_pointer"
+    },
+    {
+      "address": "0x02710a42",
+      "file": "f_10a42.c",
+      "instructions": 178,
+      "purpose": "资源 / find_resource_directory_entry"
+    },
+    {
+      "address": "0x02710bd8",
+      "file": "f_10bd8.c",
+      "instructions": 2,
+      "purpose": "资源 / resolve_resource_query"
+    },
+    {
+      "address": "0x02710be0",
+      "file": "f_10be0.c",
+      "instructions": 16,
+      "purpose": "场景绘制 / draw_map_npc_by_kind"
+    },
+    {
+      "address": "0x02710c10",
+      "file": "f_10c10.c",
+      "instructions": 92,
+      "purpose": "场景绘制 / draw_large_map_npc"
+    },
+    {
+      "address": "0x02710d10",
+      "file": "f_10d10.c",
+      "instructions": 104,
+      "purpose": "场景绘制 / draw_grid_map_npc"
+    },
+    {
+      "address": "0x02710e18",
+      "file": "f_10e18.c",
+      "instructions": 63,
+      "purpose": "资源 / npc_sprite_frame_pointer"
+    },
+    {
+      "address": "0x02710eae",
+      "file": "f_10eae.c",
+      "instructions": 27,
+      "purpose": "show_message_and_grant_item"
+    },
+    {
+      "address": "0x02710efc",
+      "file": "f_10efc.c",
+      "instructions": 202,
+      "purpose": ""
+    },
+    {
+      "address": "0x0271126c",
+      "file": "f_1126c.c",
+      "instructions": 30,
+      "purpose": ""
+    },
+    {
+      "address": "0x027112c4",
+      "file": "f_112c4.c",
+      "instructions": 9,
+      "purpose": ""
+    },
+    {
+      "address": "0x027112ea",
+      "file": "f_112ea.c",
+      "instructions": 26,
+      "purpose": "load_current_script_resource"
+    },
+    {
+      "address": "0x0271135a",
+      "file": "f_1135a.c",
+      "instructions": 41,
+      "purpose": ""
+    },
+    {
+      "address": "0x027113dc",
+      "file": "f_113dc.c",
+      "instructions": 26,
+      "purpose": "script_set_camera_and_redraw"
+    },
+    {
+      "address": "0x02711444",
+      "file": "f_11444.c",
+      "instructions": 11,
+      "purpose": "剧情脚本 / script_select_party_identity"
+    },
+    {
+      "address": "0x0271146e",
+      "file": "f_1146e.c",
+      "instructions": 19,
+      "purpose": "剧情脚本 / script_save_and_remove_party_identity"
+    },
+    {
+      "address": "0x027114ac",
+      "file": "f_114ac.c",
+      "instructions": 38,
+      "purpose": ""
+    },
+    {
+      "address": "0x02711518",
+      "file": "f_11518.c",
+      "instructions": 2,
+      "purpose": ""
+    },
+    {
+      "address": "0x02711520",
+      "file": "f_11520.c",
+      "instructions": 60,
+      "purpose": "消息与交互 / script_grant_item_and_notify"
+    },
+    {
+      "address": "0x027115e0",
+      "file": "f_115e0.c",
+      "instructions": 54,
+      "purpose": "剧情 / script_set_encounter_text"
+    },
+    {
+      "address": "0x02711668",
+      "file": "f_11668.c",
+      "instructions": 6,
+      "purpose": "剧情脚本 / script_flag_6b37_on"
+    },
+    {
+      "address": "0x02711680",
+      "file": "f_11680.c",
+      "instructions": 6,
+      "purpose": "剧情脚本 / script_flag_6b37_off"
+    },
+    {
+      "address": "0x02711698",
+      "file": "f_11698.c",
+      "instructions": 159,
+      "purpose": ""
+    },
+    {
+      "address": "0x02711870",
+      "file": "f_11870.c",
+      "instructions": 48,
+      "purpose": "消息与交互 / script_grant_money_and_notify"
+    },
+    {
+      "address": "0x02711912",
+      "file": "f_11912.c",
+      "instructions": 18,
+      "purpose": "剧情脚本 / script_subtract_counter_floor_zero"
+    },
+    {
+      "address": "0x02711956",
+      "file": "f_11956.c",
+      "instructions": 18,
+      "purpose": "剧情脚本 / script_assign_counter_clamp_99999"
+    },
+    {
+      "address": "0x0271199e",
+      "file": "f_1199e.c",
+      "instructions": 51,
+      "purpose": ""
+    },
+    {
+      "address": "0x02711a2e",
+      "file": "f_11a2e.c",
+      "instructions": 5,
+      "purpose": ""
+    },
+    {
+      "address": "0x02711a44",
+      "file": "f_11a44.c",
+      "instructions": 51,
+      "purpose": "剧情 / script_set_npc_motion_mode"
+    },
+    {
+      "address": "0x02711ad4",
+      "file": "f_11ad4.c",
+      "instructions": 77,
+      "purpose": "剧情 / script_restore_hp_percent"
+    },
+    {
+      "address": "0x02711bb0",
+      "file": "f_11bb0.c",
+      "instructions": 6,
+      "purpose": "剧情脚本 / script_clear_npcs"
+    },
+    {
+      "address": "0x02711bc8",
+      "file": "f_11bc8.c",
+      "instructions": 153,
+      "purpose": "剧情 / script_branch_actor_attribute"
+    },
+    {
+      "address": "0x02711d8c",
+      "file": "f_11d8c.c",
+      "instructions": 33,
+      "purpose": ""
+    },
+    {
+      "address": "0x02711df2",
+      "file": "f_11df2.c",
+      "instructions": 65,
+      "purpose": "剧情 / script_consume_item_or_branch"
+    },
+    {
+      "address": "0x02711eb0",
+      "file": "f_11eb0.c",
+      "instructions": 30,
+      "purpose": "剧情 / script_random_branch"
+    },
+    {
+      "address": "0x02711f26",
+      "file": "f_11f26.c",
+      "instructions": 49,
+      "purpose": "剧情 / script_branch_variable_order"
+    },
+    {
+      "address": "0x02711fc8",
+      "file": "f_11fc8.c",
+      "instructions": 3,
+      "purpose": "剧情脚本 / script_set_mode_2"
+    },
+    {
+      "address": "0x02711fd2",
+      "file": "f_11fd2.c",
+      "instructions": 25,
+      "purpose": "script_show_timed_message"
+    },
+    {
+      "address": "0x02712024",
+      "file": "f_12024.c",
+      "instructions": 6,
+      "purpose": "剧情脚本 / script_flag_6b3c_off"
+    },
+    {
+      "address": "0x0271203c",
+      "file": "f_1203c.c",
+      "instructions": 6,
+      "purpose": "剧情脚本 / script_flag_6b3c_on"
+    },
+    {
+      "address": "0x02712054",
+      "file": "f_12054.c",
+      "instructions": 5,
+      "purpose": ""
+    },
+    {
+      "address": "0x0271206a",
+      "file": "f_1206a.c",
+      "instructions": 78,
+      "purpose": "剧情 / script_branch_inventory_quantity"
+    },
+    {
+      "address": "0x02712154",
+      "file": "f_12154.c",
+      "instructions": 30,
+      "purpose": ""
+    },
+    {
+      "address": "0x027121ac",
+      "file": "f_121ac.c",
+      "instructions": 38,
+      "purpose": ""
+    },
+    {
+      "address": "0x02712218",
+      "file": "f_12218.c",
+      "instructions": 18,
+      "purpose": "script_erase_and_remove_npc"
+    },
+    {
+      "address": "0x02712254",
+      "file": "f_12254.c",
+      "instructions": 27,
+      "purpose": ""
+    },
+    {
+      "address": "0x027122a6",
+      "file": "f_122a6.c",
+      "instructions": 10,
+      "purpose": "剧情脚本 / script_end_and_remember_location"
+    },
+    {
+      "address": "0x027122d6",
+      "file": "f_122d6.c",
+      "instructions": 9,
+      "purpose": "剧情脚本 / script_jump"
+    },
+    {
+      "address": "0x027122fc",
+      "file": "f_122fc.c",
+      "instructions": 286,
+      "purpose": "剧情 / 显示分页对白"
+    },
+    {
+      "address": "0x027125ea",
+      "file": "f_125ea.c",
+      "instructions": 4,
+      "purpose": "剧情脚本 / script_skip_3"
+    },
+    {
+      "address": "0x027125fa",
+      "file": "f_125fa.c",
+      "instructions": 20,
+      "purpose": "剧情脚本 / script_assign_variable"
+    },
+    {
+      "address": "0x0271263a",
+      "file": "f_1263a.c",
+      "instructions": 34,
+      "purpose": "剧情脚本 / script_branch_variable_equal"
+    },
+    {
+      "address": "0x027126a6",
+      "file": "f_126a6.c",
+      "instructions": 22,
+      "purpose": "剧情脚本 / script_add_variable"
+    },
+    {
+      "address": "0x027126ea",
+      "file": "f_126ea.c",
+      "instructions": 22,
+      "purpose": "剧情脚本 / script_subtract_variable"
+    },
+    {
+      "address": "0x0271272e",
+      "file": "f_1272e.c",
+      "instructions": 40,
+      "purpose": "剧情脚本 / script_branch_event_set"
+    },
+    {
+      "address": "0x027127ae",
+      "file": "f_127ae.c",
+      "instructions": 4,
+      "purpose": "剧情脚本 / script_skip_13"
+    },
+    {
+      "address": "0x027127be",
+      "file": "f_127be.c",
+      "instructions": 20,
+      "purpose": ""
+    },
+    {
+      "address": "0x02712806",
+      "file": "f_12806.c",
+      "instructions": 29,
+      "purpose": "剧情脚本 / script_set_event"
+    },
+    {
+      "address": "0x0271285c",
+      "file": "f_1285c.c",
+      "instructions": 13,
+      "purpose": "剧情脚本 / script_clear_event"
+    },
+    {
+      "address": "0x02712892",
+      "file": "f_12892.c",
+      "instructions": 126,
+      "purpose": "剧情 / 人物相对朝向"
+    },
+    {
+      "address": "0x027129fa",
+      "file": "f_129fa.c",
+      "instructions": 87,
+      "purpose": "剧情 / 设置人物朝向与动画帧"
+    },
+    {
+      "address": "0x02712b0a",
+      "file": "f_12b0a.c",
+      "instructions": 24,
+      "purpose": "剧情 / script_set_save_prefix"
+    },
+    {
+      "address": "0x02712b62",
+      "file": "f_12b62.c",
+      "instructions": 7,
+      "purpose": "script_show_map_name"
+    },
+    {
+      "address": "0x02712b82",
+      "file": "f_12b82.c",
+      "instructions": 10,
+      "purpose": "script_redraw_map"
+    },
+    {
+      "address": "0x02712bb2",
+      "file": "f_12bb2.c",
+      "instructions": 103,
+      "purpose": "剧情 / script_assign_actor_attribute"
+    },
+    {
+      "address": "0x02712cda",
+      "file": "f_12cda.c",
+      "instructions": 139,
+      "purpose": "剧情 / script_add_actor_attribute"
+    },
+    {
+      "address": "0x02712e5a",
+      "file": "f_12e5a.c",
+      "instructions": 93,
+      "purpose": "消息与交互 / scroll_resource_text"
+    },
+    {
+      "address": "0x02712f8a",
+      "file": "f_12f8a.c",
+      "instructions": 52,
+      "purpose": "scroll_text_with_embedded_pictures"
+    },
+    {
+      "address": "0x02713018",
+      "file": "f_13018.c",
+      "instructions": 32,
+      "purpose": "消息与交互 / show_embedded_picture"
+    },
+    {
+      "address": "0x0271306e",
+      "file": "f_1306e.c",
+      "instructions": 174,
+      "purpose": "script_choose_fixed_width_list"
+    },
+    {
+      "address": "0x02713210",
+      "file": "f_13210.c",
+      "instructions": 24,
+      "purpose": "剧情脚本 / script_copy_variable"
+    },
+    {
+      "address": "0x02713258",
+      "file": "f_13258.c",
+      "instructions": 60,
+      "purpose": ""
+    },
+    {
+      "address": "0x027132fc",
+      "file": "f_132fc.c",
+      "instructions": 26,
+      "purpose": "剧情脚本 / script_branch_counter_below"
+    },
+    {
+      "address": "0x02713360",
+      "file": "f_13360.c",
+      "instructions": 18,
+      "purpose": ""
+    },
+    {
+      "address": "0x0271339c",
+      "file": "f_1339c.c",
+      "instructions": 40,
+      "purpose": "剧情 / script_remove_up_to_99_or_branch"
+    },
+    {
+      "address": "0x02713416",
+      "file": "f_13416.c",
+      "instructions": 20,
+      "purpose": "script_show_waiting_message"
+    },
+    {
+      "address": "0x0271345e",
+      "file": "f_1345e.c",
+      "instructions": 40,
+      "purpose": "剧情 / script_remove_one_or_branch"
+    },
+    {
+      "address": "0x027134d6",
+      "file": "f_134d6.c",
+      "instructions": 20,
+      "purpose": "剧情脚本 / script_set_mode_and_parameter"
+    },
+    {
+      "address": "0x02713522",
+      "file": "f_13522.c",
+      "instructions": 6,
+      "purpose": "剧情脚本 / script_flag_67b9_on"
+    },
+    {
+      "address": "0x0271353a",
+      "file": "f_1353a.c",
+      "instructions": 6,
+      "purpose": "剧情脚本 / script_flag_67b9_off"
+    },
+    {
+      "address": "0x02713552",
+      "file": "f_13552.c",
+      "instructions": 37,
+      "purpose": ""
+    },
+    {
+      "address": "0x027135e8",
+      "file": "f_135e8.c",
+      "instructions": 9,
+      "purpose": ""
+    },
+    {
+      "address": "0x02713602",
+      "file": "f_13602.c",
+      "instructions": 11,
+      "purpose": "剧情脚本 / script_set_option_64f7"
+    },
+    {
+      "address": "0x0271362c",
+      "file": "f_1362c.c",
+      "instructions": 11,
+      "purpose": "剧情脚本 / script_set_option_64f6"
+    },
+    {
+      "address": "0x02713656",
+      "file": "f_13656.c",
+      "instructions": 5,
+      "purpose": "人物管理 / release_heap_pointer"
+    },
+    {
+      "address": "0x02713666",
+      "file": "f_13666.c",
+      "instructions": 37,
+      "purpose": "draw_byte_character"
+    },
+    {
+      "address": "0x027136d0",
+      "file": "f_136d0.c",
+      "instructions": 40,
+      "purpose": "draw_two_byte_character"
+    },
+    {
+      "address": "0x02713742",
+      "file": "f_13742.c",
+      "instructions": 33,
+      "purpose": "draw_text_twice"
+    },
+    {
+      "address": "0x027137a4",
+      "file": "f_137a4.c",
+      "instructions": 16,
+      "purpose": "save_rectangle_pixels"
+    },
+    {
+      "address": "0x027137ca",
+      "file": "f_137ca.c",
+      "instructions": 41,
+      "purpose": "restore_rectangle_pixels"
+    },
+    {
+      "address": "0x0271383c",
+      "file": "f_1383c.c",
+      "instructions": 179,
+      "purpose": "界面 / 居中消息与定时等待"
+    },
+    {
+      "address": "0x02713a2a",
+      "file": "f_13a2a.c",
+      "instructions": 46,
+      "purpose": "fill_screen_twice"
+    },
+    {
+      "address": "0x02713ac4",
+      "file": "f_13ac4.c",
+      "instructions": 49,
+      "purpose": "fill_inclusive_rectangle"
+    },
+    {
+      "address": "0x02713b5a",
+      "file": "f_13b5a.c",
+      "instructions": 41,
+      "purpose": "draw_image_area_twice"
+    },
+    {
+      "address": "0x02713bcc",
+      "file": "f_13bcc.c",
+      "instructions": 22,
+      "purpose": "draw_virtual_bitmap_rectangle"
+    },
+    {
+      "address": "0x02713bfe",
+      "file": "f_13bfe.c",
+      "instructions": 1,
+      "purpose": ""
+    },
+    {
+      "address": "0x02713c00",
+      "file": "f_13c00.c",
+      "instructions": 1,
+      "purpose": ""
+    },
+    {
+      "address": "0x02713c02",
+      "file": "f_13c02.c",
+      "instructions": 2,
+      "purpose": ""
+    },
+    {
+      "address": "0x02713c06",
+      "file": "f_13c06.c",
+      "instructions": 1,
+      "purpose": ""
+    },
+    {
+      "address": "0x02713c08",
+      "file": "f_13c08.c",
+      "instructions": 1,
+      "purpose": ""
+    },
+    {
+      "address": "0x02713c0a",
+      "file": "f_13c0a.c",
+      "instructions": 24,
+      "purpose": "消息与交互 / sum_clock_components"
+    },
+    {
+      "address": "0x02713c40",
+      "file": "f_13c40.c",
+      "instructions": 115,
+      "purpose": "draw_two_plane_bitmap_size"
+    },
+    {
+      "address": "0x02713d6e",
+      "file": "f_13d6e.c",
+      "instructions": 29,
+      "purpose": "文件 / open_file_and_cache_path"
+    },
+    {
+      "address": "0x02713dbc",
+      "file": "f_13dbc.c",
+      "instructions": 10,
+      "purpose": "存档文件 / file_seek_error"
+    },
+    {
+      "address": "0x02713dd6",
+      "file": "f_13dd6.c",
+      "instructions": 14,
+      "purpose": "存档文件 / file_read_error"
+    },
+    {
+      "address": "0x02713df8",
+      "file": "f_13df8.c",
+      "instructions": 14,
+      "purpose": "存档文件 / file_write_error"
+    },
+    {
+      "address": "0x02713e1a",
+      "file": "f_13e1a.c",
+      "instructions": 10,
+      "purpose": "存档文件 / file_close_error"
+    },
+    {
+      "address": "0x02713e34",
+      "file": "f_13e34.c",
+      "instructions": 18,
+      "purpose": "存档文件 / file_close_and_remove"
+    },
+    {
+      "address": "0x02713e64",
+      "file": "f_13e64.c",
+      "instructions": 76,
+      "purpose": "invert_screen_rectangle"
+    },
+    {
+      "address": "0x02713f22",
+      "file": "f_13f22.c",
+      "instructions": 127,
+      "purpose": "消息与交互 / game_window_callback"
+    },
+    {
+      "address": "0x027140e4",
+      "file": "f_140e4.c",
+      "instructions": 43,
+      "purpose": "输入 / 读取并分派SDK消息，输出游戏消息及16位键码"
+    },
+    {
+      "address": "0x02714172",
+      "file": "f_14172.c",
+      "instructions": 27,
+      "purpose": "窗口 / 初始化240×160主窗口创建描述"
+    },
+    {
+      "address": "0x027141d6",
+      "file": "f_141d6.c",
+      "instructions": 34,
+      "purpose": "draw_line"
+    },
+    {
+      "address": "0x02714246",
+      "file": "f_14246.c",
+      "instructions": 36,
+      "purpose": "draw_rectangle_and_invalidate"
+    },
+    {
+      "address": "0x027142b6",
+      "file": "f_142b6.c",
+      "instructions": 30,
+      "purpose": "display_or_copy_frame"
+    },
+    {
+      "address": "0x02714318",
+      "file": "f_14318.c",
+      "instructions": 124,
+      "purpose": "绘图 / draw_two_plane_bitmap_rectangle"
+    },
+    {
+      "address": "0x02714462",
+      "file": "f_14462.c",
+      "instructions": 30,
+      "purpose": "文件 / file_length_preserving_position"
+    },
+    {
+      "address": "0x027144b6",
+      "file": "f_144b6.c",
+      "instructions": 12,
+      "purpose": "shift_byte_bit"
+    },
+    {
+      "address": "0x027144d0",
+      "file": "f_144d0.c",
+      "instructions": 57,
+      "purpose": "图像位流 / exchange_leading_bits"
+    },
+    {
+      "address": "0x02714548",
+      "file": "f_14548.c",
+      "instructions": 14,
+      "purpose": "绘图 / draw_raw_virtual_bitmap"
+    },
+    {
+      "address": "0x0271456a",
+      "file": "f_1456a.c",
+      "instructions": 25,
+      "purpose": "image_plane_byte_length"
+    },
+    {
+      "address": "0x0271459c",
+      "file": "f_1459c.c",
+      "instructions": 58,
+      "purpose": "draw_wrapped_mixed_width_text"
+    },
+    {
+      "address": "0x02714622",
+      "file": "f_14622.c",
+      "instructions": 63,
+      "purpose": "消息与交互 / wait_animation_timer_or_key"
+    },
+    {
+      "address": "0x02714702",
+      "file": "f_14702.c",
+      "instructions": 22,
+      "purpose": "format_string"
+    },
+    {
+      "address": "0x02714734",
+      "file": "f_14734.c",
+      "instructions": 460,
+      "purpose": "format_output"
+    },
+    {
+      "address": "0x02714c1a",
+      "file": "f_14c1a.c",
+      "instructions": 230,
+      "purpose": "格式化 / format_conversion"
+    },
+    {
+      "address": "0x02714e98",
+      "file": "f_14e98.c",
+      "instructions": 78,
+      "purpose": "格式化 / format_unsigned_digits"
+    },
+    {
+      "address": "0x02714f6a",
+      "file": "f_14f6a.c",
+      "instructions": 500,
+      "purpose": "格式化 / format_binary64_segments"
+    },
+    {
+      "address": "0x027154ae",
+      "file": "f_154ae.c",
+      "instructions": 116,
+      "purpose": "格式化 / generate_decimal_digits"
+    },
+    {
+      "address": "0x027155bc",
+      "file": "f_155bc.c",
+      "instructions": 10,
+      "purpose": "随机数 / LCG：state×1103515245+12345；(state/65535)&32767"
+    },
+    {
+      "address": "0x027155e6",
+      "file": "f_155e6.c",
+      "instructions": 2,
+      "purpose": "随机数 / 设置LCG种子"
+    },
+    {
+      "address": "0x027155ee",
+      "file": "f_155ee.c",
+      "instructions": 10,
+      "purpose": "C运行库 / strcat：连接以零结尾的字节串"
+    },
+    {
+      "address": "0x02715602",
+      "file": "f_15602.c",
+      "instructions": 6,
+      "purpose": "C运行库 / strlen：计算字节串长度"
+    },
+    {
+      "address": "0x0271560e",
+      "file": "f_1560e.c",
+      "instructions": 13,
+      "purpose": "C运行库 / strncmp：限长比较字节串，遇零字节停止"
+    },
+    {
+      "address": "0x02715628",
+      "file": "f_15628.c",
+      "instructions": 6,
+      "purpose": "C运行库 / strcpy：复制字节串及零结尾"
+    },
+    {
+      "address": "0x02715634",
+      "file": "f_15634.c",
+      "instructions": 8,
+      "purpose": "C运行库 / memcpy：向前逐字节复制"
+    },
+    {
+      "address": "0x02715644",
+      "file": "f_15644.c",
+      "instructions": 7,
+      "purpose": "C运行库 / memset：按字节填充"
+    },
+    {
+      "address": "0x02715652",
+      "file": "f_15652.c",
+      "instructions": 7,
+      "purpose": "C运行库 / ASCII数字分类，返回原字符码或零"
+    },
+    {
+      "address": "0x02715660",
+      "file": "f_15660.c",
+      "instructions": 1,
+      "purpose": "数值 / 双精度减法"
+    },
+    {
+      "address": "0x02715666",
+      "file": "f_15666.c",
+      "instructions": 238,
+      "purpose": "数值 / 双精度加法（减法共享主体）"
+    },
+    {
+      "address": "0x0271586e",
+      "file": "f_1586e.c",
+      "instructions": 1,
+      "purpose": "数值 / 单精度减法"
+    },
+    {
+      "address": "0x02715874",
+      "file": "f_15874.c",
+      "instructions": 169,
+      "purpose": "数值 / 单精度加法（减法共享主体）"
+    },
+    {
+      "address": "0x027159d8",
+      "file": "f_159d8.c",
+      "instructions": 237,
+      "purpose": "数值 / 双精度除法"
+    },
+    {
+      "address": "0x02715bf6",
+      "file": "f_15bf6.c",
+      "instructions": 167,
+      "purpose": "数值 / 单精度除法"
+    },
+    {
+      "address": "0x02715d64",
+      "file": "f_15d64.c",
+      "instructions": 6,
+      "purpose": "数值 / 双精度不等比较的另一包装入口"
+    },
+    {
+      "address": "0x02715d70",
+      "file": "f_15d70.c",
+      "instructions": 6,
+      "purpose": "数值 / binary64_not_equal"
+    },
+    {
+      "address": "0x02715d7c",
+      "file": "f_15d7c.c",
+      "instructions": 6,
+      "purpose": "数值 / binary64_greater"
+    },
+    {
+      "address": "0x02715d88",
+      "file": "f_15d88.c",
+      "instructions": 6,
+      "purpose": "数值 / binary64_less_a"
+    },
+    {
+      "address": "0x02715d94",
+      "file": "f_15d94.c",
+      "instructions": 6,
+      "purpose": "数值 / binary64_less_b"
+    },
+    {
+      "address": "0x02715da0",
+      "file": "f_15da0.c",
+      "instructions": 6,
+      "purpose": "数值 / binary64_greater_b"
+    },
+    {
+      "address": "0x02715dac",
+      "file": "f_15dac.c",
+      "instructions": 29,
+      "purpose": "数值 / binary64_bit_order"
+    },
+    {
+      "address": "0x02715df2",
+      "file": "f_15df2.c",
+      "instructions": 55,
+      "purpose": "数值 / binary64_integer_bits"
+    },
+    {
+      "address": "0x02715e6e",
+      "file": "f_15e6e.c",
+      "instructions": 60,
+      "purpose": "数值 / int32_to_binary64"
+    },
+    {
+      "address": "0x02715eea",
+      "file": "f_15eea.c",
+      "instructions": 55,
+      "purpose": "数值 / int32_to_binary32_truncate"
+    },
+    {
+      "address": "0x02715f5c",
+      "file": "f_15f5c.c",
+      "instructions": 228,
+      "purpose": "数值 / 双精度乘法"
+    },
+    {
+      "address": "0x0271615c",
+      "file": "f_1615c.c",
+      "instructions": 149,
+      "purpose": "数值 / 单精度乘法"
+    },
+    {
+      "address": "0x027162a4",
+      "file": "f_162a4.c",
+      "instructions": 17,
+      "purpose": "数值 / leading_zero_count64"
+    },
+    {
+      "address": "0x027162c8",
+      "file": "f_162c8.c",
+      "instructions": 19,
+      "purpose": "整数运算 / 有符号32位除法，返回商"
+    },
+    {
+      "address": "0x027162ee",
+      "file": "f_162ee.c",
+      "instructions": 15,
+      "purpose": "整数运算 / 无符号32位除法，返回商"
+    },
+    {
+      "address": "0x0271630c",
+      "file": "f_1630c.c",
+      "instructions": 19,
+      "purpose": "整数运算 / 有符号32位除法，返回余数"
+    },
+    {
+      "address": "0x02716332",
+      "file": "f_16332.c",
+      "instructions": 15,
+      "purpose": "整数运算 / 无符号32位除法，返回余数"
+    }
+  ]
+}

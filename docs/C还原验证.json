@@ -1,0 +1,4536 @@
+{
+  "recovered_sha256": "5eb4e56124be15d8dd565cdcd3eff1e47c3b5e9e5b4eaf394eb87792961f7a88",
+  "code_bytes": 469541,
+  "memory_limit_bytes": 1048576,
+  "resource_bytes": 701577,
+  "initialized_data_bytes": 8060,
+  "original_text_bytes": 90960,
+  "original_text_embedded": false,
+  "original_code_range_zeroed": true,
+  "resource_library_identical": true,
+  "date": "2026-11-30",
+  "firmware": "0100200701202201",
+  "host_test_groups_passed": 113,
+  "original_index_entries": 383,
+  "high_level_recovered": 398,
+  "high_level_remaining": 0,
+  "high_level_routines": {
+    "0x027066e8": "read_le16",
+    "0x027066f4": "read_le32",
+    "0x02706716": "write_le16",
+    "0x02706722": "write_le32",
+    "0x0270d7ee": "actor_unpack",
+    "0x0270da1a": "actor_pack",
+    "0x0270dc3a": "saved_actor_size",
+    "0x02700014": "initialize_service_tables",
+    "0x0270005e": "initialize_crt_state",
+    "0x0270349a": "backup_surface",
+    "0x02706340": "restore_surface",
+    "0x0270dd02": "save_section_unpack",
+    "0x0270e078": "save_section_pack",
+    "0x0270eaec": "front_interaction",
+    "0x0270eba0": "npc_at",
+    "0x0270ebe6": "map_event",
+    "0x027140e4": "read_game_event",
+    "0x02714172": "initialize_window",
+    "0x027155bc": "random",
+    "0x027155e6": "random_seed",
+    "0x027155ee": "strcat",
+    "0x02715602": "strlen",
+    "0x0271560e": "strncmp",
+    "0x02715628": "strcpy",
+    "0x02715634": "memcpy",
+    "0x02715644": "memset",
+    "0x02715652": "digit_or_zero",
+    "0x027162c8": "signed_quotient",
+    "0x027162ee": "unsigned_quotient",
+    "0x0271630c": "signed_remainder",
+    "0x02716332": "unsigned_remainder",
+    "0x027115e0": "script_set_encounter_text",
+    "0x02711df2": "script_consume_item_or_branch",
+    "0x0271206a": "script_branch_inventory_quantity",
+    "0x0271339c": "script_remove_up_to_99_or_branch",
+    "0x0271345e": "script_remove_one_or_branch",
+    "0x02711a44": "script_set_npc_motion_mode",
+    "0x02711ad4": "script_restore_hp_percent",
+    "0x02711bc8": "script_branch_actor_attribute",
+    "0x02711eb0": "script_random_branch",
+    "0x02711f26": "script_branch_variable_order",
+    "0x02712b0a": "script_set_save_prefix",
+    "0x02712bb2": "script_assign_actor_attribute",
+    "0x02712cda": "script_add_actor_attribute",
+    "0x02711444": "script_select_party_identity",
+    "0x0271146e": "script_save_and_remove_party_identity",
+    "0x02711912": "script_subtract_counter_floor_zero",
+    "0x02711956": "script_assign_counter_clamp_99999",
+    "0x02711bb0": "script_clear_npcs",
+    "0x02709edc": "clear_event_bit",
+    "0x02711668": "script_flag_6b37_on",
+    "0x02711680": "script_flag_6b37_off",
+    "0x02711fc8": "script_set_mode_2",
+    "0x02712024": "script_flag_6b3c_off",
+    "0x0271203c": "script_flag_6b3c_on",
+    "0x027122a6": "script_end_and_remember_location",
+    "0x027122d6": "script_jump",
+    "0x0271263a": "script_branch_variable_equal",
+    "0x027125ea": "script_skip_3",
+    "0x027125fa": "script_assign_variable",
+    "0x027126a6": "script_add_variable",
+    "0x027126ea": "script_subtract_variable",
+    "0x027127ae": "script_skip_13",
+    "0x02713210": "script_copy_variable",
+    "0x0271272e": "script_branch_event_set",
+    "0x02712806": "script_set_event",
+    "0x0271285c": "script_clear_event",
+    "0x027132fc": "script_branch_counter_below",
+    "0x027134d6": "script_set_mode_and_parameter",
+    "0x02713522": "script_flag_67b9_on",
+    "0x0271353a": "script_flag_67b9_off",
+    "0x02713602": "script_set_option_64f7",
+    "0x0271362c": "script_set_option_64f6",
+    "0x02715d70": "binary64_not_equal",
+    "0x02715d7c": "binary64_greater",
+    "0x02715d64": "binary64_not_equal_alias",
+    "0x0270bbba": "apply_prefix_sign16",
+    "0x027162a4": "leading_zero_count64",
+    "0x02715d88": "binary64_less_a",
+    "0x02715d94": "binary64_less_b",
+    "0x02715da0": "binary64_greater_b",
+    "0x02715dac": "binary64_bit_order",
+    "0x02715df2": "binary64_integer_bits",
+    "0x02715e6e": "int32_to_binary64",
+    "0x02715eea": "int32_to_binary32_truncate",
+    "0x02715660": "binary64_subtract",
+    "0x02715666": "binary64_add",
+    "0x0271586e": "binary32_subtract",
+    "0x02715874": "binary32_add",
+    "0x027159d8": "binary64_divide",
+    "0x02715bf6": "binary32_divide",
+    "0x02715f5c": "binary64_multiply",
+    "0x0271615c": "binary32_multiply",
+    "0x02713dbc": "file_seek_error",
+    "0x02713dd6": "file_read_error",
+    "0x02713df8": "file_write_error",
+    "0x02713e1a": "file_close_error",
+    "0x02713e34": "file_close_and_remove",
+    "0x0270dc40": "find_save_path",
+    "0x0270ceae": "remove_temporary_saves",
+    "0x0270d064": "read_save_summary",
+    "0x027065a0": "save_actor_file",
+    "0x0270667c": "save_actor_identity_retry",
+    "0x0270d730": "load_party_snapshot",
+    "0x0270cf4a": "load_actor_identity",
+    "0x0270d0d8": "load_game_snapshot",
+    "0x0270bd22": "initialize_resources_and_game_state",
+    "0x0270d192": "save_game_snapshot",
+    "0x02713bfe": "optional_request_noop",
+    "0x02713c00": "optional_stop_noop",
+    "0x02713c02": "optional_probe_returns_zero",
+    "0x02713c06": "optional_byte_option_noop",
+    "0x02713c08": "optional_word_option_noop",
+    "0x02706358": "resume_optional_request",
+    "0x0270acfc": "script_optional_request",
+    "0x027063ba": "allocate_first_empty_party_actor",
+    "0x02706416": "allocate_npc_slot",
+    "0x027100fc": "load_entity_definition",
+    "0x02707840": "decode_item_record",
+    "0x02709e64": "update_item_resource_event",
+    "0x0271014a": "load_actor_definition",
+    "0x0270aa3a": "add_inventory_item",
+    "0x0270ab0a": "remove_inventory_item",
+    "0x0270abac": "find_active_inventory_item",
+    "0x02706462": "select_party_actor_identity",
+    "0x027064ac": "allocate_actor_blocks",
+    "0x0270e400": "pack_actor_byte_result",
+    "0x0270e40c": "saved_actor_byte_size",
+    "0x027059da": "remove_party_actor_identity",
+    "0x02705acc": "remove_npc_slot",
+    "0x02713656": "release_heap_pointer",
+    "0x0270c1ca": "cleanup_game_resources",
+    "0x0270ac78": "end_game_to_title",
+    "0x0270d2b2": "merge_actor_archive",
+    "0x02700602": "initialize_battle_state",
+    "0x027023e0": "party_physical_hit",
+    "0x02702688": "battle_turn_order",
+    "0x02702bce": "tick_battle_effects",
+    "0x027031c6": "party_effect_amounts",
+    "0x02703ea2": "enemy_effect_amounts",
+    "0x02704b32": "choose_living_party_member",
+    "0x0270b7a6": "clamp_combat_stats",
+    "0x0270b4d6": "apply_equipment_and_consumable_effects",
+    "0x027104b2": "load_enemy_definition",
+    "0x027017ec": "choose_enemy_action",
+    "0x0270282c": "validate_party_action",
+    "0x0270f99c": "apply_level_progress",
+    "0x0270b640": "replace_equipment_attribute_effects",
+    "0x0270fbd0": "count_level_advances",
+    "0x0270ff38": "release_present_encounter_enemies",
+    "0x027010dc": "select_random_enemy_identities",
+    "0x0270251a": "update_defense_targets",
+    "0x02702fc2": "update_poses_with_neutral_actions",
+    "0x02704ff6": "apply_battle_text_request",
+    "0x0270b6ac": "adjust_combat_attribute",
+    "0x0270b76c": "adjust_wrapping_byte",
+    "0x0270b91c": "combine_stat_changes",
+    "0x02701400": "previous_party_command_slot",
+    "0x0270143e": "recognize_three_digit_group",
+    "0x0270148e": "clear_defense_poses",
+    "0x0270217e": "battle_outcome",
+    "0x02702572": "roll_automatic_defense",
+    "0x02702652": "restore_zero_hp_to_one",
+    "0x027029f2": "accumulate_battle_loot",
+    "0x02702a84": "roll_party_escape",
+    "0x027030f4": "clear_selected_statuses",
+    "0x02703184": "action_special_targeting",
+    "0x027039c2": "reduce_enemy_resource",
+    "0x027041be": "roll_attribute_check",
+    "0x02704226": "update_all_party_poses",
+    "0x0270425c": "update_party_pose",
+    "0x02704312": "settle_selected_enemies",
+    "0x02704346": "settle_defeated_enemy",
+    "0x0270441c": "release_and_clear_enemy",
+    "0x02704a72": "choose_present_party_member",
+    "0x02704c48": "choose_present_enemy",
+    "0x0270503c": "set_battle_text",
+    "0x02705080": "battle_text_length",
+    "0x02705564": "battle_effect_position",
+    "0x0270f244": "refresh_map_tile_cache",
+    "0x0270f74a": "append_spaces_using_byte_length",
+    "0x02710a42": "find_resource_directory_entry",
+    "0x027109ea": "resource_pointer",
+    "0x027103d2": "load_npc_definition",
+    "0x027106f4": "load_map_resources",
+    "0x0270cace": "rebind_npc_sprite_resources",
+    "0x0270cb4c": "rebind_party_sprite_resources",
+    "0x02710bd8": "resolve_resource_query",
+    "0x02710e18": "npc_sprite_frame_pointer",
+    "0x02714e98": "format_unsigned_digits",
+    "0x027154ae": "generate_decimal_digits",
+    "0x02700056": "format_stream_return_zero_stub",
+    "0x02714734": "format_output",
+    "0x02714702": "format_string",
+    "0x02714f6a": "format_binary64_segments",
+    "0x02714c1a": "format_conversion",
+    "0x02713666": "draw_byte_character",
+    "0x027136d0": "draw_two_byte_character",
+    "0x02710872": "draw_optional_resource_frame",
+    "0x0271092e": "draw_resource_frame_to_backbuffer",
+    "0x027107c6": "draw_resource_decimal_number",
+    "0x0270e934": "draw_active_party_map_sprite",
+    "0x02713742": "draw_text_twice",
+    "0x027137a4": "save_rectangle_pixels",
+    "0x027137ca": "restore_rectangle_pixels",
+    "0x02713a2a": "fill_screen_twice",
+    "0x02713ac4": "fill_inclusive_rectangle",
+    "0x02713b5a": "draw_image_area_twice",
+    "0x02713bcc": "draw_virtual_bitmap_rectangle",
+    "0x02713c40": "draw_two_plane_bitmap_size",
+    "0x02713e64": "invert_screen_rectangle",
+    "0x027141d6": "draw_line",
+    "0x02714246": "draw_rectangle_and_invalidate",
+    "0x027142b6": "display_or_copy_frame",
+    "0x02714318": "draw_two_plane_bitmap_rectangle",
+    "0x027144b6": "shift_byte_bit",
+    "0x027144d0": "exchange_leading_bits",
+    "0x02714548": "draw_raw_virtual_bitmap",
+    "0x0271456a": "image_plane_byte_length",
+    "0x0271459c": "draw_wrapped_mixed_width_text",
+    "0x027000d2": "draw_integer_characters",
+    "0x0270019a": "draw_debug_hex",
+    "0x027001d4": "draw_debug_hex_and_wait",
+    "0x027001e2": "draw_integer_at",
+    "0x027001f8": "draw_integer_at_and_wait",
+    "0x0271135a": "script_change_map_and_redraw",
+    "0x0271199e": "script_teach_ability",
+    "0x02711d8c": "script_scroll_inline_text",
+    "0x02712254": "script_move_npc",
+    "0x0270fe8a": "teach_ability_range",
+    "0x0270fe04": "resolve_level_up_and_learning",
+    "0x0270fd5e": "set_actor_level",
+    "0x0270ac0e": "script_set_actor_level",
+    "0x0270f342": "finish_battle_victory",
+    "0x0270587a": "spawn_entity_and_draw",
+    "0x02700774": "load_encounter_enemies",
+    "0x027114ac": "script_spawn_kind4_npc",
+    "0x02712154": "script_spawn_party_actor",
+    "0x027121ac": "script_spawn_kind2_npc",
+    "0x0270cbe0": "reload_current_map",
+    "0x027112c4": "restart_script_scene",
+    "0x027127be": "script_change_scene",
+    "0x02711518": "script_remove_map_npc_alias",
+    "0x027078d0": "select_ability_menu",
+    "0x0270093a": "choose_party_spell_action",
+    "0x027008b8": "choose_party_physical_target",
+    "0x02708386": "draw_actor_stat_pages",
+    "0x02709712": "apply_map_ability_to_selected_party",
+    "0x02709624": "run_map_ability_menu",
+    "0x02708872": "browse_party_status_pages",
+    "0x0270c8d4": "save_from_menu",
+    "0x02712054": "script_save_game",
+    "0x02709f0a": "select_item_menu",
+    "0x02708254": "select_filtered_item",
+    "0x0270998c": "select_trade_quantity",
+    "0x02709c60": "sell_items",
+    "0x0270a6a0": "buy_items",
+    "0x02711a2e": "script_sell_items",
+    "0x02713258": "script_buy_items",
+    "0x02700cb8": "choose_combined_party_action",
+    "0x027071bc": "compare_equipment_stats",
+    "0x02708d8a": "equip_from_inventory",
+    "0x027011ea": "choose_battle_item_action",
+    "0x02700b48": "choose_battle_other_command",
+    "0x027002f2": "choose_party_commands",
+    "0x02706f68": "equip_selected_inventory_slot",
+    "0x02706742": "browse_party_equipment",
+    "0x02710efc": "execute_script_bytecode",
+    "0x0271126c": "dispatch_script_event",
+    "0x0270ce66": "start_script_resource",
+    "0x02713552": "call_script_resource",
+    "0x027135e8": "call_optional_script",
+    "0x02713360": "script_call_resource",
+    "0x02710c10": "draw_large_map_npc",
+    "0x02710d10": "draw_grid_map_npc",
+    "0x02710be0": "draw_map_npc_by_kind",
+    "0x0270ea60": "draw_all_map_npcs",
+    "0x0270f002": "draw_cached_map_tile",
+    "0x0270efc6": "restore_npc_background_tiles",
+    "0x0270ea92": "erase_map_npc_and_present",
+    "0x0270f174": "draw_cached_map_and_snapshot",
+    "0x0270f12e": "draw_map_coordinate_overlay",
+    "0x02705764": "draw_battle_resource_to_frame",
+    "0x02705788": "draw_battle_resource_to_window",
+    "0x027014ba": "draw_battle_marker",
+    "0x027007c8": "draw_enemy_sprite",
+    "0x02703baa": "draw_battle_actor_status_panel",
+    "0x02705462": "draw_battle_scene",
+    "0x02705360": "draw_battle_message_border",
+    "0x02700176": "wait_confirm_or_escape",
+    "0x027057c2": "wait_timer_ticks_or_key",
+    "0x02714622": "wait_animation_timer_or_key",
+    "0x02703b2e": "view_battle_actor_status",
+    "0x0270cc0a": "confirm_dialog",
+    "0x0270c642": "select_save_slot",
+    "0x02713f22": "game_window_callback",
+    "0x02713c0a": "sum_clock_components",
+    "0x0270f09a": "show_encoded_map_error",
+    "0x02703af2": "draw_battle_layout_number",
+    "0x02713018": "show_embedded_picture",
+    "0x02713d6e": "open_file_and_cache_path",
+    "0x02714462": "file_length_preserving_position",
+    "0x02705ce4": "play_resource_timeline",
+    "0x02704cf2": "play_battle_effect",
+    "0x0270a8c0": "draw_description_page",
+    "0x0271383c": "show_centered_message",
+    "0x027122fc": "script_show_dialog",
+    "0x0270aed2": "script_choose_two",
+    "0x02707e04": "select_text_list",
+    "0x02712892": "script_face_entities",
+    "0x027129fa": "script_set_entity_pose",
+    "0x0270eca8": "choose_npc_roaming_destination",
+    "0x027046da": "animate_party_maneuver",
+    "0x02704890": "animate_party_retreat",
+    "0x02705276": "draw_battle_change_number",
+    "0x027049ae": "draw_battle_actor_pose",
+    "0x0270f788": "show_party_stat_comparison",
+    "0x0270f482": "show_battle_rewards",
+    "0x02705c9a": "advance_npc_frame_and_redraw_map",
+    "0x0270ef28": "advance_npc_frame_after_background_restore",
+    "0x0270e8ee": "redraw_dirty_map_layers",
+    "0x027113dc": "script_set_camera_and_redraw",
+    "0x02712218": "script_erase_and_remove_npc",
+    "0x0270ac84": "script_start_npc_animation",
+    "0x02712b82": "script_redraw_map",
+    "0x02711fd2": "script_show_timed_message",
+    "0x02713416": "script_show_waiting_message",
+    "0x02712b62": "script_show_map_name",
+    "0x02706556": "show_saving_message",
+    "0x0270f6d6": "show_actor_level_message",
+    "0x02705836": "load_map_and_show_camera",
+    "0x02710eae": "show_message_and_grant_item",
+    "0x0270c602": "find_last_intro_animation",
+    "0x027112ea": "load_current_script_resource",
+    "0x02704466": "animate_party_action",
+    "0x027055d0": "animate_battle_reaction",
+    "0x02705b18": "move_npc_to_script_coordinates",
+    "0x0270eda8": "step_roaming_npc_with_collision",
+    "0x0271306e": "script_choose_fixed_width_list",
+    "0x02712f8a": "scroll_text_with_embedded_pictures",
+    "0x0270f5c4": "present_and_grant_battle_loot",
+    "0x0270ffca": "attempt_steal_enemy_item",
+    "0x0270fc90": "show_two_line_panel",
+    "0x02703a10": "draw_party_command_panel",
+    "0x02703022": "animate_new_battle_statuses",
+    "0x0270c4e6": "select_intro_animation",
+    "0x027025dc": "play_defeat_animation_and_restore_zero_hp",
+    "0x027003cc": "select_battle_command_ring",
+    "0x02700e6c": "select_battle_target",
+    "0x027050c4": "show_battle_change_sequence",
+    "0x02712e5a": "scroll_resource_text",
+    "0x02703dfe": "apply_party_inflicted_statuses",
+    "0x0270fc1c": "learn_ability_and_notify",
+    "0x0270ec2c": "update_all_npc_motion",
+    "0x0270ffaa": "run_steal_action",
+    "0x0270ba1a": "apply_party_combat_modifiers",
+    "0x0270badc": "apply_enemy_combat_modifiers",
+    "0x0270adae": "script_play_resource_animation",
+    "0x02711520": "script_grant_item_and_notify",
+    "0x02711870": "script_grant_money_and_notify",
+    "0x0270bc9a": "report_game_error",
+    "0x0270c3a6": "play_opening_splash",
+    "0x0270b164": "apply_party_combat_effect",
+    "0x0270b322": "apply_enemy_combat_effect",
+    "0x027034b2": "apply_party_effect_targets",
+    "0x027034ee": "apply_enemy_effect_targets",
+    "0x027057ac": "show_battle_change_call",
+    "0x02702b38": "apply_party_regeneration",
+    "0x02702ed6": "apply_poison_tick",
+    "0x027033e0": "restore_party_drained_totals",
+    "0x027040fe": "restore_enemy_drained_totals",
+    "0x027038e6": "drain_enemy_resource_and_restore_actor",
+    "0x02702354": "resolve_party_physical_hit",
+    "0x02702d48": "apply_confusion_hit",
+    "0x02701f8e": "resolve_enemy_physical_hit",
+    "0x02701f4e": "run_party_physical_attack",
+    "0x0270221e": "run_combined_party_attack",
+    "0x02701a02": "resolve_party_ability",
+    "0x02701cdc": "resolve_enemy_ability",
+    "0x0270353c": "use_supporting_battle_item",
+    "0x02703708": "use_attacking_battle_item",
+    "0x027016a6": "dispatch_party_action",
+    "0x02701772": "dispatch_enemy_action",
+    "0x027014ec": "run_battle_round",
+    "0x02700000": "application_entry",
+    "0x02700214": "run_battle",
+    "0x02701178": "dispatch_before_round_events",
+    "0x02708a46": "open_map_menu",
+    "0x0270917e": "choose_map_item",
+    "0x027092a4": "use_map_item",
+    "0x0270bbce": "run_application_window",
+    "0x0270bc26": "run_game_session",
+    "0x0270c406": "start_or_load_game",
+    "0x0270c99e": "load_from_menu",
+    "0x0270e416": "map_event_loop",
+    "0x0270e562": "walk_map_step",
+    "0x0270ef7a": "roll_map_encounter",
+    "0x02711698": "script_start_battle"
+  },
+  "reproducible_build": null,
+  "emulator_checked": [
+    "resource_initialization",
+    "title",
+    "normal_slot_1",
+    "equipment_overview",
+    "slot_specific_item_filter",
+    "headgear1_and6_commits",
+    "live_stats_gear_and_bag_changes",
+    "touch_long_description_scroll",
+    "normal_reload_clears_fixture",
+    "all26_stats8_gear600_bag_bytes_verified",
+    "normal_camera_restored",
+    "new_game_intro_and_dialogue",
+    "script_position_progress",
+    "zero_faults",
+    "four_save_files_unchanged",
+    "normal_nand_flush"
+  ],
+  "unknown_call_fault": 0,
+  "earlier_version_checks": [
+    "front_interaction",
+    "touch_route",
+    "create_new_slot_1",
+    "overwrite_slot_3",
+    "restart_and_load_new_slot_3"
+  ],
+  "coverage_limitations": "All398 indexed entries have high-level C bodies; source identifiers/comments cannot be recovered exactly. Original data addresses and firmware ABI remain. No complete-story clear or physical hardware verification; not a standalone SDL engine.",
+  "shutdown_note": "Whole-src build closed normally and NAND flush completed; four original .game hashes unchanged.",
+  "save_section_tests": [
+    "all_13_sections",
+    "all_switch_table_entries",
+    "empty_npc_keeps_pointer",
+    "allocation_failure_sets_quit_flag_and_returns_1",
+    "relocated_data_base",
+    "complete_virtual_stack_including_leaf_call_frames",
+    "final_npc_batch_reuses_previous_scratch_tail_and_can_write_slots_40_to_44"
+  ],
+  "script_instructions_recovered": 41,
+  "script_test_cases": [
+    "all_42_recovered_script_helpers",
+    "true_and_false_conditions",
+    "16_bit_cursor_wrap",
+    "integer_operand_crosses_end_without_internal_wrap",
+    "full_registers_flags_stack_and_memory",
+    "counter_floor_and_99999_clamp",
+    "select_party_identity",
+    "save_before_removing_party",
+    "clear_npcs",
+    "500_cases_per_new_script_entry",
+    "all_attribute_fields_and_invalid_codes",
+    "missing_identity_keeps_previous_pointers",
+    "percent_hp_restore_wrap_and_clamp",
+    "npc_motion_mode_empty_pointer",
+    "random_branch_and_variable_less_equal_greater",
+    "save_prefix_length_and_forced_byte_10_nul",
+    "mixed_full_context_and_live_output_contracts",
+    "inventory_consume_and_missing_or_insufficient_quantity",
+    "equal_greater_inventory_branches",
+    "remove_one_or_up_to_99_and_branch_on_missing",
+    "encounter_list_nonzero_halfwords_and_low_byte_values"
+  ],
+  "startup_tests": [
+    "six_service_tables",
+    "stdio_fields_and_preserved_padding",
+    "relocated_data_base",
+    "overlapping_surface_buffers"
+  ],
+  "current_index_entries": 398,
+  "additional_identified_entries": [
+    "0x02715da0",
+    "0x02715eea",
+    "0x02713e34",
+    "0x0270143e",
+    "0x02715666",
+    "0x0271586e",
+    "0x02715874",
+    "0x02715bf6",
+    "0x02715d64",
+    "0x0271615c",
+    "0x02713d6e",
+    "0x02714318",
+    "0x027144d0",
+    "0x02714548",
+    "0x027001f8"
+  ],
+  "verified_save_slot": 1,
+  "numeric_tests": [
+    "binary64_bit_order_including_signed_zero_and_nan",
+    "binary64_integer_clamp_and_wrap",
+    "int32_binary64_exact",
+    "int32_binary32_truncation",
+    "shared_comparison_return_entry",
+    "independent_instruction_oracles_for_semantic_callees",
+    "prefix_sign16_modular_negation",
+    "nonzero_leading_zero_count64_against_instruction_oracle",
+    "zero_leading_count_40_derived_from_original_offset_wrap_not_long_running_oracle",
+    "binary64_not_equal_alias_full_context_and_stack"
+  ],
+  "filesystem_tests": [
+    "all_15_recovered_entries",
+    "full_sdk_call_trace_and_virtual_stack",
+    "byte_size_and_halfword_count_truncation",
+    "short_reads_and_writes",
+    "failed_find_still_closes",
+    "prefix_length_wrap",
+    "multiple_gamt_entries_and_remove_failure",
+    "summary_reports_path_presence_despite_open_failure",
+    "actor_temporary_save_and_two_attempt_retry",
+    "party_snapshot_all_three_slots",
+    "all_allocation_failure_positions",
+    "temporary_file_then_last_slot_fallback",
+    "short_or_failed_read_keeps_stale_scratch_bytes",
+    "fallback_empty_record_checked_after_allocation",
+    "zero_identity_seek_wrap",
+    "full_game_snapshot_13_sections_and_party_companion",
+    "global_open_failure_still_loads_empty_party_and_can_succeed",
+    "section_error_stops_global_reads_but_still_attempts_party",
+    "independent_file_streams_for_global_and_actor_records",
+    "open_mode_and_forward_overlapping_path_cache",
+    "file_length_tell_seek_tell_seek_and_null_handle"
+  ],
+  "temporary_storage_note": "Compilation and emulator temporary files used a dedicated D: directory after C: ran out of space; source and EXE outputs remain in the project.",
+  "fault_address": "0x02762a1c",
+  "actor_tests": [
+    "all_four_partial_allocation_failures_keep_previous_blocks",
+    "first_empty_slot_and_full_party",
+    "npc_creation_accepts_40_removal_rejects_40",
+    "party_identity_zero_can_match_an_empty_slot",
+    "identity_cleared_before_release",
+    "party_release_keeps_pointer_fields_and_shared_inventory",
+    "npc_release_clears_pointer",
+    "free_service_return_ignored",
+    "relocated_actor_codec_and_full_virtual_stack"
+  ],
+  "cleanup_tests": [
+    "all_256_low_byte_masks",
+    "preexisting_error_skips_all_cleanup",
+    "npc_party_and_remaining_resource_order",
+    "null_buffers_released_but_null_sprites_skipped",
+    "retained_dangling_fields",
+    "kill_timer_and_release_dc_offsets_checked_with_sdk_offsetof",
+    "full_context_stack_filesystem_and_gui_trace",
+    "empty_platform_hooks_not_counted_as_new_recovery"
+  ],
+  "emulator_input_note": "Short repeat-key sequences sometimes missed events; confirmed actual menu screenshots and used calibrated touch selections plus pauses after resume. Do not infer scene completion from queued input or screenshot filenames.",
+  "last_full_emulator_verification": {
+    "recovered_sha256": "2fb877d68bd86eda877a56cb64cf14fc357dbec5dd7ffee8f15a544f62bd5708",
+    "high_level_recovered": 240,
+    "emulator_checked": [
+      "title_and_window_creation",
+      "read_previous_version_slot_1",
+      "touch_map_movement",
+      "system_menu",
+      "save_slot_selection",
+      "overwrite_confirmation",
+      "overwrite_slot_1",
+      "restart_emulator_and_load_new_slot_1",
+      "menu_after_reload",
+      "end_game_to_title",
+      "exit_application_to_firmware_game_list",
+      "reopen_after_full_cleanup",
+      "new_game",
+      "prologue_skip",
+      "opening_dialog_portrait_and_text",
+      "opening_map_touch_movement_and_menu"
+    ],
+    "loaded_camera_hex": "07 02 18 0f",
+    "moved_camera_hex": "09 02 18 0f",
+    "saved_camera_hex": "09 02 18 0f",
+    "reloaded_camera_hex": "09 02 18 0f",
+    "opening_camera_hex": "0c fe 18 0f",
+    "opening_walked_camera_hex": "0b ff 18 0f",
+    "party_stats_26_bytes_identical_after_reload": true,
+    "party_hp": 150,
+    "party_mp": 100,
+    "party_experience": 0,
+    "encounter_flag_after_reload": 0,
+    "unknown_call_fault": 0,
+    "game_error_code": 0,
+    "fault_address": "0x027a7498",
+    "nand_flush_confirmed": true,
+    "scope": "Full basic scenario suite on the 240-entry EXE, including a confirmed save overwrite, NAND flush and new emulator process reload. No battle replay in this checkpoint; the last completed device battle remains checkpoint 227. No complete story or physical hardware test."
+  },
+  "repeated_build_verified_high_level_entries": 87,
+  "repeated_build_verified_sha256": "fc99778cc8461f38953bc9fb6b87bea35c9f686fd00373a3fb3718a7ea4d1b77",
+  "emulator_verified_high_level_entries": 398,
+  "emulator_verified_sha256": "5eb4e56124be15d8dd565cdcd3eff1e47c3b5e9e5b4eaf394eb87792961f7a88",
+  "runtime_regression_pending": false,
+  "build_fault_address": "0x02762a1c",
+  "archive_tests": [
+    "current_party_then_first_unique_temporary_then_previous_archive",
+    "new_same_and_different_slot",
+    "separate_files_handles_positions_and_find_batches",
+    "actual_4096_byte_output_and_memory_comparison",
+    "allocation_failure_retains_last_slot_update",
+    "critical_file_service_failure_injection",
+    "live_handle_and_file_side_effect_comparison",
+    "runs_first_in_fresh_host_model_without_test_order_dependency"
+  ],
+  "batch_workflow": "Verified-instruction call graph queues functions by ready dependencies; host differences run in batches, module reorganization and device scenarios follow larger batches.",
+  "battle_tests": {
+    "entries": 30,
+    "differential_cases": 12000,
+    "contracts": "preserved registers, return values where used, SP and all game-state buffers; scratch context is not compared",
+    "cases": [
+      "stable_speed_order_and_action_bonuses",
+      "status_expiry_and_byte_wrap",
+      "physical_hit_evasion_and_hp_decrement",
+      "party_and_enemy_skill_outputs",
+      "negative_input_and_16bit_intermediate_wrap",
+      "inverse_enemy_mp_scale",
+      "living_party_selection",
+      "stat_limits",
+      "relocated_data_base",
+      "existing_quit_flags",
+      "legacy_random_word_when_hit_checks_disabled",
+      "zero_attribute_divisors",
+      "null_stat_blocks",
+      "single_update_accepts_slot_3_but_all_update_skips_empty_identity",
+      "enemy_rewards_drop_and_sprite_release",
+      "nine_writable_loot_slots_and_quantity_wrap",
+      "eight_byte_text_terminator_overlap",
+      "party_and_enemy_selection_rules",
+      "three_digit_group_recognition",
+      "effect_coordinates_and_group_target_170"
+    ]
+  },
+  "map_cache_tests": {
+    "differential_and_independent_expected_cases": 600,
+    "cache_bytes": 300,
+    "cases": [
+      "byte_coordinate_wrap",
+      "sign_bit_outside_map",
+      "guard_error_6",
+      "output_canaries"
+    ]
+  },
+  "random_data_base_tests": {
+    "cases": 128,
+    "entries": [
+      "0x027155bc",
+      "0x027155e6"
+    ],
+    "full_context": true
+  },
+  "compiler_runtime_note": "Variable unsigned division and remainder use __udivsi3/__umodsi3 backed by the existing verified C division algorithm.",
+  "high_level_index_span_instructions": 32386,
+  "battle_runtime_pending": false,
+  "previous_full_emulator_verification": {
+    "recovered_sha256": "6245d8dda96c6f5343f9576238fcb8da102d66e70de3998355457d312b67284c",
+    "high_level_recovered": 176,
+    "emulator_checked": [
+      "title_and_window_creation",
+      "read_previous_version_slot_1",
+      "map_movement",
+      "menus",
+      "overwrite_slot_1",
+      "restart_and_load_new_slot_1",
+      "menu_after_reload",
+      "end_game_to_title",
+      "exit_application_to_firmware_game_list",
+      "reopen_after_full_cleanup",
+      "new_game",
+      "prologue_skip",
+      "opening_map_and_menu",
+      "synthetic_complete_battle_with_enemy_healing_and_mp_exhaustion",
+      "battle_victory_experience_and_return_to_map"
+    ],
+    "loaded_camera_hex": "07 02 18 0f",
+    "saved_camera_hex": "07 02 18 0f",
+    "reloaded_camera_hex": "07 02 18 0f",
+    "encounter_flag_after_reload": 0,
+    "unknown_call_fault": 0,
+    "fault_address": "0x027b7838",
+    "nand_flush_confirmed": true,
+    "scope": "Full basic scenario suite plus one synthetic complete battle. This is not all battle branches or a complete story playthrough."
+  },
+  "basic_runtime_regression_pending": true,
+  "emulator_verification_scope": "Whole-src build: startup, normal load, map/menu, complete small-bee battle, item use, touch attribute page, normal reload, end-game to title, new-game intro/story, normal NAND shutdown.",
+  "battle_round_tests": {
+    "bases": [
+      0,
+      28
+    ],
+    "cases": [
+      "initialization_and_turn_order",
+      "skill_damage_and_resource_decrement",
+      "enemy_death_rewards_and_release",
+      "loot_coalescing",
+      "victory_then_party_death_and_defeat"
+    ],
+    "comparison": "independent instruction C plus explicit expected state, rewards, counts and pointer assertions"
+  },
+  "additional_entry_evidence": {
+    "0x0270143e": "Independent prologue and return after the previous return; three complete strncmp calls recognize 123/456/789. No known caller; no claim of original symbol name.",
+    "0x02715666": "Independent software-float format/prologue/return or shared add entry following the sign toggle; no known direct call. Semantics checked against independent instruction C.",
+    "0x0271586e": "Independent software-float format/prologue/return or shared add entry following the sign toggle; no known direct call. Semantics checked against independent instruction C.",
+    "0x02715874": "Independent software-float format/prologue/return or shared add entry following the sign toggle; no known direct call. Semantics checked against independent instruction C.",
+    "0x02715bf6": "Independent software-float format/prologue/return or shared add entry following the sign toggle; no known direct call. Semantics checked against independent instruction C.",
+    "0x02715d64": "Independent software-float format/prologue/return or shared add entry following the sign toggle; no known direct call. Semantics checked against independent instruction C.",
+    "0x0271615c": "Independent software-float format/prologue/return or shared add entry following the sign toggle; no known direct call. Semantics checked against independent instruction C.",
+    "0x02713d6e": "Verified return boundary followed by independent stack frame and own return; now recovered as open_file_and_cache_path and compared with independent instruction C.",
+    "0x02714318": "Verified return boundary followed by independent stack frame and own return; now recovered as draw_two_plane_bitmap_rectangle and compared with independent instruction C.",
+    "0x027144d0": "Verified return boundary followed by independent stack frame and own return; now recovered as exchange_leading_bits and compared with independent instruction C.",
+    "0x02714548": "Verified return boundary followed by independent stack frame and own return; now recovered as draw_raw_virtual_bitmap and compared with independent instruction C."
+  },
+  "softfloat_tests": {
+    "arithmetic_entries": 8,
+    "pairs_per_format_and_operation": 11704,
+    "arithmetic_differential_cases": 93632,
+    "explicit_expected_cases": 19,
+    "cases": [
+      "finite_exponent_and_fraction_boundaries",
+      "signed_zero",
+      "subnormals",
+      "infinity_and_nan_payloads",
+      "random_raw_patterns",
+      "close_cancellation",
+      "subnormal_and_normal_operand_order",
+      "legacy_binary64_dividend_normalization",
+      "legacy_underflow_high_word_rotation",
+      "asymmetric_binary32_nan_handling"
+    ],
+    "abi": "return bits, r0-r3/r10-r15, SP, outside-frame guards; PSR preserved except original binary32 add/sub; binary64 subtraction saves PSR after sign toggle"
+  },
+  "unindexed_entry_candidates": [],
+  "save_persistence_verified_high_level_entries": 362,
+  "latest_emulator_verification": {
+    "revision": "whole-src-v1",
+    "sha256": "5eb4e56124be15d8dd565cdcd3eff1e47c3b5e9e5b4eaf394eb87792961f7a88",
+    "build_entries": 398,
+    "scope": "Whole-src build: startup, normal load, map/menu, complete small-bee battle, item use, touch attribute page, normal reload, end-game to title, new-game intro/story, normal NAND shutdown.",
+    "hp_before": 150,
+    "hp_after_battle": 144,
+    "experience_before": 0,
+    "experience_after": 2,
+    "enemy_records_cleared": true,
+    "hp_after_item": 150,
+    "bag_count_before": 6,
+    "bag_count_after": 5,
+    "normal_reload_state_matches": true,
+    "script_positions": [
+      889,
+      1239
+    ],
+    "unknown_call_fault": 0,
+    "game_error": 0,
+    "save_files_unchanged": {
+      "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+      "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+      "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+      "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+    },
+    "normal_nand_shutdown": true,
+    "note": "No whole-story clear, hardware test or new cross-process save-write test in this batch."
+  },
+  "screenshot_verified_high_level_entries": 398,
+  "attribute_and_inventory_batch": {
+    "high_level_entries_added": 16,
+    "indexed_span_instructions": 1000,
+    "script_entries": [
+      "0x02711a44",
+      "0x02711ad4",
+      "0x02711bc8",
+      "0x02711eb0",
+      "0x02711f26",
+      "0x02712b0a",
+      "0x02712bb2",
+      "0x02712cda"
+    ],
+    "battle_and_inventory_entries": [
+      "0x027010dc",
+      "0x0270251a",
+      "0x02702fc2",
+      "0x02704ff6",
+      "0x0270b6ac",
+      "0x0270b76c",
+      "0x0270b91c",
+      "0x0270abac"
+    ],
+    "cases_per_entry": 500,
+    "differential_cases": 8000,
+    "internal_entry_count": 61,
+    "cases_per_internal_entry": 30,
+    "internal_entry_cases": 1830,
+    "contracts": [
+      "result_where_value_returning",
+      "callee_saved_registers",
+      "return_stack_pointer",
+      "caller_stack_canaries",
+      "global_and_pointed_data",
+      "relocated_data_base"
+    ],
+    "boundaries": [
+      "script_cursor_wrap_and_contiguous_integer_bytes",
+      "invalid_selectors_and_stale_pointer_fallback",
+      "existing_error_before_writes_or_clamping",
+      "byte_and_halfword_wrap",
+      "negative_prefix_amount_and_direction",
+      "internal_entries_before_argument_narrowing",
+      "source_destination_overlap",
+      "shared_action_pointers",
+      "first_matching_inventory_entry_up_to_255"
+    ]
+  },
+  "previous_selected_emulator_verification": {
+    "recovered_sha256": "5ce15f356f6b748e69dbfd6122e4a57f8857f4aeea8e254e0bb1974ec28004d9",
+    "high_level_recovered": 375,
+    "emulator_checked": [
+      "normal_slot_1",
+      "real_resource_equipment_fixture",
+      "equipment_filter_and_list",
+      "stat_preview",
+      "touch_stat_page_change",
+      "cancel_preserves_stats_and_gear",
+      "equip_updates_defense_gear_and_bag",
+      "old_new_preview_toggle",
+      "normal_same_process_reload",
+      "26_stat_bytes_and8_equipment_bytes_restored",
+      "bag_count_and_all600_bytes_restored",
+      "camera_preserved",
+      "zero_faults",
+      "four_save_files_unchanged",
+      "normal_nand_flush"
+    ],
+    "scope": "Selected native regression at375: normal slot1; RAM-only six real headgear fixture; equipment list and stat preview, touch page change, cancel leaves26 stats and8 gear bytes unchanged; equip headgear1 raises defense32 to33, removes1 item and shrinks bag6 to5; old/new preview toggles35/33/35 and cancellation preserves equipped state; normal same-process reload restores all26 stats,8 gear bytes,camera,and count0/all600 bag bytes; fault/error0; normal NAND flush and four save hashes unchanged. Combat and special abilities are host-verified this batch; cross-process save362, complete battle322, full basic suite240 retained.",
+    "items": [
+      {
+        "key": [
+          6,
+          1,
+          1
+        ],
+        "address": "0x248f08e",
+        "name": "发带",
+        "description": "绑头发的一根布条。防御+1。",
+        "price18": 40,
+        "price20": 20,
+        "quantity": 1,
+        "icon_key": [
+          9,
+          1,
+          1
+        ],
+        "icon_size": [
+          19,
+          24
+        ]
+      },
+      {
+        "key": [
+          6,
+          1,
+          2
+        ],
+        "address": "0x248f116",
+        "name": "头巾",
+        "description": "普通人戴的头巾，不但可以防灰，还有保暖作用。防御+2。",
+        "price18": 150,
+        "price20": 60,
+        "quantity": 2,
+        "icon_key": [
+          9,
+          1,
+          2
+        ],
+        "icon_size": [
+          14,
+          21
+        ]
+      },
+      {
+        "key": [
+          6,
+          1,
+          3
+        ],
+        "address": "0x248f19e",
+        "name": "避雨帽",
+        "description": "牛皮制成的帽子，用来防雨防雪。防御+4。",
+        "price18": 390,
+        "price20": 195,
+        "quantity": 3,
+        "icon_key": [
+          9,
+          1,
+          3
+        ],
+        "icon_size": [
+          19,
+          24
+        ]
+      },
+      {
+        "key": [
+          6,
+          1,
+          4
+        ],
+        "address": "0x248f226",
+        "name": "法帽",
+        "description": "有修为的道士所戴的帽子。防御+11、灵力+3、避咒封。",
+        "price18": 3300,
+        "price20": 1650,
+        "quantity": 4,
+        "icon_key": [
+          9,
+          1,
+          4
+        ],
+        "icon_size": [
+          24,
+          20
+        ]
+      },
+      {
+        "key": [
+          6,
+          1,
+          5
+        ],
+        "address": "0x248f2ae",
+        "name": "将军盔",
+        "description": "是立下过赫赫战功的大将，所护头的东西。防御+28、身法+5、灵力+3、吉运+3。",
+        "price18": 5500,
+        "price20": 2700,
+        "quantity": 5,
+        "icon_key": [
+          9,
+          1,
+          5
+        ],
+        "icon_size": [
+          14,
+          24
+        ]
+      },
+      {
+        "key": [
+          6,
+          1,
+          6
+        ],
+        "address": "0x248f336",
+        "name": "紫金冠",
+        "description": "此物本应天上有，人间能得几回见，绝对的极品。真气上限+15、攻击-4、防御+20、灵力+12、避乱、避眠。",
+        "price18": 0,
+        "price20": 9900,
+        "quantity": 6,
+        "icon_key": [
+          9,
+          1,
+          6
+        ],
+        "icon_size": [
+          24,
+          24
+        ]
+      }
+    ],
+    "fixture_scope": "Only inventory prefix and count changed; no stats, actor, money, camera or code changes",
+    "fixture_before": {
+      "0x2716500": "000000000000000000000000000000000000",
+      "0x2716b36": "00"
+    },
+    "fixture_writes": {
+      "0x2716500": "010101010202010303010404010505010606",
+      "0x2716b36": "06"
+    },
+    "party_stats_before_hex": "01000000000096009600640040002300200000000f001c141800",
+    "party_stats_equipped_hex": "01000000000096009600640040002300210000000f001c141800",
+    "party_stats_reloaded_hex": "01000000000096009600640040002300200000000f001c141800",
+    "equipment_before_hex": "0000000001000000",
+    "equipment_equipped_hex": "0100000001000000",
+    "equipment_reloaded_hex": "0000000001000000",
+    "loaded_camera_hex": "0902180f",
+    "reloaded_camera_hex": "0902180f",
+    "bag_count_after_reload": 0,
+    "all600_bag_bytes_zero_after_reload": true,
+    "save_files_unchanged_sha256": {
+      "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+      "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+      "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+      "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+    },
+    "unknown_call_fault": 0,
+    "game_error_code": 0,
+    "fault_address": "0x0277087c",
+    "nand_flush_confirmed": true
+  },
+  "output_alias_note": "Both EXE names copy artifact384; native initialization,new-game story,equipment proof384; cross-process save362,complete battle322,full basic suite240 retained.",
+  "inventory_resource_format_batch": {
+    "entries": [
+      "0x0270aa3a",
+      "0x0270ab0a",
+      "0x027115e0",
+      "0x02711df2",
+      "0x0271206a",
+      "0x0271339c",
+      "0x0271345e",
+      "0x0270b640",
+      "0x0270fbd0",
+      "0x0270ff38",
+      "0x0270f74a",
+      "0x02710a42",
+      "0x027109ea",
+      "0x02710bd8",
+      "0x02710e18",
+      "0x02714e98",
+      "0x027154ae"
+    ],
+    "new_high_level_entries": 17,
+    "indexed_span_instructions": 1019,
+    "differential_cases": 10000,
+    "default_cases_per_entry": 500,
+    "decimal_digit_cases": 2000,
+    "contracts": [
+      "live_return_values",
+      "callee_saved_registers",
+      "return_stack_pointer",
+      "caller_stack_canaries",
+      "global_and_pointed_data",
+      "relocated_data_base"
+    ],
+    "explicit_expectations": [
+      "inventory_insert_clamp_decrement_swap_delete_capacity_and_match",
+      "inventory_script_branch_targets",
+      "encounter_list_and_parameter_order",
+      "unique_resource_hit_offsets",
+      "npc_frame_addresses",
+      "integer_digit_strings",
+      "six_decimal_rounding_and_zero_cases"
+    ],
+    "boundaries": [
+      "request_and_item_alias",
+      "capacity_199_200_255",
+      "first_matching_duplicate",
+      "existing_error_guards_or_absent_guards",
+      "16_bit_script_wrap",
+      "equipment_old_new_tables_overlap_stats",
+      "invalid_equipment_attribute_previous_byte_address",
+      "strict_experience_threshold_and_last_cost_only",
+      "enemy_free_failure_ignored",
+      "string_length_low_byte",
+      "three_byte_directory_search_and_offset_alias",
+      "sprite_bit_2_row_rounding_and_frame_wrap",
+      "24_digit_integer_truncation",
+      "vendor_binary64_arithmetic_and_decimal_rounding"
+    ]
+  },
+  "resource_tests": {
+    "entries": 4,
+    "differential_cases": 2000,
+    "source": "independent instruction C plus explicit ordinary hit and frame-address expectations",
+    "world_loading_cases": 2250,
+    "sprite_rebinding_cases": 1500
+  },
+  "format_tests": {
+    "integer_cases": 500,
+    "decimal_cases": 2000,
+    "explicit_decimal_cases": 6,
+    "source": "independent instruction C; decimal helpers also use independent callees in the oracle",
+    "binary64_segment_cases": 3000,
+    "conversion_cases": 2000,
+    "internal_conversion_cases": 350,
+    "explicit_segment_cases": 9,
+    "explicit_conversion_cases": 5,
+    "output_cases": 3600,
+    "output_string_wrapper_cases": 1200,
+    "internal_flag_cases": 480,
+    "stream_stub_cases": 100,
+    "explicit_complete_output_cases": 12,
+    "live_contract_note": "Void-entry callers audited past duplicated delay-slot labels; no dead register reconstruction is counted as semantic recovery."
+  },
+  "selected_emulator_history": [
+    {
+      "recovered_sha256": "5a2345ca2c142750845244a44d9e253af6dc9627926cd1f31619e2ae74b3e21f",
+      "high_level_recovered": 136,
+      "emulator_checked": [
+        "title_and_window_creation",
+        "read_previous_version_slot_1",
+        "map_movement",
+        "menus",
+        "end_game_to_title",
+        "exit_application_to_firmware_game_list",
+        "reopen_after_full_cleanup"
+      ],
+      "loaded_camera_hex": "07 01 18 0f",
+      "moved_camera_hex": "07 02 18 0f",
+      "unknown_call_fault": 0,
+      "fault_address": "0x027c7088"
+    },
+    {
+      "recovered_sha256": "197eb3415b19c07267d1ecadd5a30a32518be72708c16a2dda8bc00d1abd6257",
+      "high_level_recovered": 152,
+      "emulator_checked": [
+        "title_and_window_creation",
+        "read_previous_version_slot_1",
+        "map_movement",
+        "menus",
+        "end_game_to_title",
+        "exit_application_to_firmware_game_list",
+        "reopen_after_full_cleanup",
+        "new_game",
+        "prologue_skip",
+        "opening_map_and_menu"
+      ],
+      "loaded_camera_hex": "07 01 18 0f",
+      "moved_camera_hex": "07 02 18 0f",
+      "unknown_call_fault": 0,
+      "fault_address": "0x027c32e0",
+      "nand_flush_confirmed": true
+    },
+    {
+      "recovered_sha256": "830175a24e9d996118e806580841d04644b788db4e87a83cb9546ad56b3c8ec2",
+      "high_level_recovered": 169,
+      "emulator_checked": [
+        "title_and_window_creation",
+        "read_previous_version_slot_1",
+        "map_movement",
+        "menus",
+        "overwrite_slot_1",
+        "restart_and_load_new_slot_1",
+        "menu_after_reload",
+        "end_game_to_title",
+        "exit_application_to_firmware_game_list",
+        "reopen_after_full_cleanup",
+        "new_game",
+        "prologue_skip",
+        "opening_map_and_menu"
+      ],
+      "loaded_camera_hex": "07 01 18 0f",
+      "moved_camera_hex": "07 02 18 0f",
+      "saved_camera_hex": "07 02 18 0f",
+      "reloaded_camera_hex": "07 02 18 0f",
+      "unknown_call_fault": 0,
+      "fault_address": "0x027bf628",
+      "nand_flush_confirmed": true,
+      "reproducible_build": null,
+      "scope": "Full basic scenario suite; not full combat or story validation."
+    },
+    {
+      "recovered_sha256": "6245d8dda96c6f5343f9576238fcb8da102d66e70de3998355457d312b67284c",
+      "high_level_recovered": 176,
+      "emulator_checked": [
+        "title_and_window_creation",
+        "read_previous_version_slot_1",
+        "map_movement",
+        "menus",
+        "overwrite_slot_1",
+        "restart_and_load_new_slot_1",
+        "menu_after_reload",
+        "end_game_to_title",
+        "exit_application_to_firmware_game_list",
+        "reopen_after_full_cleanup",
+        "new_game",
+        "prologue_skip",
+        "opening_map_and_menu",
+        "synthetic_complete_battle_with_enemy_healing_and_mp_exhaustion",
+        "battle_victory_experience_and_return_to_map"
+      ],
+      "loaded_camera_hex": "07 02 18 0f",
+      "saved_camera_hex": "07 02 18 0f",
+      "reloaded_camera_hex": "07 02 18 0f",
+      "encounter_flag_after_reload": 0,
+      "unknown_call_fault": 0,
+      "fault_address": "0x027b7838",
+      "nand_flush_confirmed": true,
+      "scope": "Full basic scenario suite plus one synthetic complete battle. This is not all battle branches or a complete story playthrough."
+    },
+    {
+      "recovered_sha256": "986dc301e38fd34d95a2c043161c15f5a847792f9c70fc9cbb9f748d6bdd980e",
+      "high_level_recovered": 187,
+      "emulator_checked": [
+        "title_and_window_creation",
+        "read_previous_version_slot_1",
+        "map_movement",
+        "menus",
+        "status_page_numbers",
+        "magic_description",
+        "synthetic_complete_battle",
+        "synthetic_inventory_restoration_item_use",
+        "restart_and_load_previous_slot_1",
+        "fixtures_not_persisted_to_game_save",
+        "end_game_to_title",
+        "exit_application_to_firmware_game_list",
+        "reopen_after_full_cleanup",
+        "new_game",
+        "prologue_skip",
+        "opening_map_and_menu"
+      ],
+      "loaded_camera_hex": "07 02 18 0f",
+      "battle_camera_hex": "07 00 18 0f",
+      "reloaded_camera_hex": "07 02 18 0f",
+      "unknown_call_fault": 0,
+      "fault_address": "0x027b28c0",
+      "nand_flush_confirmed": true,
+      "scope": "Selected current-build scenarios, including one synthetic complete battle and ordinary menu item consumption after inventory setup. Old save reloaded after reboot. Current-build save overwrite/reload cycle was not completed; last full basic suite and save-writing proof remain checkpoint 176."
+    },
+    {
+      "recovered_sha256": "1e742b5d136d1f0105080a10a0359bb4e8c9c56a0de347da73ee9889b33b8159",
+      "high_level_recovered": 211,
+      "emulator_checked": [
+        "title_and_window_creation",
+        "read_previous_version_slot_1",
+        "map_sprites",
+        "touch_path_movement",
+        "menus",
+        "status_page_portrait_and_numbers",
+        "magic_description"
+      ],
+      "loaded_camera_hex": "07 02 18 0f",
+      "moved_camera_hex": "09 02 18 0f",
+      "unknown_call_fault": 0,
+      "game_error_code": 0,
+      "fault_address": "0x027ae6f8",
+      "nand_flush_confirmed": true,
+      "scope": "Selected graphics regression on the corrected 211-entry EXE. Title, old save, map sprites, walking, status portrait/numbers and magic description checked. No current-build battle, save overwrite/reload, firmware exit or new-game cycle was performed; historical scopes remain separate."
+    },
+    {
+      "recovered_sha256": "421ae7ff544700639be2ecb42c4107c3223dd5ae48b56bdb625f07cd926bd409",
+      "high_level_recovered": 227,
+      "emulator_checked": [
+        "title_and_window_creation",
+        "read_previous_version_slot_1",
+        "map_sprites",
+        "synthetic_complete_battle",
+        "battle_actor_status_panel",
+        "normal_battle_exit_to_map",
+        "end_game_to_title",
+        "reread_previous_slot_1_without_restart",
+        "fixture_not_persisted_to_save",
+        "new_game",
+        "prologue_skip",
+        "opening_dialog_portrait_and_text",
+        "opening_map_with_three_kind_4_npcs",
+        "opening_touch_movement_and_menu"
+      ],
+      "loaded_camera_hex": "07 02 18 0f",
+      "battle_camera_hex": "08 02 18 0f",
+      "reloaded_camera_hex": "07 02 18 0f",
+      "opening_camera_hex": "0c fe 18 0f",
+      "opening_walked_camera_hex": "0b ff 18 0f",
+      "unknown_call_fault": 0,
+      "game_error_code": 0,
+      "fault_address": "0x027ab06c",
+      "nand_flush_confirmed": true,
+      "scope": "Selected scene regression on the byte-identical final 227-entry EXE: one synthetic complete bee battle and status panel; normal end-game, reread old slot without app restart; new game, skipped prologue, dialog and opening map containing three kind-4 NPCs, touch movement and menu. No current-build save overwrite/restart/reload cycle, full firmware exit cycle or complete story playthrough."
+    },
+    {
+      "recovered_sha256": "2fb877d68bd86eda877a56cb64cf14fc357dbec5dd7ffee8f15a544f62bd5708",
+      "high_level_recovered": 240,
+      "emulator_checked": [
+        "title_and_window_creation",
+        "read_previous_version_slot_1",
+        "touch_map_movement",
+        "system_menu",
+        "save_slot_selection",
+        "overwrite_confirmation",
+        "overwrite_slot_1",
+        "restart_emulator_and_load_new_slot_1",
+        "menu_after_reload",
+        "end_game_to_title",
+        "exit_application_to_firmware_game_list",
+        "reopen_after_full_cleanup",
+        "new_game",
+        "prologue_skip",
+        "opening_dialog_portrait_and_text",
+        "opening_map_touch_movement_and_menu"
+      ],
+      "loaded_camera_hex": "07 02 18 0f",
+      "moved_camera_hex": "09 02 18 0f",
+      "saved_camera_hex": "09 02 18 0f",
+      "reloaded_camera_hex": "09 02 18 0f",
+      "opening_camera_hex": "0c fe 18 0f",
+      "opening_walked_camera_hex": "0b ff 18 0f",
+      "party_stats_26_bytes_identical_after_reload": true,
+      "party_hp": 150,
+      "party_mp": 100,
+      "party_experience": 0,
+      "encounter_flag_after_reload": 0,
+      "unknown_call_fault": 0,
+      "game_error_code": 0,
+      "fault_address": "0x027a7498",
+      "nand_flush_confirmed": true,
+      "scope": "Full basic scenario suite on the 240-entry EXE, including a confirmed save overwrite, NAND flush and new emulator process reload. No battle replay in this checkpoint; the last completed device battle remains checkpoint 227. No complete story or physical hardware test."
+    },
+    {
+      "recovered_sha256": "9f944f15df2fdac6a9df650662a2d0d4679d8bc880b697a36e680f181c9be780",
+      "high_level_recovered": 256,
+      "emulator_checked": [
+        "title_and_window",
+        "read_old_slot_1",
+        "map_and_actor_rendering",
+        "touch_main_and_system_menus",
+        "touch_end_game_to_title",
+        "reload_slot_1",
+        "synthetic_bee_2_battle_victory",
+        "damage_number_and_actor_pose",
+        "experience_and_money_reward_text",
+        "return_to_map_after_battle",
+        "same_process_reload_restores_normal_save"
+      ],
+      "loaded_camera_hex": "09 02 18 0f",
+      "battle_camera_hex": "08 02 18 0f",
+      "reloaded_camera_hex": "09 02 18 0f",
+      "party_hp_before": 150,
+      "party_hp_after": 144,
+      "party_mp": 100,
+      "party_experience_before": 0,
+      "party_experience_after": 2,
+      "enemy_record_cleared": true,
+      "party_stats_restored_after_same_process_reload": true,
+      "encounter_flag_after_reload": 0,
+      "encounter_list_after_reload": "0000000000000000",
+      "unknown_call_fault": 0,
+      "game_error_code": 0,
+      "fault_address": "0x027999a8",
+      "nand_flush_confirmed": true,
+      "scope": "Selected device regression at 256; complete basic/save-overwrite-and-process-restart suite remains 240. One synthetic bee battle completed; no full story or exhaustive skill coverage."
+    },
+    {
+      "recovered_sha256": "b518de90de0543cf7582f5d9d188020c626da57e33dcc64c73f2481bc8b5f5dd",
+      "high_level_recovered": 322,
+      "emulator_checked": [
+        "title",
+        "read_old_slot_1",
+        "main_and_system_menus",
+        "synthetic_bee_2_battle_victory",
+        "normal_party_attack_and_enemy_reaction",
+        "experience_and_money_rewards",
+        "return_to_map",
+        "same_process_reload_restores_all_26_party_bytes_and_clears_fixture"
+      ],
+      "party_hp_before": 150,
+      "party_hp_after": 144,
+      "party_mp": 100,
+      "party_experience_before": 0,
+      "party_experience_after": 2,
+      "party_stats_before_hex": "01000000000096009600640064002300200000000f001c141800",
+      "party_stats_after_hex": "01000000000096009000640064002300200002000f001c141800",
+      "party_stats_reloaded_hex": "01000000000096009600640064002300200000000f001c141800",
+      "party_stats_26_bytes_restored_after_same_process_reload": true,
+      "enemy_record_cleared": true,
+      "encounter_flag_after_reload": 0,
+      "encounter_list_after_reload": "0000000000000000",
+      "unknown_call_fault": 0,
+      "game_error_code": 0,
+      "fault_address": "0x02786924",
+      "nand_flush_confirmed": true,
+      "scope": "Selected native regression at 322: title, normal slot 1, menus, complete synthetic bee-2 battle, rewards and map return, clean same-process normal-slot reload, normal QMP shutdown with NAND flush. No new-game, application-reopen, save overwrite/process-restart, exhaustive skills or full-story claim; full persistence remains checkpoint 240.",
+      "firmware_only_fixture": "Independent test NAND; SysSettingVarInfo bytes 21 and 22 set to 120 and 30; all other file contents verified unchanged except the installed 322 EXE. Encounter fixture only writes enable byte, list and seed.",
+      "interrupted_attempt": "Earlier QEMU process ended without a NAND-save log while a reward screen was open; completed proof above was repeated in a fresh process and shut down normally.",
+      "camera_note": "The dump at 0x027168e2 is not the map camera origin and is deliberately not reported as camera coordinates."
+    },
+    {
+      "recovered_sha256": "4daf1f02d38ab61cc1efe8b18c5285363f8906276b13857de594ba64c14d0984",
+      "high_level_recovered": 351,
+      "emulator_checked": [
+        "title",
+        "read_old_slot_1",
+        "main_and_system_menus",
+        "real_spell_selection_and_description",
+        "map_spell_target_stats_both_pages",
+        "touch_stat_page_swipes",
+        "real_spell_cast_mp_cost_36",
+        "normal_same_process_reload_restores_all_26_stat_bytes_and_camera"
+      ],
+      "party_stats_before_hex": "01000000000096009600640064002300200000000f001c141800",
+      "party_stats_after_hex": "01000000000096009600640040002300200000000f001c141800",
+      "party_stats_reloaded_hex": "01000000000096009600640064002300200000000f001c141800",
+      "party_mp_before": 100,
+      "party_mp_after": 64,
+      "spell_cost": 36,
+      "spell_name": "培元术",
+      "party_stats_26_bytes_restored_after_same_process_reload": true,
+      "loaded_camera_hex": "0902180f",
+      "reloaded_camera_hex": "0902180f",
+      "camera_address": "0x027168d8",
+      "unknown_call_fault": 0,
+      "game_error_code": 0,
+      "fault_address": "0x0277e6fc",
+      "nand_flush_confirmed": true,
+      "scope": "Selected native regression at 351: title, normal slot 1, spell selection and real spell description, target stat pages with touch swipes, real Peiyuan spell MP 100 to 64, normal same-process reload restoring all 26 stat bytes and camera, normal shutdown with NAND flush. Latest complete battle remains 322; save overwrite/process-restart persistence remains 240. No full-story claim.",
+      "fixture_note": "Ability fixture wrote the existing count 1 and existing skill pair 03 01 unchanged; no effective actor/stat/skill state alteration. Independent NAND inherited the documented firmware settings from checkpoint 322."
+    },
+    {
+      "recovered_sha256": "770206a1dd3e6e19782536d573b04cb9d7241920390a437734051d211120364c",
+      "high_level_recovered": 362,
+      "emulator_checked": [
+        "title",
+        "normal_old_slot_1",
+        "real_spell_selection_description_and_cast",
+        "save_slot_menu",
+        "overwrite_confirmation",
+        "overwrite_slot_1",
+        "normal_shutdown_with_nand_flush",
+        "new_emulator_process_reload_saved_slot_1",
+        "all_26_saved_stat_bytes_and_camera_preserved",
+        "party_status_browser_after_reload",
+        "touch_status_page_swipes",
+        "second_normal_shutdown_with_nand_flush"
+      ],
+      "scope": "Selected native regression at 362: title and old slot 1, real Peiyuan spell MP100 to64, save-slot menu and overwrite confirmation, complete normal save with NAND flush, NEW emulator process reload restoring all26 saved stat bytes and camera, party status browser with touch pages, two normal shutdowns. No battle/new-game/full-application-exit cycle was repeated; latest complete battle remains322 and latest full basic scenario suite remains240.",
+      "party_stats_before_hex": "01000000000096009600640064002300200000000f001c141800",
+      "party_stats_saved_hex": "01000000000096009600640040002300200000000f001c141800",
+      "party_stats_reloaded_hex": "01000000000096009600640040002300200000000f001c141800",
+      "party_mp_before": 100,
+      "party_mp_saved": 64,
+      "party_mp_reloaded": 64,
+      "spell_cost": 36,
+      "spell_name": "培元术",
+      "party_stats_26_bytes_identical_after_new_process_reload": true,
+      "loaded_camera_hex": "0902180f",
+      "saved_camera_hex": "0902180f",
+      "reloaded_camera_hex": "0902180f",
+      "camera_address": "0x027168d8",
+      "unknown_call_fault": 0,
+      "game_error_code": 0,
+      "fault_address": "0x0277d124",
+      "normal_shutdowns": 2,
+      "nand_flush_confirmed": true,
+      "save_files": {
+        "/系统/数据/伏魔记4.game": {
+          "bytes": 2785,
+          "before_sha256": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+          "saved_sha256": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2"
+        },
+        "/系统/数据/伏魔记5.game": {
+          "bytes": 4096,
+          "before_sha256": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+          "saved_sha256": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117"
+        },
+        "/系统/数据/伏魔记0.game": {
+          "bytes": 2785,
+          "before_sha256": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+          "saved_sha256": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a"
+        },
+        "/系统/数据/伏魔记1.game": {
+          "bytes": 4096,
+          "before_sha256": "fd9b7fdd5878350b1b6036cf8fa0ec5528dd6c76915aff0f90033aa70288ad32",
+          "saved_sha256": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+        }
+      },
+      "gameplay_fixture": "None; the real skill already existed in the normal save. Only a task-owned NAND was overwritten.",
+      "firmware_fixture": "Independent NAND derived from checkpoint351; inherited previously documented firmware settings. EXE replacement verified all116 other file contents unchanged before launch."
+    },
+    {
+      "recovered_sha256": "056374f4cb17e4c342f51b9e79aedd977b7f8b48679af875bc16f2a1c3839dc0",
+      "high_level_recovered": 369,
+      "emulator_checked": [
+        "title",
+        "normal_slot_1",
+        "real_resource_inventory_fixture",
+        "map_item_filter",
+        "four_row_item_selector",
+        "navigation_through_six_real_items",
+        "names_prices_quantities_and_icons",
+        "touch_description_scroll",
+        "normal_same_process_reload",
+        "all600_bag_bytes_and_count_restored",
+        "all26_stat_bytes_and_camera_preserved",
+        "all_four_save_files_unchanged",
+        "normal_shutdown_and_nand_flush"
+      ],
+      "scope": "Selected native regression at369: title and normal slot1; RAM-only fixture adds six real consumables; normal map item-use menu runs filter and four-row selector, moves through six entries, shows correct names, quantities and prices, touch-scrolls description; normal same-process reload restores bag count0/all600 bag bytes, all26 stat bytes and camera; zero faults; normal NAND flush; all four save-file hashes unchanged. Trade dialogs/script shops, combat, new-game and save overwrite were not repeated. Latest save-persistence362, complete battle322, full basic scenario suite240.",
+      "items": [
+        {
+          "key": [
+            6,
+            9,
+            1
+          ],
+          "address": "0x249403e",
+          "name": "两面针",
+          "description": "想止血别忘了它呀，“据广告宣传”，效果不错。恢复生命50。",
+          "price18": 50,
+          "price20": 25,
+          "quantity": 1,
+          "icon_key": [
+            9,
+            9,
+            1
+          ],
+          "icon_size": [
+            22,
+            23
+          ]
+        },
+        {
+          "key": [
+            6,
+            9,
+            2
+          ],
+          "address": "0x24940c6",
+          "name": "青阴君",
+          "description": "生长于华山悬崖陡壁之间，对阴阳失调败心火有奇效。hp+150。",
+          "price18": 150,
+          "price20": 75,
+          "quantity": 2,
+          "icon_key": [
+            9,
+            9,
+            2
+          ],
+          "icon_size": [
+            22,
+            24
+          ]
+        },
+        {
+          "key": [
+            6,
+            9,
+            3
+          ],
+          "address": "0x249414e",
+          "name": "玉蓝草",
+          "description": "生长于沙漠之中、极为罕见的一种植物，可治疗刀伤、剑伤、砸伤等多种外伤。hp+280。",
+          "price18": 333,
+          "price20": 111,
+          "quantity": 3,
+          "icon_key": [
+            9,
+            9,
+            3
+          ],
+          "icon_size": [
+            15,
+            24
+          ]
+        },
+        {
+          "key": [
+            6,
+            9,
+            4
+          ],
+          "address": "0x24941d6",
+          "name": "赤玉断续膏",
+          "description": "颜色赤黄透明如玉、可治疗骨头损伤的一种药。Hp+450。",
+          "price18": 780,
+          "price20": 360,
+          "quantity": 4,
+          "icon_key": [
+            9,
+            9,
+            4
+          ],
+          "icon_size": [
+            24,
+            21
+          ]
+        },
+        {
+          "key": [
+            6,
+            9,
+            5
+          ],
+          "address": "0x249425e",
+          "name": "紫竹符",
+          "description": "南海观音在紫竹林书写的灵符、带有紫竹之灵气。hp+700。",
+          "price18": 1000,
+          "price20": 500,
+          "quantity": 5,
+          "icon_key": [
+            9,
+            9,
+            5
+          ],
+          "icon_size": [
+            13,
+            24
+          ]
+        },
+        {
+          "key": [
+            6,
+            9,
+            6
+          ],
+          "address": "0x24942e6",
+          "name": "九正墨玉丹",
+          "description": "练隔空取物大法时，为了打通全身经脉所特制的一种黑色药丸。Hp+1000。",
+          "price18": 1500,
+          "price20": 825,
+          "quantity": 6,
+          "icon_key": [
+            9,
+            9,
+            6
+          ],
+          "icon_size": [
+            20,
+            19
+          ]
+        }
+      ],
+      "fixture_scope": "Only inventory prefix and count changed; no stats, actor, money, camera or code changes",
+      "fixture_before": {
+        "0x2716500": "000000000000000000000000000000000000",
+        "0x2716b36": "00"
+      },
+      "fixture_writes": {
+        "0x2716500": "090101090202090303090404090505090606",
+        "0x2716b36": "06"
+      },
+      "party_stats_before_hex": "01000000000096009600640040002300200000000f001c141800",
+      "party_stats_reloaded_hex": "01000000000096009600640040002300200000000f001c141800",
+      "party_stats_26_bytes_preserved": true,
+      "loaded_camera_hex": "0902180f",
+      "reloaded_camera_hex": "0902180f",
+      "camera_address": "0x027168d8",
+      "bag_count_after_reload": 0,
+      "all600_bag_bytes_zero_after_reload": true,
+      "save_files_unchanged_sha256": {
+        "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+        "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+        "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+        "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+      },
+      "unknown_call_fault": 0,
+      "game_error_code": 0,
+      "fault_address": "0x02776b54",
+      "nand_flush_confirmed": true,
+      "fixture_note": "Only task-owned NAND/RAM used. Resource directory validated six real items and icons; fixture changed bag prefix and count only, no item consumed or save overwritten."
+    },
+    {
+      "recovered_sha256": "5ce15f356f6b748e69dbfd6122e4a57f8857f4aeea8e254e0bb1974ec28004d9",
+      "high_level_recovered": 375,
+      "emulator_checked": [
+        "normal_slot_1",
+        "real_resource_equipment_fixture",
+        "equipment_filter_and_list",
+        "stat_preview",
+        "touch_stat_page_change",
+        "cancel_preserves_stats_and_gear",
+        "equip_updates_defense_gear_and_bag",
+        "old_new_preview_toggle",
+        "normal_same_process_reload",
+        "26_stat_bytes_and8_equipment_bytes_restored",
+        "bag_count_and_all600_bytes_restored",
+        "camera_preserved",
+        "zero_faults",
+        "four_save_files_unchanged",
+        "normal_nand_flush"
+      ],
+      "scope": "Selected native regression at375: normal slot1; RAM-only six real headgear fixture; equipment list and stat preview, touch page change, cancel leaves26 stats and8 gear bytes unchanged; equip headgear1 raises defense32 to33, removes1 item and shrinks bag6 to5; old/new preview toggles35/33/35 and cancellation preserves equipped state; normal same-process reload restores all26 stats,8 gear bytes,camera,and count0/all600 bag bytes; fault/error0; normal NAND flush and four save hashes unchanged. Combat and special abilities are host-verified this batch; cross-process save362, complete battle322, full basic suite240 retained.",
+      "items": [
+        {
+          "key": [
+            6,
+            1,
+            1
+          ],
+          "address": "0x248f08e",
+          "name": "发带",
+          "description": "绑头发的一根布条。防御+1。",
+          "price18": 40,
+          "price20": 20,
+          "quantity": 1,
+          "icon_key": [
+            9,
+            1,
+            1
+          ],
+          "icon_size": [
+            19,
+            24
+          ]
+        },
+        {
+          "key": [
+            6,
+            1,
+            2
+          ],
+          "address": "0x248f116",
+          "name": "头巾",
+          "description": "普通人戴的头巾，不但可以防灰，还有保暖作用。防御+2。",
+          "price18": 150,
+          "price20": 60,
+          "quantity": 2,
+          "icon_key": [
+            9,
+            1,
+            2
+          ],
+          "icon_size": [
+            14,
+            21
+          ]
+        },
+        {
+          "key": [
+            6,
+            1,
+            3
+          ],
+          "address": "0x248f19e",
+          "name": "避雨帽",
+          "description": "牛皮制成的帽子，用来防雨防雪。防御+4。",
+          "price18": 390,
+          "price20": 195,
+          "quantity": 3,
+          "icon_key": [
+            9,
+            1,
+            3
+          ],
+          "icon_size": [
+            19,
+            24
+          ]
+        },
+        {
+          "key": [
+            6,
+            1,
+            4
+          ],
+          "address": "0x248f226",
+          "name": "法帽",
+          "description": "有修为的道士所戴的帽子。防御+11、灵力+3、避咒封。",
+          "price18": 3300,
+          "price20": 1650,
+          "quantity": 4,
+          "icon_key": [
+            9,
+            1,
+            4
+          ],
+          "icon_size": [
+            24,
+            20
+          ]
+        },
+        {
+          "key": [
+            6,
+            1,
+            5
+          ],
+          "address": "0x248f2ae",
+          "name": "将军盔",
+          "description": "是立下过赫赫战功的大将，所护头的东西。防御+28、身法+5、灵力+3、吉运+3。",
+          "price18": 5500,
+          "price20": 2700,
+          "quantity": 5,
+          "icon_key": [
+            9,
+            1,
+            5
+          ],
+          "icon_size": [
+            14,
+            24
+          ]
+        },
+        {
+          "key": [
+            6,
+            1,
+            6
+          ],
+          "address": "0x248f336",
+          "name": "紫金冠",
+          "description": "此物本应天上有，人间能得几回见，绝对的极品。真气上限+15、攻击-4、防御+20、灵力+12、避乱、避眠。",
+          "price18": 0,
+          "price20": 9900,
+          "quantity": 6,
+          "icon_key": [
+            9,
+            1,
+            6
+          ],
+          "icon_size": [
+            24,
+            24
+          ]
+        }
+      ],
+      "fixture_scope": "Only inventory prefix and count changed; no stats, actor, money, camera or code changes",
+      "fixture_before": {
+        "0x2716500": "000000000000000000000000000000000000",
+        "0x2716b36": "00"
+      },
+      "fixture_writes": {
+        "0x2716500": "010101010202010303010404010505010606",
+        "0x2716b36": "06"
+      },
+      "party_stats_before_hex": "01000000000096009600640040002300200000000f001c141800",
+      "party_stats_equipped_hex": "01000000000096009600640040002300210000000f001c141800",
+      "party_stats_reloaded_hex": "01000000000096009600640040002300200000000f001c141800",
+      "equipment_before_hex": "0000000001000000",
+      "equipment_equipped_hex": "0100000001000000",
+      "equipment_reloaded_hex": "0000000001000000",
+      "loaded_camera_hex": "0902180f",
+      "reloaded_camera_hex": "0902180f",
+      "bag_count_after_reload": 0,
+      "all600_bag_bytes_zero_after_reload": true,
+      "save_files_unchanged_sha256": {
+        "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+        "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+        "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+        "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+      },
+      "unknown_call_fault": 0,
+      "game_error_code": 0,
+      "fault_address": "0x0277087c",
+      "nand_flush_confirmed": true
+    }
+  ],
+  "earlier_full_emulator_verification": {
+    "recovered_sha256": "fc99778cc8461f38953bc9fb6b87bea35c9f686fd00373a3fb3718a7ea4d1b77",
+    "high_level_recovered": 87,
+    "emulator_checked": [
+      "title_and_window_creation",
+      "read_previous_version_slot_1",
+      "map_movement",
+      "menus",
+      "overwrite_slot_1",
+      "restart_and_load_new_slot_1",
+      "menu_after_reload",
+      "new_game",
+      "prologue_skip",
+      "opening_dialogue",
+      "end_game_to_title",
+      "exit_application_to_firmware_game_list",
+      "reopen_after_full_cleanup"
+    ],
+    "saved_camera_hex": "07 02 18 0f",
+    "reloaded_camera_hex": "07 02 18 0f",
+    "unknown_call_fault": 0,
+    "fault_address": "0x027d05a0",
+    "reproducible_build": true
+  },
+  "executable_bytes": 1171902,
+  "definition_ai_level_format_batch": {
+    "entries": [
+      "0x0271014a",
+      "0x027104b2",
+      "0x0270f99c",
+      "0x027017ec",
+      "0x0270282c",
+      "0x02714f6a",
+      "0x02714c1a"
+    ],
+    "new_high_level_entries": 7,
+    "indexed_span_instructions": 1682,
+    "differential_cases": 9350,
+    "cases": {
+      "actor_definition": 500,
+      "enemy_definition": 500,
+      "level_progress": 1000,
+      "enemy_ai": 1000,
+      "party_action_validation": 1000,
+      "binary64_format_segments": 3000,
+      "format_dispatch": 2000,
+      "format_internal_entries": 350
+    },
+    "explicit_expectations": [
+      "two_consecutive_level_updates_and_cap",
+      "nine_float_segment_strings",
+      "five_conversion_results_including_vendor_unsigned_h_sign_extension"
+    ],
+    "contracts": [
+      "live_return_values",
+      "callee_saved_registers",
+      "return_stack_pointer",
+      "caller_stack_canaries",
+      "global_and_pointed_data",
+      "relocated_data_base",
+      "real_format_workspace_for_backward_digit_scan"
+    ],
+    "scope_limits": [
+      "not_an_independent_CPU_oracle",
+      "invalid_zero_resource_source_paths_not_validated_as_host_inputs",
+      "existing_quit_enemy_ai_tested_on_physical_path"
+    ],
+    "field_evidence": {
+      "actor_offset_12": "sprite resource relative offset",
+      "enemy_offset_48": "sprite resource relative offset",
+      "enemy_offset_52": "heap ability-pair list pointer, formerly misnamed sprite"
+    }
+  },
+  "single_battle_completed": true,
+  "battle176_verification": {
+    "synthetic_encounter": true,
+    "scope": "Normal movement and battle commands after configuring only encounter enable byte, identity list and RNG seed on an independent NAND test image. Stats, enemy resources and executable unchanged. One complete battle; not all battle branches.",
+    "enemy_identity": 1,
+    "enemy_name": "怪头虫",
+    "initial_party_hp": 150,
+    "final_party_hp": 123,
+    "initial_experience": 0,
+    "final_experience": 3,
+    "enemy_hp_observed": [
+      75,
+      29,
+      56,
+      53
+    ],
+    "enemy_mp_observed": [
+      40,
+      30,
+      20,
+      0
+    ],
+    "enemy_healing_observed": true,
+    "enemy_record_cleared": true,
+    "returned_to_map": true,
+    "map_camera_after_battle": "07 01 18 0f",
+    "unknown_call_fault": 0,
+    "game_error_code": 0,
+    "fixture_persisted_to_game_save": false,
+    "fixture_tool": "tools/emulator_encounter_fixture.py",
+    "fixture_tool_smoke_passed": true
+  },
+  "full_emulator_history": [
+    {
+      "recovered_sha256": "ac1d82ed26d452121530f93ed6380e1fbbaf6dd001d57dd5d479f7e5024ea08a",
+      "high_level_recovered": 105,
+      "emulator_checked": [
+        "title_and_window_creation",
+        "read_previous_version_slot_1",
+        "map_movement",
+        "menus",
+        "overwrite_slot_1",
+        "restart_and_load_new_slot_1",
+        "menu_after_reload",
+        "new_game",
+        "prologue_skip",
+        "opening_dialogue",
+        "end_game_to_title",
+        "exit_application_to_firmware_game_list",
+        "reopen_after_full_cleanup"
+      ],
+      "saved_camera_hex": "07 01 18 0f",
+      "reloaded_camera_hex": "07 01 18 0f",
+      "unknown_call_fault": 0,
+      "fault_address": "0x027cb078",
+      "reproducible_build": null
+    },
+    {
+      "recovered_sha256": "830175a24e9d996118e806580841d04644b788db4e87a83cb9546ad56b3c8ec2",
+      "high_level_recovered": 169,
+      "emulator_checked": [
+        "title_and_window_creation",
+        "read_previous_version_slot_1",
+        "map_movement",
+        "menus",
+        "overwrite_slot_1",
+        "restart_and_load_new_slot_1",
+        "menu_after_reload",
+        "end_game_to_title",
+        "exit_application_to_firmware_game_list",
+        "reopen_after_full_cleanup",
+        "new_game",
+        "prologue_skip",
+        "opening_map_and_menu"
+      ],
+      "loaded_camera_hex": "07 01 18 0f",
+      "moved_camera_hex": "07 02 18 0f",
+      "saved_camera_hex": "07 02 18 0f",
+      "reloaded_camera_hex": "07 02 18 0f",
+      "unknown_call_fault": 0,
+      "fault_address": "0x027bf628",
+      "nand_flush_confirmed": true,
+      "reproducible_build": null,
+      "scope": "Full basic scenario suite; not full combat or story validation."
+    },
+    {
+      "recovered_sha256": "6245d8dda96c6f5343f9576238fcb8da102d66e70de3998355457d312b67284c",
+      "high_level_recovered": 176,
+      "emulator_checked": [
+        "title_and_window_creation",
+        "read_previous_version_slot_1",
+        "map_movement",
+        "menus",
+        "overwrite_slot_1",
+        "restart_and_load_new_slot_1",
+        "menu_after_reload",
+        "end_game_to_title",
+        "exit_application_to_firmware_game_list",
+        "reopen_after_full_cleanup",
+        "new_game",
+        "prologue_skip",
+        "opening_map_and_menu",
+        "synthetic_complete_battle_with_enemy_healing_and_mp_exhaustion",
+        "battle_victory_experience_and_return_to_map"
+      ],
+      "loaded_camera_hex": "07 02 18 0f",
+      "saved_camera_hex": "07 02 18 0f",
+      "reloaded_camera_hex": "07 02 18 0f",
+      "encounter_flag_after_reload": 0,
+      "unknown_call_fault": 0,
+      "fault_address": "0x027b7838",
+      "nand_flush_confirmed": true,
+      "scope": "Full basic scenario suite plus one synthetic complete battle. This is not all battle branches or a complete story playthrough."
+    }
+  ],
+  "world_item_output_batch": {
+    "entries": [
+      "0x027100fc",
+      "0x027103d2",
+      "0x027106f4",
+      "0x0270cace",
+      "0x0270cb4c",
+      "0x02707840",
+      "0x02709e64",
+      "0x0270b4d6",
+      "0x02700056",
+      "0x02714734",
+      "0x02714702"
+    ],
+    "new_high_level_entries": 11,
+    "indexed_span_instructions": 985,
+    "differential_cases": 12130,
+    "cases": {
+      "world_loading": 2250,
+      "sprite_rebinding": 1500,
+      "item_record_and_event": 2000,
+      "equipment_and_consumable": 1500,
+      "equipment_internal_entries": 700,
+      "format_output_and_string_wrapper": 3600,
+      "format_internal_flags": 480,
+      "stream_stub": 100
+    },
+    "independent_expectations": [
+      "world_load_rebind_item_event_and_consumable_chain",
+      "twelve_complete_format_strings"
+    ],
+    "contracts": [
+      "live_returns",
+      "callee_saved_registers",
+      "return_stack_pointer",
+      "caller_stack_canaries",
+      "global_and_pointed_data",
+      "allocation_sizes_and_failures",
+      "relocated_data_base",
+      "real_format_workspace"
+    ],
+    "boundaries": [
+      "npc_slot_39_and_40",
+      "partial_resource_failure",
+      "forward_overlap_copy",
+      "byte_and_halfword_wrap",
+      "event_0_and_65535",
+      "invalid_item_sets_error_and_skips_guarded_clamp",
+      "internal_entry_existing_error",
+      "stream_return_zero_stub",
+      "dynamic_negative_width_and_precision",
+      "duplicate_flags_and_unknown_modifiers",
+      "source_format_g_G_mutation"
+    ],
+    "source": "Independent instruction C including independent semantic callees; explicit chain expectations in addition."
+  },
+  "battle187_verification": {
+    "synthetic_encounter": true,
+    "enemy_identity": 2,
+    "enemy_name": "小蜜蜂",
+    "fixture_tool": "tools/emulator_encounter_fixture.py",
+    "scope": "One complete battle after configuring only encounter flag, identity list and RNG seed. Party/enemy stats unchanged. Normal movement and command input.",
+    "initial_party_hp": 150,
+    "final_party_hp": 144,
+    "initial_experience": 0,
+    "final_experience": 2,
+    "enemy_record_cleared": true,
+    "returned_to_map": true,
+    "unknown_call_fault": 0,
+    "game_error_code": 0,
+    "fixture_persisted_to_game_save": false,
+    "fixture_persistence_check": {
+      "restart_loaded_camera": "07 02 18 0f",
+      "encounter_enabled": 0,
+      "inventory_stack_count": 0,
+      "party_hp": 150,
+      "party_experience": 0
+    }
+  },
+  "item187_verification": {
+    "synthetic_inventory": true,
+    "scope": "After normal battle damage, configured one two-count stack of 两面针 in RAM only; used through the ordinary item menu and party target selector.",
+    "item_kind": 9,
+    "item_code": 1,
+    "quantity_before": 2,
+    "quantity_after": 1,
+    "stack_count_before": 1,
+    "stack_count_after": 1,
+    "party_hp_before": 144,
+    "party_hp_after": 150,
+    "party_hp_max": 150,
+    "unknown_call_fault": 0,
+    "game_error_code": 0,
+    "fixture_persisted_to_game_save": false,
+    "fixture_persistence_check": {
+      "restart_loaded_camera": "07 02 18 0f",
+      "encounter_enabled": 0,
+      "inventory_stack_count": 0,
+      "party_hp": 150,
+      "party_experience": 0
+    }
+  },
+  "host_tests_elapsed_seconds": 185.572,
+  "last_completed_battle_high_level_entries": 398,
+  "graphics_batch": {
+    "entries": {
+      "0x02713666": "draw_byte_character",
+      "0x027136d0": "draw_two_byte_character",
+      "0x02710872": "draw_optional_resource_frame",
+      "0x0271092e": "draw_resource_frame_to_backbuffer",
+      "0x027107c6": "draw_resource_decimal_number",
+      "0x0270e934": "draw_active_party_map_sprite",
+      "0x02713742": "draw_text_twice",
+      "0x027137a4": "save_rectangle_pixels",
+      "0x027137ca": "restore_rectangle_pixels",
+      "0x02713a2a": "fill_screen_twice",
+      "0x02713ac4": "fill_inclusive_rectangle",
+      "0x02713b5a": "draw_image_area_twice",
+      "0x02713bcc": "draw_virtual_bitmap_rectangle",
+      "0x02713c40": "draw_two_plane_bitmap_size",
+      "0x02713e64": "invert_screen_rectangle",
+      "0x027141d6": "draw_line",
+      "0x02714246": "draw_rectangle_and_invalidate",
+      "0x027142b6": "display_or_copy_frame",
+      "0x02714318": "draw_two_plane_bitmap_rectangle",
+      "0x027144b6": "shift_byte_bit",
+      "0x027144d0": "exchange_leading_bits",
+      "0x02714548": "draw_raw_virtual_bitmap",
+      "0x0271456a": "image_plane_byte_length",
+      "0x0271459c": "draw_wrapped_mixed_width_text"
+    },
+    "new_high_level_entries": 24,
+    "indexed_span_instructions": 1247,
+    "differential_cases": 17500,
+    "service_entries_cases": 8500,
+    "bit_and_size_cases": 6000,
+    "resource_image_cases": 3000,
+    "menu_integration_comparisons": 4,
+    "source": "Independent instruction C, explicit expected operations and a packed-pixel model; actual target firmware scenarios checked separately.",
+    "contracts": [
+      "inclusive rectangles; entry-specific 8/16/32-bit coordinates",
+      "OR then AND packed images; different deferred-paint sequences retained",
+      "optional resource lookup errors cleared; prior errors preserved",
+      "number zero and return digit count",
+      "actor frame and direction; direction 3 maps to 1",
+      "allocation/free and caller stack canaries; no added coordinate clamping"
+    ],
+    "target_interface_regression": {
+      "symptom": "By-value 3-byte resource key passed host tests but lost title background and actor portrait on the C33 build.",
+      "fix": "Pass a const FumuResourceImageKey pointer.",
+      "failed_build_sha256": "57d94d5d8b1e07aa0eacba68088767b031c0198c0bcf0c8073a2667776242125",
+      "verified_build_sha256": "1e742b5d136d1f0105080a10a0359bb4e8c9c56a0de347da73ee9889b33b8159",
+      "title_comparison_to_187": {
+        "changed_pixels": 13,
+        "difference_bbox_game_coordinates": [
+          156,
+          72,
+          163,
+          75
+        ],
+        "scope": "All differences are inside the arrow cursor; background text and border match."
+      }
+    },
+    "build_response_file": true,
+    "host_cache": "Input C/header/registry contents, generated menu oracle, compiler identity/mtime and compile options hashed; cache copied to isolated load path."
+  },
+  "scene_batch": {
+    "entries": {
+      "0x02710c10": "draw_large_map_npc",
+      "0x02710d10": "draw_grid_map_npc",
+      "0x02710be0": "draw_map_npc_by_kind",
+      "0x0270ea60": "draw_all_map_npcs",
+      "0x0270f002": "draw_cached_map_tile",
+      "0x0270efc6": "restore_npc_background_tiles",
+      "0x0270ea92": "erase_map_npc_and_present",
+      "0x0270f174": "draw_cached_map_and_snapshot",
+      "0x0270f12e": "draw_map_coordinate_overlay",
+      "0x02705764": "draw_battle_resource_to_frame",
+      "0x02705788": "draw_battle_resource_to_window",
+      "0x027014ba": "draw_battle_marker",
+      "0x027007c8": "draw_enemy_sprite",
+      "0x02703baa": "draw_battle_actor_status_panel",
+      "0x02705462": "draw_battle_scene",
+      "0x02705360": "draw_battle_message_border"
+    },
+    "new_high_level_entries": 16,
+    "indexed_span_instructions": 1030,
+    "differential_cases": 6400,
+    "cases_per_entry": 400,
+    "independent_expected_scenarios": 8,
+    "source": "Independent instruction C plus fixed coordinates, image offsets, icon/digit sequences and packed-pixel snapshot expectations.",
+    "contracts": [
+      "kind 4 uses signed camera and fixed 16-pixel grid; other kinds use narrowed relative cells",
+      "top and bottom rows crop at different stages; overlapping party drawn after NPC",
+      "tile IDs only normalized when strictly greater than 128",
+      "different tile byte strides for single tile and full cache; full 19200-byte snapshot copy",
+      "error guards differ by entry and outer NPC loop does not break on error",
+      "enemy frame offsets and anchor fractions; party/enemy visibility masks",
+      "seven modifier/ailment icons, omitted active-ailment counters and 255-as-zero display",
+      "message frame endpoint resources are required, preserving unchecked original error paths"
+    ],
+    "boundaries": [
+      "nonzero base",
+      "slots 39/40/255",
+      "empty NPC slots",
+      "camera sign boundary",
+      "8/16-bit coordinate/frame wrapping",
+      "zero width/height",
+      "encodings below two",
+      "all modifier signs and hidden masks"
+    ],
+    "field_evidence": {
+      "status_flags_offset": 1,
+      "luck_offset": 24,
+      "attack_offset": 14,
+      "agility_offset": 22,
+      "labels": "Actual battle panel: 命、运、攻、身 and 攻、防、身、毒、乱、封、眠",
+      "layout_preserved": true
+    },
+    "fixture_note": "Large test resources explicitly reserve alignment gaps before slice writes.",
+    "field_alias_rebuild": {
+      "before_sha256": "421ae7ff544700639be2ecb42c4107c3223dd5ae48b56bdb625f07cd926bd409",
+      "after_sha256": "421ae7ff544700639be2ecb42c4107c3223dd5ae48b56bdb625f07cd926bd409",
+      "byte_identical": true,
+      "note": "Field aliases/names changed between builds; this proves unchanged device code, not reproducibility from identical source inputs."
+    }
+  },
+  "battle227_verification": {
+    "synthetic_encounter": true,
+    "enemy_identity": 2,
+    "enemy_name": "小蜜蜂",
+    "fixture_tool": "tools/emulator_encounter_fixture.py",
+    "scope": "Only encounter flag, enemy list and RNG configured; party/enemy stats and EXE unchanged; normal movement and battle commands.",
+    "initial_party_hp": 150,
+    "first_round_party_hp": 143,
+    "final_party_hp": 144,
+    "initial_party_mp": 100,
+    "final_party_mp": 100,
+    "initial_experience": 0,
+    "final_experience": 2,
+    "first_round_enemy_hp": 13,
+    "enemy_record_cleared": true,
+    "returned_to_map": true,
+    "unknown_call_fault": 0,
+    "game_error_code": 0,
+    "fixture_persisted_to_game_save": false,
+    "fixture_persistence_check": "Same-process normal end-game and old slot reread: HP 150, XP 0, encounter flag 0, enemy list zero. No app/NAND restart claimed."
+  },
+  "opening227_verification": {
+    "new_game": true,
+    "prologue_skipped": true,
+    "dialog_checked": true,
+    "npc_records": [
+      {
+        "kind": 4,
+        "identity": 18,
+        "x": 17,
+        "y": 2,
+        "sprite_offset": "0x8d692",
+        "facing": 1,
+        "animation_frame": 0
+      },
+      {
+        "kind": 4,
+        "identity": 18,
+        "x": 4,
+        "y": 2,
+        "sprite_offset": "0x8d692",
+        "facing": 1,
+        "animation_frame": 0
+      },
+      {
+        "kind": 4,
+        "identity": 18,
+        "x": 7,
+        "y": 9,
+        "sprite_offset": "0x8d692",
+        "facing": 1,
+        "animation_frame": 0
+      }
+    ],
+    "camera_before": "0c fe 18 0f",
+    "camera_after_touch_movement": "0b ff 18 0f",
+    "map_and_menu_checked": true,
+    "unknown_call_fault": 0,
+    "game_error_code": 0
+  },
+  "interaction_batch": {
+    "entries": {
+      "0x02700176": "wait_confirm_or_escape",
+      "0x027057c2": "wait_timer_ticks_or_key",
+      "0x02714622": "wait_animation_timer_or_key",
+      "0x02703b2e": "view_battle_actor_status",
+      "0x0270cc0a": "confirm_dialog",
+      "0x0270c642": "select_save_slot",
+      "0x02713f22": "game_window_callback",
+      "0x02713c0a": "sum_clock_components",
+      "0x0270f09a": "show_encoded_map_error",
+      "0x02703af2": "draw_battle_layout_number",
+      "0x02713018": "show_embedded_picture"
+    },
+    "additional_file_entries": {
+      "0x02713d6e": "open_file_and_cache_path",
+      "0x02714462": "file_length_preserving_position"
+    },
+    "new_high_level_entries": 13,
+    "indexed_span_instructions": 905,
+    "interaction_differential_cases": 4400,
+    "file_differential_cases": 1200,
+    "differential_cases": 5600,
+    "existing_io_nonzero_base_cases": 600,
+    "test_groups_added": 5,
+    "source": "Independent instruction C, fixed expected service traces, coordinates, file positions and event consumption.",
+    "contracts": [
+      "8-bit timer overflow and strict greater-than termination",
+      "confirmation waits despite preexisting error; repeated direction flips both rectangles",
+      "slot wrap and summary short-read/failed-open stale data; touch adapter polling",
+      "window close 0x66, DC lifetime, failed allocation and original duplicate release if legacy 0x694 returns",
+      "clock sums components; does not convert to seconds since midnight",
+      "open mode selection, forward path copy and tell/seek position restoration",
+      "callee-preserved registers, SP/caller canaries, complete game buffers and service traces"
+    ],
+    "corrected_by_differential": "Removed an added confirmation-loop quit guard that was absent in original code.",
+    "unknown_legacy_services": [
+      "0x64c",
+      "0x698",
+      "0x694"
+    ],
+    "untested_abnormal_path": "Open returning NULL still copies to address 4 in original; retained without claiming dynamic NULL-write validation.",
+    "emulator_boot_observation": {
+      "phase": "firmware calibration before game launch",
+      "result": "One process exited with QMP connection reset and no diagnostic in QEMU log.",
+      "cause": "Unconfirmed; not attributed to restored game code.",
+      "retry": "Fresh process completed saved-slot reload and all listed basic scenarios."
+    }
+  },
+  "build_history": [
+    {
+      "recovered_sha256": "2fb877d68bd86eda877a56cb64cf14fc357dbec5dd7ffee8f15a544f62bd5708",
+      "code_bytes": 750753,
+      "executable_bytes": 1453114,
+      "high_level_recovered": 240,
+      "host_test_groups_passed": 77,
+      "host_tests_elapsed_seconds": 99.462,
+      "build_fault_address": "0x027a7498"
+    },
+    {
+      "recovered_sha256": "9888dfe18f74c17bb271f2a8451eba223b531d72264321aa0043300008dc524d",
+      "code_bytes": 719365,
+      "executable_bytes": 1421726,
+      "high_level_recovered": 246,
+      "host_test_groups_passed": 80,
+      "host_tests_elapsed_seconds": 61.256,
+      "build_fault_address": "0x0279f9fc"
+    },
+    {
+      "recovered_sha256": "9f944f15df2fdac6a9df650662a2d0d4679d8bc880b697a36e680f181c9be780",
+      "code_bytes": 694705,
+      "executable_bytes": 1397066,
+      "high_level_recovered": 256,
+      "host_test_groups_passed": 83,
+      "host_tests_elapsed_seconds": 94.27,
+      "build_fault_address": "0x027999a8"
+    },
+    {
+      "recovered_sha256": "2c284e726c3944bd18b083d28fe6f3548c491b94cc3fdc6d7335b8e878b7a099",
+      "code_bytes": 689333,
+      "executable_bytes": 1391694,
+      "high_level_recovered": 272,
+      "host_test_groups_passed": 84,
+      "host_tests_elapsed_seconds": 77.532,
+      "build_fault_address": "0x027984ac"
+    },
+    {
+      "recovered_sha256": "a101219d0aa4d3393fb1cfe318b0d6c4fbe021987c3e8ce837aeab1c62fe60f6",
+      "code_bytes": 667549,
+      "executable_bytes": 1369910,
+      "high_level_recovered": 285,
+      "host_test_groups_passed": 85,
+      "host_tests_elapsed_seconds": 85.672,
+      "build_fault_address": "0x02792f94"
+    },
+    {
+      "recovered_sha256": "deb00610f9b3e5817d590e1ffc57f06debd8614dd1bd66ba241c976968e3c15c",
+      "code_bytes": 647993,
+      "executable_bytes": 1350354,
+      "high_level_recovered": 300,
+      "host_test_groups_passed": 86,
+      "host_tests_elapsed_seconds": 98.51,
+      "build_fault_address": "0x0278e330"
+    },
+    {
+      "recovered_sha256": "96399a4de114a2a9b676b205e58fac7027d43efcb24dc4794cc86c35e7c3e8f3",
+      "code_bytes": 632361,
+      "executable_bytes": 1334722,
+      "high_level_recovered": 315,
+      "host_test_groups_passed": 87,
+      "host_tests_elapsed_seconds": 109.933,
+      "build_fault_address": "0x0278a620"
+    },
+    {
+      "recovered_sha256": "b518de90de0543cf7582f5d9d188020c626da57e33dcc64c73f2481bc8b5f5dd",
+      "code_bytes": 616749,
+      "executable_bytes": 1319110,
+      "high_level_recovered": 322,
+      "host_test_groups_passed": 88,
+      "host_tests_elapsed_seconds": 140.454,
+      "build_fault_address": "0x02786924"
+    },
+    {
+      "recovered_sha256": "5b04d98734ef21313d562b2c3192bd455bde6a8a8cca158b1c6f985369a809c4",
+      "code_bytes": 612009,
+      "executable_bytes": 1314370,
+      "high_level_recovered": 332,
+      "host_test_groups_passed": 90,
+      "host_tests_elapsed_seconds": 151.253,
+      "build_fault_address": "0x027856a0"
+    },
+    {
+      "recovered_sha256": "f0bf01eeccba9dcc3f54aca6fc37e4e897d41365bbe6df6efe7e0fe3483c1108",
+      "code_bytes": 608945,
+      "executable_bytes": 1311306,
+      "high_level_recovered": 336,
+      "host_test_groups_passed": 91,
+      "host_tests_elapsed_seconds": 138.395,
+      "build_fault_address": "0x02784aa8"
+    },
+    {
+      "recovered_sha256": "dc4646ac5fdaff6987b9f31d5aaddf50820a86ea468235dd46bb56cb21251cd2",
+      "code_bytes": 605049,
+      "executable_bytes": 1307410,
+      "high_level_recovered": 345,
+      "host_test_groups_passed": 93,
+      "host_tests_elapsed_seconds": 132.35,
+      "build_fault_address": "0x02783b70"
+    },
+    {
+      "recovered_sha256": "4daf1f02d38ab61cc1efe8b18c5285363f8906276b13857de594ba64c14d0984",
+      "code_bytes": 583429,
+      "executable_bytes": 1285790,
+      "high_level_recovered": 351,
+      "host_test_groups_passed": 96,
+      "host_tests_elapsed_seconds": 213.193,
+      "build_fault_address": "0x0277e6fc"
+    },
+    {
+      "recovered_sha256": "4bc3e4c4e55e7eb0c91e9b1476121c168c7842547736837b69e92d549d75992f",
+      "code_bytes": 580661,
+      "executable_bytes": 1283022,
+      "high_level_recovered": 352,
+      "host_test_groups_passed": 96,
+      "host_tests_elapsed_seconds": 213.193,
+      "build_fault_address": "0x0277dc2c",
+      "host_full_suite_verified_high_level_entries": 351,
+      "host_suite_scope": "Latest full suite: 96 groups at 351; current 352 adds 400 party-status differences plus independent expected outputs and two source coverage checks (3 targeted groups, 24.966 seconds). Full-suite rerun deferred to the next larger batch."
+    },
+    {
+      "recovered_sha256": "770206a1dd3e6e19782536d573b04cb9d7241920390a437734051d211120364c",
+      "code_bytes": 577837,
+      "executable_bytes": 1280198,
+      "high_level_recovered": 362,
+      "host_test_groups_passed": 100,
+      "host_tests_elapsed_seconds": 143.524,
+      "build_fault_address": "0x0277d124"
+    },
+    {
+      "recovered_sha256": "056374f4cb17e4c342f51b9e79aedd977b7f8b48679af875bc16f2a1c3839dc0",
+      "code_bytes": 551773,
+      "executable_bytes": 1254134,
+      "high_level_recovered": 369,
+      "host_test_groups_passed": 103,
+      "host_tests_elapsed_seconds": 151.723,
+      "build_fault_address": "0x02776b54"
+    },
+    {
+      "recovered_sha256": "5ce15f356f6b748e69dbfd6122e4a57f8857f4aeea8e254e0bb1974ec28004d9",
+      "code_bytes": 526469,
+      "executable_bytes": 1228830,
+      "high_level_recovered": 375,
+      "host_test_groups_passed": 104,
+      "host_tests_elapsed_seconds": 174.457,
+      "build_fault_address": "0x0277087c"
+    },
+    {
+      "recovered_sha256": "71c9e593452e2407fd1f1b0b16f062a2943f3a94d81b0a9abaa89a77abeb1411",
+      "code_bytes": 499029,
+      "executable_bytes": 1201390,
+      "high_level_recovered": 384,
+      "host_test_groups_passed": 107,
+      "host_tests_elapsed_seconds": 160.857,
+      "build_fault_address": "0x02769d4c"
+    },
+    {
+      "recovered_sha256": "dfa3d65540a0ce396c7911b27f6900cb4f92d2658de3f3f5ff786d11f7427182",
+      "code_bytes": 478513,
+      "executable_bytes": 1180874,
+      "high_level_recovered": 398,
+      "host_test_groups_passed": 108,
+      "host_tests_elapsed_seconds": 167.461,
+      "build_fault_address": "0x02764d28"
+    },
+    {
+      "recovered_sha256": "721f4bf8800df6587e54de1d11804dac9dd6a935b12ae3cf270ed0184a96c3d1",
+      "code_bytes": 469549,
+      "executable_bytes": 1171910,
+      "high_level_recovered": 398,
+      "host_test_groups_passed": 112,
+      "host_tests_elapsed_seconds": 169.683,
+      "build_fault_address": "0x02762a24"
+    }
+  ],
+  "presentation_batch": {
+    "entries": {
+      "0x02705ce4": "play_resource_timeline",
+      "0x02704cf2": "play_battle_effect",
+      "0x0270a8c0": "draw_description_page",
+      "0x0271383c": "show_centered_message",
+      "0x027122fc": "script_show_dialog",
+      "0x0270aed2": "script_choose_two"
+    },
+    "new_high_level_entries": 6,
+    "indexed_span_instructions": 1767,
+    "differential_cases": 2400,
+    "cases_per_entry": 400,
+    "internal_entry_targets": 14,
+    "internal_table_items": 25,
+    "internal_entry_differential_cases": 280,
+    "independent_expected_scenarios": 16,
+    "new_test_groups": 3,
+    "source": "Independent instruction C, including independent semantic callees; explicit expected counters, service sequences, layout text, positions and branch results.",
+    "contracts": [
+      "resource timeline records, default variant fallback and partial allocation failures",
+      "delay and duration ordering, final-step termination and complete release order",
+      "battle target/actor trajectories and frame-count, coordinate, pose and timer rules",
+      "description byte-cell wrapping, fixed 20-byte copy and workspace aliases",
+      "centered text layout, initial r2 fallback and preserved table-entry state",
+      "paged dialog and two-choice branch; 16-bit script positions and 8-bit lengths",
+      "preserved registers, SP and caller canaries, complete global/frame/backup/heap memory, captured pixels and event consumption"
+    ],
+    "corrected_by_differential": [
+      "timeline final-step termination and strict step bound",
+      "enemy target trajectory selection",
+      "battle size adjustment begins on frame index 3; full width through 32, half width above 32"
+    ],
+    "untested_abnormal_path": "Timeline third allocation has no NULL guard in original; retained, but dynamic NULL-write failure is not injected.",
+    "target_device_regression": "Pending a larger batch; not inferred from host checks."
+  },
+  "host_object_cache": {
+    "compiler_identity_and_mtime": true,
+    "compile_flags_hashed": true,
+    "all_project_headers_hashed": true,
+    "entry_registry_hashed": true,
+    "each_source_content_hashed": true,
+    "max_compile_workers": 6,
+    "link_response_file": true,
+    "isolated_loaded_dll_copy": true,
+    "object_file_count_after_batch": 527,
+    "whole_suite_seconds": 61.256,
+    "new_three_groups_cached_seconds": 3.91,
+    "header_invalidation": "Any project header or registry change creates a new common object-cache partition."
+  },
+  "menu_motion_batch": {
+    "entries": {
+      "0x02707e04": "select_text_list",
+      "0x02712892": "script_face_entities",
+      "0x027129fa": "script_set_entity_pose",
+      "0x0270eca8": "choose_npc_roaming_destination",
+      "0x027046da": "animate_party_maneuver",
+      "0x02704890": "animate_party_retreat",
+      "0x02705276": "draw_battle_change_number",
+      "0x027049ae": "draw_battle_actor_pose",
+      "0x0270f788": "show_party_stat_comparison",
+      "0x0270f482": "show_battle_rewards"
+    },
+    "new_high_level_entries": 10,
+    "indexed_span_instructions": 1480,
+    "differential_cases": 4000,
+    "cases_per_entry": 400,
+    "internal_stat_comparison_targets": 18,
+    "internal_stat_comparison_cases": 360,
+    "full_host_groups": 83,
+    "description_line_end_cache": 13,
+    "field_correction": "Actor/NPC byte 2 is facing; byte 3 is animation_frame. Layout and compatibility aliases unchanged.",
+    "contracts": [
+      "typed list geometry and touch frame offsets",
+      "actual long-line saved-register alias retained",
+      "script operand narrowing and 16-bit cursor wrap",
+      "diagonal facing with vertical override",
+      "NPC countdown underflow and RNG",
+      "9-frame maneuver and 6-frame retreat with original exit ordering",
+      "actor pose and floating signed number coordinates",
+      "18-field stat comparison and every internal table entry",
+      "GBK experience and money reward lines"
+    ],
+    "target_device_regression": "Selected device regression at 256; complete basic/save-overwrite-and-process-restart suite remains 240. One synthetic bee battle completed; no full story or exhaustive skill coverage."
+  },
+  "battle256_verification": {
+    "synthetic_encounter": true,
+    "enemy_identity": 2,
+    "enemy_name": "小蜜蜂",
+    "initial_party_hp": 150,
+    "final_party_hp": 144,
+    "initial_experience": 0,
+    "final_experience": 2,
+    "enemy_record_cleared": true,
+    "returned_to_map": true,
+    "unknown_call_fault": 0,
+    "game_error_code": 0,
+    "fixture_persisted_to_game_save": false,
+    "fixture_persistence_check": "Same-process normal slot reload restores all 26 party bytes, zero encounter flag/list and camera 09 02 18 0f; no save overwrite or process restart repeated at 256."
+  },
+  "emulator256_notes": [
+    "First boot exited during firmware calibration before game launch; cause unconfirmed; retry succeeded.",
+    "One queued post-battle reload sequence encountered firmware standby and did not execute; double-confirm wake followed by observed menu/title/slot reload succeeded.",
+    "Normal shutdown confirmed NAND: saved."
+  ],
+  "map_message_batch": {
+    "entries": {
+      "0x02705c9a": "advance_npc_frame_and_redraw_map",
+      "0x0270ef28": "advance_npc_frame_after_background_restore",
+      "0x0270e8ee": "redraw_dirty_map_layers",
+      "0x027113dc": "script_set_camera_and_redraw",
+      "0x02712218": "script_erase_and_remove_npc",
+      "0x0270ac84": "script_start_npc_animation",
+      "0x02712b82": "script_redraw_map",
+      "0x02711fd2": "script_show_timed_message",
+      "0x02713416": "script_show_waiting_message",
+      "0x02712b62": "script_show_map_name",
+      "0x02706556": "show_saving_message",
+      "0x0270f6d6": "show_actor_level_message",
+      "0x02705836": "load_map_and_show_camera",
+      "0x02710eae": "show_message_and_grant_item",
+      "0x0270c602": "find_last_intro_animation",
+      "0x027112ea": "load_current_script_resource"
+    },
+    "new_high_level_entries": 16,
+    "indexed_span_instructions": 368,
+    "differential_cases": 6400,
+    "cases_per_entry": 400,
+    "full_host_groups": 84,
+    "independent_expectations": [
+      "intro suffix return and error clear",
+      "NPC frame includes 3 and wraps only above 3",
+      "camera cursor and byte coordinates",
+      "script header/copy/entry cursor",
+      "actual GBK saving and level strings"
+    ],
+    "contracts": [
+      "dirty layer mask and clearing",
+      "whole map redraw and snapshot",
+      "NPC background before animation increment",
+      "script NPC erase before slot validation",
+      "null NPC abort before presentation",
+      "message parameters and zero-terminated inline strings",
+      "saving and level-up labels",
+      "map load failure preserves camera",
+      "script pointer stored before load error check",
+      "item mutation after message drawing"
+    ],
+    "uncovered_abnormal_paths": [
+      "saving/item wrappers with preexisting error or missing border image: original unconditionally dereferences returned zero pointer at address 2; not injected into the host RAM model"
+    ],
+    "target_device_regression": "Pending a larger batch; last selected proof 256"
+  },
+  "control_chain_batch": {
+    "entries": {
+      "0x02704466": "animate_party_action",
+      "0x027055d0": "animate_battle_reaction",
+      "0x02705b18": "move_npc_to_script_coordinates",
+      "0x0270eda8": "step_roaming_npc_with_collision",
+      "0x0271306e": "script_choose_fixed_width_list",
+      "0x02712f8a": "scroll_text_with_embedded_pictures",
+      "0x0270f5c4": "present_and_grant_battle_loot",
+      "0x0270ffca": "attempt_steal_enemy_item",
+      "0x0270fc90": "show_two_line_panel",
+      "0x02703a10": "draw_party_command_panel",
+      "0x02703022": "animate_new_battle_statuses",
+      "0x0270c4e6": "select_intro_animation",
+      "0x027025dc": "play_defeat_animation_and_restore_zero_hp"
+    },
+    "new_high_level_entries": 13,
+    "indexed_span_instructions": 1455,
+    "differential_cases": 5200,
+    "cases_per_entry": 400,
+    "internal_action_targets": 9,
+    "internal_action_cases": 180,
+    "full_host_groups": 85,
+    "source": "Independent instruction-level C oracles; menu touch adapter boundary calls the independent stock-list oracle; production uses the real touch adapter and recovered list.",
+    "independent_expectations": [
+      "five physical frames and exact timer consumption",
+      "three-stage all-target reaction",
+      "horizontal-then-vertical NPC movement and frame cycling",
+      "roaming goal/wall/hero/NPC collision and countdown reset, including existing error",
+      "fixed-width menu labels, allocation size, selected variable and cursor wrap",
+      "scroll through y=-16 with exact event count",
+      "inclusive tenth loot entry and actual GBK received-item string",
+      "steal succeeds/fails, zero luck, existing error and missing resource side effects",
+      "all seven new status timers"
+    ],
+    "contracts": [
+      "nine internal action targets preserve stack and saved registers",
+      "legacy unassigned animation count remains a caller-frame input",
+      "byte counters and coordinate wrap",
+      "no added mid-move error check",
+      "ten loot records, not nine",
+      "steal quantity decremented before resource lookup"
+    ],
+    "uncovered_abnormal_paths": [
+      "mandatory image null/low-address dereference in intro/panel/defeat entry error paths is not injected into the host model",
+      "inline choice strings exceeding the 8-bit scanning range can loop in the original; no invented truncation or termination"
+    ],
+    "target_device_regression": "Selected device regression at 285 covers title, old save, menus, one full synthetic bee battle, clean same-process reload, new-game opening, walking and application exit/reopen. Save overwrite followed by a new emulator process was not repeated; complete save-persistence proof remains 240. All skills/story branches remain unverified."
+  },
+  "battle285_verification": {
+    "synthetic_encounter": true,
+    "enemy_identity": 2,
+    "enemy_name": "小蜜蜂",
+    "fixture_tool": "tools/emulator_encounter_fixture.py",
+    "initial_party_hp": 150,
+    "final_party_hp": 144,
+    "initial_experience": 0,
+    "final_experience": 2,
+    "enemy_record_cleared": true,
+    "returned_to_map": true,
+    "unknown_call_fault": 0,
+    "game_error_code": 0,
+    "fixture_persisted_to_game_save": false,
+    "fixture_persistence_check": "Normal slot reload in the same process restores all 26 party bytes and zero encounter flag/list; save overwrite and process restart not repeated."
+  },
+  "emulator285_notes": [
+    "An initial finite command run stopped in firmware calibration before game launch; the interactive run then followed the observed crosshairs (15,24), (144,215), (79,119).",
+    "Firmware startup tip closed before choosing System/Games.",
+    "All claimed screens were inspected; normal shutdown confirmed NAND: saved."
+  ],
+  "battle_menu_chain_batch": {
+    "entries": {
+      "0x027003cc": "select_battle_command_ring",
+      "0x02700e6c": "select_battle_target",
+      "0x027050c4": "show_battle_change_sequence",
+      "0x02712e5a": "scroll_resource_text",
+      "0x02703dfe": "apply_party_inflicted_statuses",
+      "0x0270fc1c": "learn_ability_and_notify",
+      "0x0270ec2c": "update_all_npc_motion",
+      "0x0270ffaa": "run_steal_action",
+      "0x0270ba1a": "apply_party_combat_modifiers",
+      "0x0270badc": "apply_enemy_combat_modifiers",
+      "0x0270adae": "script_play_resource_animation",
+      "0x02711520": "script_grant_item_and_notify",
+      "0x02711870": "script_grant_money_and_notify",
+      "0x0270bc9a": "report_game_error",
+      "0x0270c3a6": "play_opening_splash"
+    },
+    "new_high_level_entries": 15,
+    "indexed_span_instructions": 1277,
+    "differential_cases": 6000,
+    "cases_per_entry": 400,
+    "internal_command_targets": 8,
+    "internal_command_cases": 160,
+    "internal_npc_targets": 4,
+    "internal_npc_cases": 80,
+    "full_host_groups": 86,
+    "source": "Independent instruction-level C oracles with real resource directory, rasterization, event and allocation service models.",
+    "independent_expectations": [
+      "all command ring return codes and escape flag clearing",
+      "one available target returns without GUI or input",
+      "six numeric animation frames, three reaction frames and exactly 36 timer events",
+      "NPC slot 39 frame wrap",
+      "absent party modifiers retained versus absent enemy modifiers reset, padding preserved",
+      "ability list write and byte count wrap",
+      "script animation restores map cache into framebuffer, including allocation failure",
+      "item reward mutates bag and displays original GBK prefix",
+      "money cap, unsigned sum wrap and amount text",
+      "error codes 253 through 255 clear without dialogue"
+    ],
+    "contracts": [
+      "eight command and four NPC shared-tail entries preserve original stack and saved registers",
+      "16-bit script cursor wrap with full-width operand reads",
+      "overlapping target marker backing buffers",
+      "modifier requests may alias their destination",
+      "no added entry or mid-loop error checks",
+      "original partial changes remain after resource failure"
+    ],
+    "uncovered_abnormal_paths": [
+      "scroll text shorter than 80 bytes can underflow the original end counter; no artificial clamp or termination added",
+      "mandatory ability resource null dereference and unterminated names beyond mapped caller storage are not injected"
+    ],
+    "target_device_regression": "Selected native regression at 322: title, normal slot 1, menus, complete synthetic bee-2 battle, rewards and map return, clean same-process normal-slot reload, normal QMP shutdown with NAND flush. No new-game, application-reopen, save overwrite/process-restart, exhaustive skills or full-story claim; full persistence remains checkpoint 240."
+  },
+  "combat_effect_chain_batch": {
+    "entries": {
+      "0x0270b164": "apply_party_combat_effect",
+      "0x0270b322": "apply_enemy_combat_effect",
+      "0x027034b2": "apply_party_effect_targets",
+      "0x027034ee": "apply_enemy_effect_targets",
+      "0x027057ac": "show_battle_change_call",
+      "0x02702b38": "apply_party_regeneration",
+      "0x02702ed6": "apply_poison_tick",
+      "0x027033e0": "restore_party_drained_totals",
+      "0x027040fe": "restore_enemy_drained_totals",
+      "0x027038e6": "drain_enemy_resource_and_restore_actor",
+      "0x02702354": "resolve_party_physical_hit",
+      "0x02702d48": "apply_confusion_hit",
+      "0x02701f8e": "resolve_enemy_physical_hit",
+      "0x02701f4e": "run_party_physical_attack",
+      "0x0270221e": "run_combined_party_attack"
+    },
+    "new_high_level_entries": 15,
+    "indexed_span_instructions": 1331,
+    "differential_cases": 6000,
+    "cases_per_entry": 400,
+    "full_host_groups": 87,
+    "source": "Independent instruction-level C oracles; real resource lookup and rasterization with event, allocation and free service models.",
+    "independent_expectations": [
+      "lethal HP and saturated MP damage",
+      "healing wraps before clamping and does not revive",
+      "zero and fifty-percent revival, party count wraps 255 to zero",
+      "enemy revival clears all seven timers",
+      "existing error still permits raw damage mutation",
+      "party retains absent modifiers while enemy clears them",
+      "regeneration wraps HP and clamps MP",
+      "poison leaves HP one through three unchanged and removes a quarter of HP 100",
+      "drain reduces empty enemy slots too but restores only the displayed target count",
+      "0x8000 does not trigger drain recovery",
+      "fixed original LCG seed gives independently calculated enemy, defended, ordinary and combined attack damage"
+    ],
+    "contracts": [
+      "effect types are damage 1, boost 2, heal 3, revive 4",
+      "preserved saved registers, caller frame and relocated data base",
+      "effect requests can alias the stats area",
+      "narrowed sums, signed revival product and byte counters",
+      "no new entry error guard or rollback",
+      "combined attack checks identity before cursor wrap; empty slot stalls cursor"
+    ],
+    "target_device_regression": "Selected native regression at 322: title, normal slot 1, menus, complete synthetic bee-2 battle, rewards and map return, clean same-process normal-slot reload, normal QMP shutdown with NAND flush. No new-game, application-reopen, save overwrite/process-restart, exhaustive skills or full-story claim; full persistence remains checkpoint 240."
+  },
+  "ability_item_chain_batch": {
+    "entries": {
+      "0x02701a02": "resolve_party_ability",
+      "0x02701cdc": "resolve_enemy_ability",
+      "0x0270353c": "use_supporting_battle_item",
+      "0x02703708": "use_attacking_battle_item",
+      "0x027016a6": "dispatch_party_action",
+      "0x02701772": "dispatch_enemy_action",
+      "0x027014ec": "run_battle_round"
+    },
+    "new_high_level_entries": 7,
+    "indexed_span_instructions": 1191,
+    "differential_cases": 2800,
+    "cases_per_entry": 400,
+    "full_host_groups": 88,
+    "source": "Independent instruction-level C oracles with actual resource lookup and rasterization, captured events, allocation/free traces, complete actor/action/bag/global/frame state and ABI boundaries.",
+    "independent_expectations": [
+      "MP subtraction wraps, including pre-existing error difference between party and enemy casters",
+      "single and all-target damage; negative power drain restores and clamps the caster",
+      "healing does not revive; revival increments party count",
+      "support items heal all party slots, percentage revival leaves party count unchanged, modifier duration is written",
+      "drain item restores both HP and MP; packed item damage is 0x1f82 for the fixed bit vector",
+      "party action dispatch selects physical, supporting and attacking paths",
+      "enemy dispatch selects physical or an affordable ability",
+      "round returns 0, 1, 2, 3, or 255 for normal, victory, defeat, escape, or error",
+      "disabled actions still decrement the timer from two to one",
+      "normal physical round actually clears the complete enemy record"
+    ],
+    "contracts": [
+      "32-byte basic action plus confirmed 54-byte item extension, offsets 22, 32 and 46 asserted",
+      "successful timeline leaves its records pointer in the inherited enemy jitter slot",
+      "skipped timeline preserves the preceding effect animation party flag in that slot",
+      "existing error can retain an earlier caller frame value; no replacement random or zero is added",
+      "all-target support item visits slots 2, 0, 1",
+      "all-target item status rolls use original target 170",
+      "stock animation unchecked action[169] read remains; host fixture maps it explicitly",
+      "resource effect tables are relocated explicitly in nonzero-base host fixtures"
+    ],
+    "target_device_regression": "Selected native regression at 322: title, normal slot 1, menus, complete synthetic bee-2 battle, rewards and map return, clean same-process normal-slot reload, normal QMP shutdown with NAND flush. No new-game, application-reopen, save overwrite/process-restart, exhaustive skills or full-story claim; full persistence remains checkpoint 240."
+  },
+  "emulator_verification_history": [
+    {
+      "recovered_sha256": "a101219d0aa4d3393fb1cfe318b0d6c4fbe021987c3e8ce837aeab1c62fe60f6",
+      "high_level_recovered": 285,
+      "emulator_checked": [
+        "title_and_intro_animation_selection",
+        "read_old_slot_1",
+        "touch_system_menu",
+        "end_game_to_title",
+        "reload_old_slot",
+        "synthetic_bee_2_battle_victory",
+        "normal_party_attack_animation",
+        "enemy_reaction_and_damage_display",
+        "experience_and_money_rewards",
+        "return_to_map",
+        "same_process_reload_restores_all_26_party_bytes_and_clears_fixture",
+        "new_game_prologue_skip",
+        "opening_portrait_dialogue",
+        "opening_map_and_touch_movement",
+        "opening_main_menu",
+        "exit_application_to_firmware_game_list",
+        "reopen_application_and_title"
+      ],
+      "loaded_camera_hex": "09 02 18 0f",
+      "battle_camera_hex": "08 02 18 0f",
+      "reloaded_camera_hex": "09 02 18 0f",
+      "opening_camera_hex": "0c fe 18 0f",
+      "opening_walked_camera_hex": "0b ff 18 0f",
+      "party_hp_before": 150,
+      "party_hp_after": 144,
+      "party_mp": 100,
+      "party_experience_before": 0,
+      "party_experience_after": 2,
+      "enemy_record_cleared": true,
+      "party_stats_26_bytes_restored_after_same_process_reload": true,
+      "encounter_flag_after_reload": 0,
+      "encounter_list_after_reload": "0000000000000000",
+      "unknown_call_fault": 0,
+      "game_error_code": 0,
+      "fault_address": "0x02792f94",
+      "nand_flush_confirmed": true,
+      "scope": "Selected device regression at 285 covers title, old save, menus, one full synthetic bee battle, clean same-process reload, new-game opening, walking and application exit/reopen. Save overwrite followed by a new emulator process was not repeated; complete save-persistence proof remains 240. All skills/story branches remain unverified."
+    }
+  ],
+  "battle322_verification": {
+    "recovered_sha256": "b518de90de0543cf7582f5d9d188020c626da57e33dcc64c73f2481bc8b5f5dd",
+    "high_level_recovered": 322,
+    "emulator_checked": [
+      "title",
+      "read_old_slot_1",
+      "main_and_system_menus",
+      "synthetic_bee_2_battle_victory",
+      "normal_party_attack_and_enemy_reaction",
+      "experience_and_money_rewards",
+      "return_to_map",
+      "same_process_reload_restores_all_26_party_bytes_and_clears_fixture"
+    ],
+    "party_hp_before": 150,
+    "party_hp_after": 144,
+    "party_mp": 100,
+    "party_experience_before": 0,
+    "party_experience_after": 2,
+    "party_stats_before_hex": "01000000000096009600640064002300200000000f001c141800",
+    "party_stats_after_hex": "01000000000096009000640064002300200002000f001c141800",
+    "party_stats_reloaded_hex": "01000000000096009600640064002300200000000f001c141800",
+    "party_stats_26_bytes_restored_after_same_process_reload": true,
+    "enemy_record_cleared": true,
+    "encounter_flag_after_reload": 0,
+    "encounter_list_after_reload": "0000000000000000",
+    "unknown_call_fault": 0,
+    "game_error_code": 0,
+    "fault_address": "0x02786924",
+    "nand_flush_confirmed": true,
+    "scope": "Selected native regression at 322: title, normal slot 1, menus, complete synthetic bee-2 battle, rewards and map return, clean same-process normal-slot reload, normal QMP shutdown with NAND flush. No new-game, application-reopen, save overwrite/process-restart, exhaustive skills or full-story claim; full persistence remains checkpoint 240.",
+    "firmware_only_fixture": "Independent test NAND; SysSettingVarInfo bytes 21 and 22 set to 120 and 30; all other file contents verified unchanged except the installed 322 EXE. Encounter fixture only writes enable byte, list and seed.",
+    "interrupted_attempt": "Earlier QEMU process ended without a NAND-save log while a reward screen was open; completed proof above was repeated in a fresh process and shut down normally.",
+    "camera_note": "The dump at 0x027168e2 is not the map camera origin and is deliberately not reported as camera coordinates."
+  },
+  "number_drawing_batch": {
+    "entries": {
+      "0x027000d2": "draw_integer_characters",
+      "0x0270019a": "draw_debug_hex",
+      "0x027001d4": "draw_debug_hex_and_wait",
+      "0x027001e2": "draw_integer_at",
+      "0x027001f8": "draw_integer_at_and_wait"
+    },
+    "new_high_level_entries": 5,
+    "indexed_span_instructions": 119,
+    "differential_cases": 2000,
+    "contracts": [
+      "signed quotient and raw digit-table indexing even without explicit minus output",
+      "16-bit x/y and eight-pixel character advance",
+      "twenty-byte digit area overlaps stored y/radix; no new length cap",
+      "binary fixtures stop before radix overwrite can cause original nontermination",
+      "base zero/one nonterminating cases are not silently repaired; pure quotient zero-divisor behavior checked separately",
+      "debug clears eight positions before hexadecimal output; wait wrappers consume the actual original event loop"
+    ],
+    "index_correction": {
+      "address": "0x027001f8",
+      "file_offset": "0x00440",
+      "evidence": "Complete stack-allocation, number-draw, wait and return body after return at 0x027001f6; not a previously known direct/indirect target.",
+      "total_before": 397,
+      "total_after": 398,
+      "note": "Index count correction is distinct from semantic recovery. Inventory prologue detection now includes sub-sp."
+    },
+    "target_device_regression": "Pending a later concentrated batch; selected native proof 322."
+  },
+  "scene_script_chain_batch": {
+    "entries": {
+      "0x0271135a": "script_change_map_and_redraw",
+      "0x0271199e": "script_teach_ability",
+      "0x02711d8c": "script_scroll_inline_text",
+      "0x02712254": "script_move_npc",
+      "0x0270fe8a": "teach_ability_range"
+    },
+    "new_high_level_entries": 5,
+    "indexed_span_instructions": 216,
+    "differential_cases": 2000,
+    "cases_per_entry": 400,
+    "contracts": [
+      "16-bit cursor wrap; low operand bytes and inline string cursor advance",
+      "change map x-3/y-2 and original redraw order",
+      "identity-zero can match an empty party slot; missing identity sets error seven even after existing error",
+      "NPC validation occurs after consuming all operands",
+      "203-byte ability catalog copy, count limit error fifteen, and decreasing-count metadata update"
+    ],
+    "independent_expectations": [
+      "visible digits, sign, cursor wrap and wait input consumption",
+      "actual ability pair and count written",
+      "NPC final coordinates and invalid slot code",
+      "inline string end cursor",
+      "map camera byte subtraction",
+      "ability-range limit and count"
+    ],
+    "target_device_regression": "Pending a later concentrated batch; selected native proof 322."
+  },
+  "progression_chain_batch": {
+    "entries": {
+      "0x0270fe04": "resolve_level_up_and_learning",
+      "0x0270fd5e": "set_actor_level",
+      "0x0270ac0e": "script_set_actor_level",
+      "0x0270f342": "finish_battle_victory"
+    },
+    "new_high_level_entries": 4,
+    "indexed_span_instructions": 242,
+    "differential_cases": 1600,
+    "cases_per_entry": 400,
+    "full_host_groups": 91,
+    "source": "Independent instruction C with real growth tables, ability catalogs, drawing, reward formatting, shared scratch state and ABI guards.",
+    "contracts": [
+      "growth resource absence clears the error, including an existing error",
+      "zero next-level cost returns without growth UI",
+      "level setting keeps the original halfword offset for levels zero and one",
+      "missing identity continues with unchecked slot three, explicitly mapped in the fixture",
+      "battle victory uses one random 15..24 percent recovery rate",
+      "zero HP becomes one and skips XP and MP recovery",
+      "living actor recovery wraps before clamp; XP and money wrap at their original widths",
+      "growth triggers only for XP strictly greater than its threshold",
+      "reward text is eight bytes into its nested frame; full 128KB shared growth scratch is compared"
+    ],
+    "independent_expectations": [
+      "existing error or absent growth table clears to zero with no UI",
+      "zero threshold leaves stats unchanged",
+      "script cursor advances five bytes",
+      "seed-zero battle money 500 to 503, HP [0,100,200] to [1,115,200], MP [3,50,100] to [3,57,100], XP [9,0,0] to [9,2,2]",
+      "pre-existing victory error preserves all game and actor data"
+    ],
+    "target_device_regression": "Pending concentrated device regression after a larger batch; selected native proof remains 322, full save persistence remains 240."
+  },
+  "entity_creation_chain_batch": {
+    "entries": {
+      "0x0270587a": "spawn_entity_and_draw",
+      "0x02700774": "load_encounter_enemies",
+      "0x027114ac": "script_spawn_kind4_npc",
+      "0x02712154": "script_spawn_party_actor",
+      "0x027121ac": "script_spawn_kind2_npc"
+    },
+    "new_high_level_entries": 5,
+    "indexed_span_instructions": 254,
+    "differential_cases": 2000,
+    "cases_per_entry": 400,
+    "contracts": [
+      "saved actor restore precedes allocation; restored actors do not receive new coordinates",
+      "party exhaustion error seven and allocation failure error one",
+      "NPC slot forty accepted; invalid slot error nine, occupied slot error twelve",
+      "guarded definition loader still called after allocation failure",
+      "NPC current and destination coordinates both updated",
+      "enemy draw does not add a frame presentation",
+      "invalid kind error five",
+      "three script wrappers consume low-byte operands with sixteen-bit cursor wrap",
+      "encounter loader skips empty identities and stops on error"
+    ],
+    "comparisons": [
+      "complete global, stats, action, NPC, bag, shared scratch and heap regions",
+      "r0-r3/r15 and return-stack/caller-frame boundaries",
+      "actual resource lookup and rasterized graphics",
+      "allocation sizes and freed pointers",
+      "real actor file search/read plus captured file data and operation/results"
+    ],
+    "independent_expectations": [
+      "NPC slot forty points to allocated heap with [x,y,target_x,target_y]=[7,8,7,8]",
+      "eight fixed vectors produce errors [0,9,12,5,1,7,0,0]",
+      "archive-restored actor keeps saved coordinates",
+      "loaded enemy identity is one",
+      "party script length seven; NPC script lengths nine"
+    ],
+    "target_device_regression": "Pending concentrated device regression; latest selected native proof remains 322."
+  },
+  "scene_restart_chain_batch": {
+    "entries": {
+      "0x0270cbe0": "reload_current_map",
+      "0x027112c4": "restart_script_scene",
+      "0x027127be": "script_change_scene",
+      "0x02711518": "script_remove_map_npc_alias"
+    },
+    "new_high_level_entries": 4,
+    "indexed_span_instructions": 40,
+    "differential_cases": 1600,
+    "cases_per_entry": 400,
+    "contracts": [
+      "reload map uses existing map identity and camera",
+      "load script, clear variable bytes 200..255, then guarded NPC-only cleanup",
+      "failed load still clears variable bytes; it does not clear NPC slots",
+      "scene selector stored in original byte order before reload",
+      "delete-NPC alias shares the already recovered opcode semantics"
+    ],
+    "independent_expectations": [
+      "exact variable clearing bounds with all outside bytes preserved",
+      "all forty NPC pointers cleared only after successful script load",
+      "loaded script resets cursor to nine for the real count-three fixture",
+      "map camera bytes preserved",
+      "alias consumes three bytes"
+    ],
+    "target_device_regression": "Pending concentrated device regression; latest selected native proof remains 322."
+  },
+  "spell_selection_chain_batch": {
+    "entries": {
+      "0x027078d0": "select_ability_menu",
+      "0x0270093a": "choose_party_spell_action",
+      "0x027008b8": "choose_party_physical_target"
+    },
+    "indexed_span_instructions": 641,
+    "differential_cases": 1200,
+    "cases_per_entry": 400,
+    "contracts": [
+      "two-row ability selection and description scrolling",
+      "MP shortage retries; action fields use resource after message",
+      "physical and spell target selection retain distinct exit contracts",
+      "legacy touch frames, count and viewport offsets explicitly typed"
+    ],
+    "comparisons": [
+      "original instruction oracle",
+      "complete mapped memory and caller frames",
+      "real resources, raster and events",
+      "independent expected state and return values"
+    ]
+  },
+  "actor_stats_pages_batch": {
+    "entries": {
+      "0x02708386": "draw_actor_stat_pages"
+    },
+    "indexed_span_instructions": 393,
+    "differential_cases": 400,
+    "cases_per_entry": 400,
+    "contracts": [
+      "two stat pages, MAX level and exact digit spacing",
+      "all sixteen immunity masks, independent label/coordinate expectations",
+      "byte one is immunity_flags; native label and effect filtering agree"
+    ],
+    "comparisons": [
+      "original instruction oracle",
+      "complete mapped memory and caller frames",
+      "real resources, raster and events",
+      "independent expected state and return values"
+    ]
+  },
+  "map_ability_chain_batch": {
+    "entries": {
+      "0x02709712": "apply_map_ability_to_selected_party",
+      "0x02709624": "run_map_ability_menu"
+    },
+    "indexed_span_instructions": 312,
+    "differential_cases": 800,
+    "cases_per_entry": 400,
+    "contracts": [
+      "identity-based candidates include zero HP actors",
+      "single/all-target effects and page swipes",
+      "MP charge follows every non-255 target result, including exit 254",
+      "repeat casts retain selection and use cached cost"
+    ],
+    "comparisons": [
+      "original instruction oracle",
+      "complete mapped memory and caller frames",
+      "real resources, raster and events",
+      "independent expected state and return values"
+    ]
+  },
+  "immunity_field_name_verification": {
+    "byte_offset": 1,
+    "old_name": "status_flags",
+    "name": "immunity_flags",
+    "executable_byte_identical": true,
+    "sha256": "4daf1f02d38ab61cc1efe8b18c5285363f8906276b13857de594ba64c14d0984",
+    "targeted_test_groups_passed": 5,
+    "seconds": 23.434
+  },
+  "ability351_verification": {
+    "recovered_sha256": "4daf1f02d38ab61cc1efe8b18c5285363f8906276b13857de594ba64c14d0984",
+    "high_level_recovered": 351,
+    "emulator_checked": [
+      "title",
+      "read_old_slot_1",
+      "main_and_system_menus",
+      "real_spell_selection_and_description",
+      "map_spell_target_stats_both_pages",
+      "touch_stat_page_swipes",
+      "real_spell_cast_mp_cost_36",
+      "normal_same_process_reload_restores_all_26_stat_bytes_and_camera"
+    ],
+    "party_stats_before_hex": "01000000000096009600640064002300200000000f001c141800",
+    "party_stats_after_hex": "01000000000096009600640040002300200000000f001c141800",
+    "party_stats_reloaded_hex": "01000000000096009600640064002300200000000f001c141800",
+    "party_mp_before": 100,
+    "party_mp_after": 64,
+    "spell_cost": 36,
+    "spell_name": "培元术",
+    "party_stats_26_bytes_restored_after_same_process_reload": true,
+    "loaded_camera_hex": "0902180f",
+    "reloaded_camera_hex": "0902180f",
+    "camera_address": "0x027168d8",
+    "unknown_call_fault": 0,
+    "game_error_code": 0,
+    "fault_address": "0x0277e6fc",
+    "nand_flush_confirmed": true,
+    "scope": "Selected native regression at 351: title, normal slot 1, spell selection and real spell description, target stat pages with touch swipes, real Peiyuan spell MP 100 to 64, normal same-process reload restoring all 26 stat bytes and camera, normal shutdown with NAND flush. Latest complete battle remains 322; save overwrite/process-restart persistence remains 240. No full-story claim.",
+    "fixture_note": "Ability fixture wrote the existing count 1 and existing skill pair 03 01 unchanged; no effective actor/stat/skill state alteration. Independent NAND inherited the documented firmware settings from checkpoint 322."
+  },
+  "host_full_suite_verified_high_level_entries": 398,
+  "host_full_suite_verified_sha256": "5eb4e56124be15d8dd565cdcd3eff1e47c3b5e9e5b4eaf394eb87792961f7a88",
+  "host_suite_scope": "113 full groups passed, including 5 source/module checks and all prior instruction differential suites.",
+  "party_status_chain_batch": {
+    "entries": {
+      "0x02708872": "browse_party_status_pages"
+    },
+    "indexed_span_instructions": 171,
+    "differential_cases": 400,
+    "cases_per_entry": 400,
+    "targeted_test_groups_passed": 3,
+    "targeted_test_seconds": 24.966,
+    "independent_expectations": [
+      "empty party does not poll",
+      "identity-based candidates include zero HP actors",
+      "holes in party slots and three-member wrap",
+      "page changes do not redraw cursor",
+      "confirm key ignored",
+      "exit sets error 254",
+      "existing error does not suppress browser",
+      "all stat bytes preserved",
+      "correct page adapter and original event frame"
+    ],
+    "comparisons": [
+      "original instruction oracle",
+      "complete mapped state and ABI boundaries",
+      "resource lookup and rasterized graphics",
+      "input sequence and event frame pointers"
+    ]
+  },
+  "game_save_chain_batch": {
+    "entries": {
+      "0x0270d192": "save_game_snapshot"
+    },
+    "new_high_level_entries": 1,
+    "indexed_span_instructions": 96,
+    "differential_cases": 400,
+    "cases_per_entry": 400,
+    "contracts": [
+      "overwrite accepts both zero and exit 254",
+      "thirteen real sections, 2785 bytes; upper loop bound sixteen stops on section thirteen",
+      "byte-sized section length at workspace offset 268",
+      "write/short-write/close failures do not stop or define result",
+      "complete actor archive decides result"
+    ],
+    "comparisons": [
+      "full global and actor file contents in a writable memory filesystem",
+      "real resources, menus and confirmations",
+      "file operations, arguments and results",
+      "complete global/state data and caller ABI boundaries",
+      "independent 2785-byte file segmentation and actor records",
+      "short write seven and minus-one write still issue thirteen section writes and permit actor commit"
+    ],
+    "host_low_page_fixture": "Only this test explicitly maps 256 low-address bytes for the original unchecked resource-header reads after exit and diskfree output after allocation failure. Other unmapped accesses remain fatal. This fixture is not native-device proof."
+  },
+  "save_menu_chain_batch": {
+    "entries": {
+      "0x0270c8d4": "save_from_menu",
+      "0x02712054": "script_save_game"
+    },
+    "new_high_level_entries": 2,
+    "indexed_span_instructions": 72,
+    "differential_cases": 800,
+    "cases_per_entry": 400,
+    "contracts": [
+      "real save-slot oracle at touch boundary, background 15 and exact workspace frame",
+      "SDK diskfree_t field order, numeric drive zero, ignored SDK status",
+      "capacity must exceed 131071; thirty-two-bit product wrap retained",
+      "original unchecked and unfreed sixteen-byte allocation retained",
+      "script position increments before menu with sixteen-bit wrap"
+    ]
+  },
+  "optional_request_chain_batch": {
+    "entries": {
+      "0x02706358": "resume_optional_request",
+      "0x0270acfc": "script_optional_request"
+    },
+    "new_high_level_entries": 2,
+    "indexed_span_instructions": 76,
+    "differential_cases": 800,
+    "cases_per_entry": 400,
+    "contracts": [
+      "all independent guard combinations for error, enable, remaining, identifier and started",
+      "finite count decremented, 255 unchanged",
+      "two little-endian halfwords with starting-position wrap",
+      "only low bytes retained; zero count becomes 255",
+      "script entry ignores existing error and preserves started flag"
+    ]
+  },
+  "empty_platform_hook_batch": {
+    "entries": {
+      "0x02713bfe": "optional_request_noop",
+      "0x02713c00": "optional_stop_noop",
+      "0x02713c02": "optional_probe_returns_zero",
+      "0x02713c06": "optional_byte_option_noop",
+      "0x02713c08": "optional_word_option_noop"
+    },
+    "new_high_level_entries": 5,
+    "indexed_span_instructions": 6,
+    "differential_cases": 2000,
+    "cases_per_entry": 400,
+    "contracts": [
+      "four return-only bodies and one zero-return probe",
+      "no added firmware or audio behavior",
+      "complete context, flags and caller memory preserved except probe result"
+    ]
+  },
+  "save362_verification": {
+    "recovered_sha256": "770206a1dd3e6e19782536d573b04cb9d7241920390a437734051d211120364c",
+    "high_level_recovered": 362,
+    "emulator_checked": [
+      "title",
+      "normal_old_slot_1",
+      "real_spell_selection_description_and_cast",
+      "save_slot_menu",
+      "overwrite_confirmation",
+      "overwrite_slot_1",
+      "normal_shutdown_with_nand_flush",
+      "new_emulator_process_reload_saved_slot_1",
+      "all_26_saved_stat_bytes_and_camera_preserved",
+      "party_status_browser_after_reload",
+      "touch_status_page_swipes",
+      "second_normal_shutdown_with_nand_flush"
+    ],
+    "scope": "Selected native regression at 362: title and old slot 1, real Peiyuan spell MP100 to64, save-slot menu and overwrite confirmation, complete normal save with NAND flush, NEW emulator process reload restoring all26 saved stat bytes and camera, party status browser with touch pages, two normal shutdowns. No battle/new-game/full-application-exit cycle was repeated; latest complete battle remains322 and latest full basic scenario suite remains240.",
+    "party_stats_before_hex": "01000000000096009600640064002300200000000f001c141800",
+    "party_stats_saved_hex": "01000000000096009600640040002300200000000f001c141800",
+    "party_stats_reloaded_hex": "01000000000096009600640040002300200000000f001c141800",
+    "party_mp_before": 100,
+    "party_mp_saved": 64,
+    "party_mp_reloaded": 64,
+    "spell_cost": 36,
+    "spell_name": "培元术",
+    "party_stats_26_bytes_identical_after_new_process_reload": true,
+    "loaded_camera_hex": "0902180f",
+    "saved_camera_hex": "0902180f",
+    "reloaded_camera_hex": "0902180f",
+    "camera_address": "0x027168d8",
+    "unknown_call_fault": 0,
+    "game_error_code": 0,
+    "fault_address": "0x0277d124",
+    "normal_shutdowns": 2,
+    "nand_flush_confirmed": true,
+    "save_files": {
+      "/系统/数据/伏魔记4.game": {
+        "bytes": 2785,
+        "before_sha256": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+        "saved_sha256": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2"
+      },
+      "/系统/数据/伏魔记5.game": {
+        "bytes": 4096,
+        "before_sha256": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+        "saved_sha256": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117"
+      },
+      "/系统/数据/伏魔记0.game": {
+        "bytes": 2785,
+        "before_sha256": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+        "saved_sha256": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a"
+      },
+      "/系统/数据/伏魔记1.game": {
+        "bytes": 4096,
+        "before_sha256": "fd9b7fdd5878350b1b6036cf8fa0ec5528dd6c76915aff0f90033aa70288ad32",
+        "saved_sha256": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+      }
+    },
+    "gameplay_fixture": "None; the real skill already existed in the normal save. Only a task-owned NAND was overwritten.",
+    "firmware_fixture": "Independent NAND derived from checkpoint351; inherited previously documented firmware settings. EXE replacement verified all116 other file contents unchanged before launch."
+  },
+  "item_menu_chain_batch": {
+    "entries": {
+      "0x02709f0a": "select_item_menu",
+      "0x02708254": "select_filtered_item"
+    },
+    "new_high_level_entries": 2,
+    "indexed_span_instructions": 815,
+    "differential_cases": 800,
+    "cases_per_entry": 400,
+    "contracts": [
+      "four visible icon rows, exact layout and resource names/prices/quantities",
+      "initial selected item may remain outside viewport",
+      "keys103/108 move;105/106 do not",
+      "description start rows0,1,2,1 and top-page redraw",
+      "confirm/cancel commit viewport; exit254 does not",
+      "filter includes zero quantities and de-duplicates allowed kinds",
+      "record allocation3n+10, mapping allocation n+10",
+      "second-allocation failure and post-selection error preserve original leaks"
+    ],
+    "comparisons": [
+      "original instruction oracle",
+      "complete globals, bag, scratch and heap regions",
+      "actual resources and rasterized graphics",
+      "input/description/selection workspace fields and caller frames",
+      "allocation sizes and freed pointers",
+      "independent return, cash, quantity, viewport and bytecode expectations"
+    ]
+  },
+  "shop_menu_chain_batch": {
+    "entries": {
+      "0x0270998c": "select_trade_quantity",
+      "0x02709c60": "sell_items",
+      "0x0270a6a0": "buy_items"
+    },
+    "new_high_level_entries": 3,
+    "indexed_span_instructions": 574,
+    "differential_cases": 1200,
+    "cases_per_entry": 400,
+    "contracts": [
+      "quantity mode1 sells; all other modes buy",
+      "projected cash wraps32 bits; sell display clamp does not change stored raw cash base",
+      "buy-owned limit99; sell stock limit and byte counts",
+      "event items cannot be sold; capacity200 excludes only new unmatched items",
+      "only255 cancels quantity; exit254 still charges or grants money and254 items",
+      "actual bag add/remove semantics retain clamping and last-item replacement"
+    ],
+    "comparisons": [
+      "original instruction oracle",
+      "complete globals, bag, scratch and heap regions",
+      "actual resources and rasterized graphics",
+      "input/description/selection workspace fields and caller frames",
+      "allocation sizes and freed pointers",
+      "independent return, cash, quantity, viewport and bytecode expectations"
+    ]
+  },
+  "shop_script_chain_batch": {
+    "entries": {
+      "0x02711a2e": "script_sell_items",
+      "0x02713258": "script_buy_items"
+    },
+    "new_high_level_entries": 2,
+    "indexed_span_instructions": 65,
+    "differential_cases": 800,
+    "cases_per_entry": 400,
+    "contracts": [
+      "sell consumes opcode first",
+      "shop list pairs are code/kind, terminated by zero code",
+      "sixteen-bit cursor wrap after each byte",
+      "third quantity bytes left intact; 31-entry frame edge and adjacent saved register byte verified",
+      "no added list bound; damaged-script control flow beyond tested frame range not claimed"
+    ],
+    "comparisons": [
+      "original instruction oracle",
+      "complete globals, bag, scratch and heap regions",
+      "actual resources and rasterized graphics",
+      "input/description/selection workspace fields and caller frames",
+      "allocation sizes and freed pointers",
+      "independent return, cash, quantity, viewport and bytecode expectations"
+    ]
+  },
+  "items369_verification": {
+    "recovered_sha256": "056374f4cb17e4c342f51b9e79aedd977b7f8b48679af875bc16f2a1c3839dc0",
+    "high_level_recovered": 369,
+    "emulator_checked": [
+      "title",
+      "normal_slot_1",
+      "real_resource_inventory_fixture",
+      "map_item_filter",
+      "four_row_item_selector",
+      "navigation_through_six_real_items",
+      "names_prices_quantities_and_icons",
+      "touch_description_scroll",
+      "normal_same_process_reload",
+      "all600_bag_bytes_and_count_restored",
+      "all26_stat_bytes_and_camera_preserved",
+      "all_four_save_files_unchanged",
+      "normal_shutdown_and_nand_flush"
+    ],
+    "scope": "Selected native regression at369: title and normal slot1; RAM-only fixture adds six real consumables; normal map item-use menu runs filter and four-row selector, moves through six entries, shows correct names, quantities and prices, touch-scrolls description; normal same-process reload restores bag count0/all600 bag bytes, all26 stat bytes and camera; zero faults; normal NAND flush; all four save-file hashes unchanged. Trade dialogs/script shops, combat, new-game and save overwrite were not repeated. Latest save-persistence362, complete battle322, full basic scenario suite240.",
+    "items": [
+      {
+        "key": [
+          6,
+          9,
+          1
+        ],
+        "address": "0x249403e",
+        "name": "两面针",
+        "description": "想止血别忘了它呀，“据广告宣传”，效果不错。恢复生命50。",
+        "price18": 50,
+        "price20": 25,
+        "quantity": 1,
+        "icon_key": [
+          9,
+          9,
+          1
+        ],
+        "icon_size": [
+          22,
+          23
+        ]
+      },
+      {
+        "key": [
+          6,
+          9,
+          2
+        ],
+        "address": "0x24940c6",
+        "name": "青阴君",
+        "description": "生长于华山悬崖陡壁之间，对阴阳失调败心火有奇效。hp+150。",
+        "price18": 150,
+        "price20": 75,
+        "quantity": 2,
+        "icon_key": [
+          9,
+          9,
+          2
+        ],
+        "icon_size": [
+          22,
+          24
+        ]
+      },
+      {
+        "key": [
+          6,
+          9,
+          3
+        ],
+        "address": "0x249414e",
+        "name": "玉蓝草",
+        "description": "生长于沙漠之中、极为罕见的一种植物，可治疗刀伤、剑伤、砸伤等多种外伤。hp+280。",
+        "price18": 333,
+        "price20": 111,
+        "quantity": 3,
+        "icon_key": [
+          9,
+          9,
+          3
+        ],
+        "icon_size": [
+          15,
+          24
+        ]
+      },
+      {
+        "key": [
+          6,
+          9,
+          4
+        ],
+        "address": "0x24941d6",
+        "name": "赤玉断续膏",
+        "description": "颜色赤黄透明如玉、可治疗骨头损伤的一种药。Hp+450。",
+        "price18": 780,
+        "price20": 360,
+        "quantity": 4,
+        "icon_key": [
+          9,
+          9,
+          4
+        ],
+        "icon_size": [
+          24,
+          21
+        ]
+      },
+      {
+        "key": [
+          6,
+          9,
+          5
+        ],
+        "address": "0x249425e",
+        "name": "紫竹符",
+        "description": "南海观音在紫竹林书写的灵符、带有紫竹之灵气。hp+700。",
+        "price18": 1000,
+        "price20": 500,
+        "quantity": 5,
+        "icon_key": [
+          9,
+          9,
+          5
+        ],
+        "icon_size": [
+          13,
+          24
+        ]
+      },
+      {
+        "key": [
+          6,
+          9,
+          6
+        ],
+        "address": "0x24942e6",
+        "name": "九正墨玉丹",
+        "description": "练隔空取物大法时，为了打通全身经脉所特制的一种黑色药丸。Hp+1000。",
+        "price18": 1500,
+        "price20": 825,
+        "quantity": 6,
+        "icon_key": [
+          9,
+          9,
+          6
+        ],
+        "icon_size": [
+          20,
+          19
+        ]
+      }
+    ],
+    "fixture_scope": "Only inventory prefix and count changed; no stats, actor, money, camera or code changes",
+    "fixture_before": {
+      "0x2716500": "000000000000000000000000000000000000",
+      "0x2716b36": "00"
+    },
+    "fixture_writes": {
+      "0x2716500": "090101090202090303090404090505090606",
+      "0x2716b36": "06"
+    },
+    "party_stats_before_hex": "01000000000096009600640040002300200000000f001c141800",
+    "party_stats_reloaded_hex": "01000000000096009600640040002300200000000f001c141800",
+    "party_stats_26_bytes_preserved": true,
+    "loaded_camera_hex": "0902180f",
+    "reloaded_camera_hex": "0902180f",
+    "camera_address": "0x027168d8",
+    "bag_count_after_reload": 0,
+    "all600_bag_bytes_zero_after_reload": true,
+    "save_files_unchanged_sha256": {
+      "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+      "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+      "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+      "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+    },
+    "unknown_call_fault": 0,
+    "game_error_code": 0,
+    "fault_address": "0x02776b54",
+    "nand_flush_confirmed": true,
+    "fixture_note": "Only task-owned NAND/RAM used. Resource directory validated six real items and icons; fixture changed bag prefix and count only, no item consumed or save overwritten."
+  },
+  "command_menu_chain_batch": {
+    "entries": {
+      "0x02700cb8": "choose_combined_party_action",
+      "0x027071bc": "compare_equipment_stats",
+      "0x02708d8a": "equip_from_inventory",
+      "0x027011ea": "choose_battle_item_action",
+      "0x02700b48": "choose_battle_other_command",
+      "0x027002f2": "choose_party_commands"
+    },
+    "new_high_level_entries": 6,
+    "indexed_span_instructions": 1495,
+    "differential_cases": 2400,
+    "cases_per_entry": 400,
+    "contracts": [
+      "combined and special ability targeting, low byte source addresses preserved",
+      "other party actions disabled only after successful combined command; target255 cancels,254 succeeds",
+      "equipment slot and actor eligibility; swap old/new effects; immunity and duration aggregation",
+      "preview/cancel does not commit; confirmation commits26 stat bytes then caller updates gear/bag/events",
+      "comparison event224 and page244; full256 byte workspace; original nested menu frames",
+      "battle item labels, kind filters, copied item name/effects, target retry and cancellation",
+      "auto/defense/escape/view commands; identity-only updates; party selection previous/skip/stop cases"
+    ],
+    "comparisons": [
+      "original instruction oracle",
+      "complete globals, stats, bag, scratch, ability and heap regions",
+      "raster graphics and GUI calls",
+      "input, target, item, command and description frames",
+      "allocation and free log",
+      "nonvolatile registers and caller stack"
+    ]
+  },
+  "equipment375_verification": {
+    "recovered_sha256": "5ce15f356f6b748e69dbfd6122e4a57f8857f4aeea8e254e0bb1974ec28004d9",
+    "high_level_recovered": 375,
+    "emulator_checked": [
+      "normal_slot_1",
+      "real_resource_equipment_fixture",
+      "equipment_filter_and_list",
+      "stat_preview",
+      "touch_stat_page_change",
+      "cancel_preserves_stats_and_gear",
+      "equip_updates_defense_gear_and_bag",
+      "old_new_preview_toggle",
+      "normal_same_process_reload",
+      "26_stat_bytes_and8_equipment_bytes_restored",
+      "bag_count_and_all600_bytes_restored",
+      "camera_preserved",
+      "zero_faults",
+      "four_save_files_unchanged",
+      "normal_nand_flush"
+    ],
+    "scope": "Selected native regression at375: normal slot1; RAM-only six real headgear fixture; equipment list and stat preview, touch page change, cancel leaves26 stats and8 gear bytes unchanged; equip headgear1 raises defense32 to33, removes1 item and shrinks bag6 to5; old/new preview toggles35/33/35 and cancellation preserves equipped state; normal same-process reload restores all26 stats,8 gear bytes,camera,and count0/all600 bag bytes; fault/error0; normal NAND flush and four save hashes unchanged. Combat and special abilities are host-verified this batch; cross-process save362, complete battle322, full basic suite240 retained.",
+    "items": [
+      {
+        "key": [
+          6,
+          1,
+          1
+        ],
+        "address": "0x248f08e",
+        "name": "发带",
+        "description": "绑头发的一根布条。防御+1。",
+        "price18": 40,
+        "price20": 20,
+        "quantity": 1,
+        "icon_key": [
+          9,
+          1,
+          1
+        ],
+        "icon_size": [
+          19,
+          24
+        ]
+      },
+      {
+        "key": [
+          6,
+          1,
+          2
+        ],
+        "address": "0x248f116",
+        "name": "头巾",
+        "description": "普通人戴的头巾，不但可以防灰，还有保暖作用。防御+2。",
+        "price18": 150,
+        "price20": 60,
+        "quantity": 2,
+        "icon_key": [
+          9,
+          1,
+          2
+        ],
+        "icon_size": [
+          14,
+          21
+        ]
+      },
+      {
+        "key": [
+          6,
+          1,
+          3
+        ],
+        "address": "0x248f19e",
+        "name": "避雨帽",
+        "description": "牛皮制成的帽子，用来防雨防雪。防御+4。",
+        "price18": 390,
+        "price20": 195,
+        "quantity": 3,
+        "icon_key": [
+          9,
+          1,
+          3
+        ],
+        "icon_size": [
+          19,
+          24
+        ]
+      },
+      {
+        "key": [
+          6,
+          1,
+          4
+        ],
+        "address": "0x248f226",
+        "name": "法帽",
+        "description": "有修为的道士所戴的帽子。防御+11、灵力+3、避咒封。",
+        "price18": 3300,
+        "price20": 1650,
+        "quantity": 4,
+        "icon_key": [
+          9,
+          1,
+          4
+        ],
+        "icon_size": [
+          24,
+          20
+        ]
+      },
+      {
+        "key": [
+          6,
+          1,
+          5
+        ],
+        "address": "0x248f2ae",
+        "name": "将军盔",
+        "description": "是立下过赫赫战功的大将，所护头的东西。防御+28、身法+5、灵力+3、吉运+3。",
+        "price18": 5500,
+        "price20": 2700,
+        "quantity": 5,
+        "icon_key": [
+          9,
+          1,
+          5
+        ],
+        "icon_size": [
+          14,
+          24
+        ]
+      },
+      {
+        "key": [
+          6,
+          1,
+          6
+        ],
+        "address": "0x248f336",
+        "name": "紫金冠",
+        "description": "此物本应天上有，人间能得几回见，绝对的极品。真气上限+15、攻击-4、防御+20、灵力+12、避乱、避眠。",
+        "price18": 0,
+        "price20": 9900,
+        "quantity": 6,
+        "icon_key": [
+          9,
+          1,
+          6
+        ],
+        "icon_size": [
+          24,
+          24
+        ]
+      }
+    ],
+    "fixture_scope": "Only inventory prefix and count changed; no stats, actor, money, camera or code changes",
+    "fixture_before": {
+      "0x2716500": "000000000000000000000000000000000000",
+      "0x2716b36": "00"
+    },
+    "fixture_writes": {
+      "0x2716500": "010101010202010303010404010505010606",
+      "0x2716b36": "06"
+    },
+    "party_stats_before_hex": "01000000000096009600640040002300200000000f001c141800",
+    "party_stats_equipped_hex": "01000000000096009600640040002300210000000f001c141800",
+    "party_stats_reloaded_hex": "01000000000096009600640040002300200000000f001c141800",
+    "equipment_before_hex": "0000000001000000",
+    "equipment_equipped_hex": "0100000001000000",
+    "equipment_reloaded_hex": "0000000001000000",
+    "loaded_camera_hex": "0902180f",
+    "reloaded_camera_hex": "0902180f",
+    "bag_count_after_reload": 0,
+    "all600_bag_bytes_zero_after_reload": true,
+    "save_files_unchanged_sha256": {
+      "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+      "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+      "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+      "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+    },
+    "unknown_call_fault": 0,
+    "game_error_code": 0,
+    "fault_address": "0x0277087c",
+    "nand_flush_confirmed": true
+  },
+  "map_equipment_chain_batch": {
+    "entries": {
+      "0x02706f68": "equip_selected_inventory_slot",
+      "0x02706742": "browse_party_equipment"
+    },
+    "new_high_level_entries": 2,
+    "indexed_span_instructions": 878,
+    "differential_cases": 800,
+    "cases_per_entry": 400,
+    "contracts": [
+      "eight equipment slots,actor and slot navigation,description state and scrolling",
+      "original492-byte overview workspace and nested frames",
+      "active bag with selected actor,eligibility,equipment comparison,events and old-item return",
+      "full globals,stats,bag,heap,event bits,raster and adapter traces"
+    ]
+  },
+  "resource_initialization_batch": {
+    "entries": {
+      "0x0270bd22": "initialize_resources_and_game_state"
+    },
+    "new_high_level_entries": 1,
+    "indexed_span_instructions": 366,
+    "differential_cases": 400,
+    "cases_per_entry": 400,
+    "contracts": [
+      "raw fread element size4/count1 for trailer",
+      "file-size-based block count and resource allocation,short reads unchanged",
+      "eight allocation sizes and order,bitmap tail two bytes retained",
+      "open failure,event/variable/scratch/action allocation failures",
+      "complete heap and globals,clock seed,nonvolatile registers and caller stack"
+    ]
+  },
+  "script_execution_chain_batch": {
+    "entries": {
+      "0x02710efc": "execute_script_bytecode",
+      "0x0271126c": "dispatch_script_event",
+      "0x0270ce66": "start_script_resource",
+      "0x02713552": "call_script_resource",
+      "0x027135e8": "call_optional_script",
+      "0x02713360": "script_call_resource"
+    },
+    "new_high_level_entries": 6,
+    "indexed_span_instructions": 316,
+    "differential_cases": 2400,
+    "cases_per_entry": 400,
+    "contracts": [
+      "73 valid operations in80-slot table;holes and80..255 rejected",
+      "position,length,mode,errors and subtraction with16-bit wrap",
+      "event dispatch,resource calls,mode2 return,optional-script error clearing",
+      "2304 isolated handler-boundary cases and96 real instruction integrations;not all handler integrations"
+    ]
+  },
+  "initialization_script_equipment384_verification": {
+    "recovered_sha256": "71c9e593452e2407fd1f1b0b16f062a2943f3a94d81b0a9abaa89a77abeb1411",
+    "high_level_recovered": 384,
+    "emulator_checked": [
+      "resource_initialization",
+      "title",
+      "normal_slot_1",
+      "equipment_overview",
+      "slot_specific_item_filter",
+      "headgear1_and6_commits",
+      "live_stats_gear_and_bag_changes",
+      "touch_long_description_scroll",
+      "normal_reload_clears_fixture",
+      "all26_stats8_gear600_bag_bytes_verified",
+      "normal_camera_restored",
+      "new_game_intro_and_dialogue",
+      "script_position_progress",
+      "zero_faults",
+      "four_save_files_unchanged",
+      "normal_nand_flush"
+    ],
+    "scope": "Selected native regression at384: SDK resource initialization and normal slot1; equipment overview,existing wooden sword,slot-specific headgear selection,comparison and two gear commits; long-description touch scrolling; normal reload restores26 stats,8 gear bytes,camera,and count0/all600 bag bytes. Then start an actual new game:scrolling intro and dialogue progress at script positions889/974/1261; fresh MP100; zero faults/errors throughout; normal NAND flush; four save hashes unchanged. Final RAM is new-game state,not a second normal reload. Cross-process save362,complete battle322,and full basic suite240 retained.",
+    "items": [
+      {
+        "key": [
+          6,
+          1,
+          1
+        ],
+        "address": "0x248f08e",
+        "name": "发带",
+        "description": "绑头发的一根布条。防御+1。",
+        "price18": 40,
+        "price20": 20,
+        "quantity": 1,
+        "icon_key": [
+          9,
+          1,
+          1
+        ],
+        "icon_size": [
+          19,
+          24
+        ]
+      },
+      {
+        "key": [
+          6,
+          1,
+          2
+        ],
+        "address": "0x248f116",
+        "name": "头巾",
+        "description": "普通人戴的头巾，不但可以防灰，还有保暖作用。防御+2。",
+        "price18": 150,
+        "price20": 60,
+        "quantity": 2,
+        "icon_key": [
+          9,
+          1,
+          2
+        ],
+        "icon_size": [
+          14,
+          21
+        ]
+      },
+      {
+        "key": [
+          6,
+          1,
+          3
+        ],
+        "address": "0x248f19e",
+        "name": "避雨帽",
+        "description": "牛皮制成的帽子，用来防雨防雪。防御+4。",
+        "price18": 390,
+        "price20": 195,
+        "quantity": 3,
+        "icon_key": [
+          9,
+          1,
+          3
+        ],
+        "icon_size": [
+          19,
+          24
+        ]
+      },
+      {
+        "key": [
+          6,
+          1,
+          4
+        ],
+        "address": "0x248f226",
+        "name": "法帽",
+        "description": "有修为的道士所戴的帽子。防御+11、灵力+3、避咒封。",
+        "price18": 3300,
+        "price20": 1650,
+        "quantity": 4,
+        "icon_key": [
+          9,
+          1,
+          4
+        ],
+        "icon_size": [
+          24,
+          20
+        ]
+      },
+      {
+        "key": [
+          6,
+          1,
+          5
+        ],
+        "address": "0x248f2ae",
+        "name": "将军盔",
+        "description": "是立下过赫赫战功的大将，所护头的东西。防御+28、身法+5、灵力+3、吉运+3。",
+        "price18": 5500,
+        "price20": 2700,
+        "quantity": 5,
+        "icon_key": [
+          9,
+          1,
+          5
+        ],
+        "icon_size": [
+          14,
+          24
+        ]
+      },
+      {
+        "key": [
+          6,
+          1,
+          6
+        ],
+        "address": "0x248f336",
+        "name": "紫金冠",
+        "description": "此物本应天上有，人间能得几回见，绝对的极品。真气上限+15、攻击-4、防御+20、灵力+12、避乱、避眠。",
+        "price18": 0,
+        "price20": 9900,
+        "quantity": 6,
+        "icon_key": [
+          9,
+          1,
+          6
+        ],
+        "icon_size": [
+          24,
+          24
+        ]
+      }
+    ],
+    "fixture_scope": "Only inventory prefix and count changed; no stats, actor, money, camera or code changes",
+    "fixture_before": {
+      "0x2716500": "000000000000000000000000000000000000",
+      "0x2716b36": "00"
+    },
+    "fixture_writes": {
+      "0x2716500": "010101010202010303010404010505010606",
+      "0x2716b36": "06"
+    },
+    "party_stats_before_hex": "01000000000096009600640040002300200000000f001c141800",
+    "party_stats_headgear1_hex": "01000000000096009600640040002300210000000f001c141800",
+    "party_stats_headgear6_hex": "01050000000096009600730040001f00340000000f0028141800",
+    "party_stats_reloaded_hex": "01000000000096009600640040002300200000000f001c141800",
+    "equipment_before_hex": "0000000001000000",
+    "equipment_reloaded_hex": "0000000001000000",
+    "loaded_camera_hex": "0902180f",
+    "reloaded_camera_hex": "0902180f",
+    "bag_count_after_reload": 0,
+    "all600_bag_bytes_zero_after_reload": true,
+    "new_game_script_positions": [
+      889,
+      974,
+      1261
+    ],
+    "new_game_stats_hex": "01000000000096009600640064002300200000000f001c141800",
+    "final_ram_scope": "new game;not normal reloaded save",
+    "save_files_unchanged_sha256": {
+      "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+      "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+      "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+      "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+    },
+    "unknown_call_fault": 0,
+    "game_error_code": 0,
+    "fault_address": "0x02769d4c",
+    "nand_flush_confirmed": true
+  },
+  "game_control_chain_batch": {
+    "entries": {
+      "0x02700000": "application_entry",
+      "0x02700214": "run_battle",
+      "0x02701178": "dispatch_before_round_events",
+      "0x02708a46": "open_map_menu",
+      "0x0270917e": "choose_map_item",
+      "0x027092a4": "use_map_item",
+      "0x0270bbce": "run_application_window",
+      "0x0270bc26": "run_game_session",
+      "0x0270c406": "start_or_load_game",
+      "0x0270c99e": "load_from_menu",
+      "0x0270e416": "map_event_loop",
+      "0x0270e562": "walk_map_step",
+      "0x0270ef7a": "roll_map_encounter",
+      "0x02711698": "script_start_battle"
+    },
+    "new_high_level_entries": 14,
+    "instruction_span": 1613,
+    "whole_routine_differential_cases": 5600,
+    "child_boundaries_controlled": true,
+    "contracts": [
+      "named calls,original frames,register and stack arguments,call order",
+      "startup/window/session cleanup and title boolean normalization",
+      "load retries,hook and resource rebinding",
+      "all menu branches,consumption,party-wide effects and page input",
+      "all256 key bytes,camera boundaries,tile/NPC collision and random encounter",
+      "battle result,round limit,event triggers and16-bit script wrapping"
+    ]
+  },
+  "game398_verification": {
+    "build_entries": 398,
+    "sha256": "dfa3d65540a0ce396c7911b27f6900cb4f92d2658de3f3f5ff786d11f7427182",
+    "scope": "One native emulator batch:startup,normal load,map input and menu,complete actual encounter and return to map,map healing item,touch page,normal reload,end-game cleanup to title,new-game opening/story,normal NAND shutdown.",
+    "battle_stats_before_hex": "01000000000096009600640040002300200000000f001c141800",
+    "battle_stats_after_hex": "01000000000096007b00640047002300200003000f001c141800",
+    "enemy_records_cleared": true,
+    "experience_before": 0,
+    "experience_after": 3,
+    "hp_after_battle": 123,
+    "item_hp_before": 123,
+    "item_hp_after": 150,
+    "bag_count_before": 6,
+    "bag_count_after": 5,
+    "reload_stats_equipment_camera_bag_match": true,
+    "save_files_unchanged": {
+      "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+      "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+      "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+      "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+    },
+    "unknown_call_fault": 0,
+    "game_error": 0,
+    "normal_nand_shutdown": true,
+    "final_state": "new game story/map",
+    "note": "No whole-story clear,hardware test,new save overwrite or cross-process save-write persistence test in this batch."
+  },
+  "last_completed_battle_sha256": "5eb4e56124be15d8dd565cdcd3eff1e47c3b5e9e5b4eaf394eb87792961f7a88",
+  "source_layout_verification": {
+    "before_functions": 674,
+    "after_functions": 674,
+    "missing": [],
+    "added": [],
+    "includes_and_directives_included": true,
+    "revision": "whole-src-v1",
+    "date": "2026-11-30",
+    "top_level_directories": [
+      "game",
+      "platform",
+      "compat",
+      "generated"
+    ],
+    "domain_directories": 12,
+    "game_c_files": 56,
+    "abi_c_files": 21,
+    "platform_c_files": 5,
+    "production_sources": 85,
+    "host_sources": 78,
+    "handwritten_c_and_headers": 163,
+    "source_registry": "tools/source_layout.py",
+    "source_guide": "src/README.md",
+    "module_checks": 5,
+    "format_version": "clang-format 18.1.8",
+    "format_check_passed": true,
+    "public_header_includes_removed": [
+      "src/game/app/internal.h -> game/runtime/util.h",
+      "src/game/app/presentation.h -> game/script/script.h",
+      "src/game/app/presentation.h -> game/combat/rules.h",
+      "src/game/combat/actions.h -> game/script/script.h",
+      "src/game/combat/actions.h -> game/combat/rules.h",
+      "src/game/combat/animation.h -> game/script/script.h",
+      "src/game/combat/animation.h -> game/combat/rules.h",
+      "src/game/combat/commands.h -> game/script/script.h",
+      "src/game/combat/commands.h -> game/combat/rules.h",
+      "src/game/combat/presentation.h -> game/script/script.h",
+      "src/game/combat/presentation.h -> game/combat/rules.h",
+      "src/game/combat/rewards.h -> game/script/script.h",
+      "src/game/combat/rewards.h -> game/combat/rules.h",
+      "src/game/combat/round.h -> game/script/script.h",
+      "src/game/combat/round.h -> game/combat/rules.h",
+      "src/game/combat/rules.h -> game/save/records.h",
+      "src/game/combat/rules_internal.h -> game/runtime/util.h",
+      "src/game/combat/status.h -> game/script/script.h",
+      "src/game/combat/status.h -> game/combat/rules.h",
+      "src/game/inventory/equipment.h -> game/script/script.h",
+      "src/game/inventory/equipment.h -> game/combat/rules.h",
+      "src/game/inventory/menu.h -> game/script/script.h",
+      "src/game/inventory/menu.h -> game/combat/rules.h",
+      "src/game/inventory/trade.h -> game/combat/rules.h",
+      "src/game/party/abilities.h -> game/script/script.h",
+      "src/game/party/abilities.h -> game/combat/rules.h",
+      "src/game/party/progression.h -> game/combat/rules.h",
+      "src/game/party/status.h -> game/script/script.h",
+      "src/game/render/animation.h -> game/combat/rules.h",
+      "src/game/runtime/format_internal.h -> game/runtime/util.h",
+      "src/game/save/archive_internal.h -> game/runtime/util.h",
+      "src/game/save/menu.h -> game/combat/rules.h",
+      "src/game/script/dialog.h -> game/combat/rules.h",
+      "src/game/ui/abilities.h -> game/script/script.h",
+      "src/game/ui/abilities.h -> game/combat/rules.h",
+      "src/game/ui/events.h -> game/script/script.h",
+      "src/game/ui/events.h -> game/combat/rules.h",
+      "src/game/ui/layouts.h -> game/script/script.h",
+      "src/game/ui/layouts.h -> game/combat/rules.h",
+      "src/game/ui/list.h -> game/script/script.h",
+      "src/game/ui/list.h -> game/combat/rules.h",
+      "src/game/ui/messages.h -> game/combat/rules.h",
+      "src/game/world/control.h -> game/combat/rules.h",
+      "src/game/world/npc.h -> game/combat/rules.h"
+    ],
+    "source_list": [
+      "src/platform/v600/application.c",
+      "src/platform/v600/display.c",
+      "src/platform/v600/input.c",
+      "src/platform/v600/map_input.c",
+      "src/platform/v600/menu_input.c",
+      "src/game/core/endian.c",
+      "src/game/app/application.c",
+      "src/game/app/cleanup.c",
+      "src/game/app/host.c",
+      "src/game/app/optional.c",
+      "src/game/app/presentation.c",
+      "src/game/combat/actions.c",
+      "src/game/combat/animation.c",
+      "src/game/combat/commands.c",
+      "src/game/combat/control.c",
+      "src/game/combat/presentation.c",
+      "src/game/combat/rewards.c",
+      "src/game/combat/round.c",
+      "src/game/combat/rules.c",
+      "src/game/combat/status.c",
+      "src/game/combat/support.c",
+      "src/game/inventory/equipment.c",
+      "src/game/inventory/menu.c",
+      "src/game/inventory/support.c",
+      "src/game/inventory/trade.c",
+      "src/game/inventory/use.c",
+      "src/game/party/abilities.c",
+      "src/game/party/actors.c",
+      "src/game/party/progression.c",
+      "src/game/party/status.c",
+      "src/game/render/animation.c",
+      "src/game/render/graphics.c",
+      "src/game/render/support.c",
+      "src/game/render/surface.c",
+      "src/game/resources/resources.c",
+      "src/game/runtime/format.c",
+      "src/game/runtime/integer.c",
+      "src/game/runtime/numeric.c",
+      "src/game/runtime/softfloat.c",
+      "src/game/runtime/util.c",
+      "src/game/save/archive.c",
+      "src/game/save/files.c",
+      "src/game/save/load_menu.c",
+      "src/game/save/menu.c",
+      "src/game/save/records.c",
+      "src/game/script/dialog.c",
+      "src/game/script/script.c",
+      "src/game/ui/abilities.c",
+      "src/game/ui/common.c",
+      "src/game/ui/events.c",
+      "src/game/ui/list.c",
+      "src/game/ui/main_menu.c",
+      "src/game/ui/message_format.c",
+      "src/game/ui/messages.c",
+      "src/game/world/control.c",
+      "src/game/world/encounters.c",
+      "src/game/world/input.c",
+      "src/game/world/map.c",
+      "src/game/world/movement.c",
+      "src/game/world/npc.c",
+      "src/game/world/scene.c",
+      "src/compat/9288t/abi/actor.c",
+      "src/compat/9288t/abi/archive.c",
+      "src/compat/9288t/abi/battle.c",
+      "src/compat/9288t/abi/display.c",
+      "src/compat/9288t/abi/filesystem.c",
+      "src/compat/9288t/abi/format.c",
+      "src/compat/9288t/abi/game.c",
+      "src/compat/9288t/abi/graphics.c",
+      "src/compat/9288t/abi/integer.c",
+      "src/compat/9288t/abi/io.c",
+      "src/compat/9288t/abi/libc.c",
+      "src/compat/9288t/abi/lifecycle.c",
+      "src/compat/9288t/abi/map.c",
+      "src/compat/9288t/abi/numeric.c",
+      "src/compat/9288t/abi/platform.c",
+      "src/compat/9288t/abi/resource.c",
+      "src/compat/9288t/abi/save.c",
+      "src/compat/9288t/abi/save_sections.c",
+      "src/compat/9288t/abi/script.c",
+      "src/compat/9288t/abi/softfloat.c",
+      "src/compat/9288t/abi/startup.c",
+      "src/compat/9288t/runtime.c",
+      "src/compat/9288t/bridge.c",
+      "src/compat/9288t/support.c"
+    ],
+    "executable_sha256": "5eb4e56124be15d8dd565cdcd3eff1e47c3b5e9e5b4eaf394eb87792961f7a88",
+    "comparison_note": "674 handwritten C/header functions preserved after explicit internal identifier and include-path normalization; function-local includes and directives included in the token comparison."
+  },
+  "module_layout_native_verification": {
+    "revision": "domain-modules-v1",
+    "sha256": "721f4bf8800df6587e54de1d11804dac9dd6a935b12ae3cf270ed0184a96c3d1",
+    "build_entries": 398,
+    "scope": "Final modular build:startup,normal load,map/menu,complete small-bee battle,inventory item use,touch page,normal reload,end-game cleanup to title,new-game intro/story,normal NAND shutdown.",
+    "hp_before": 150,
+    "hp_after_battle": 144,
+    "experience_before": 0,
+    "experience_after": 2,
+    "enemy_records_cleared": true,
+    "hp_after_item": 150,
+    "bag_count_before": 6,
+    "bag_count_after": 5,
+    "normal_reload_state_matches": true,
+    "script_positions": [
+      889,
+      1239
+    ],
+    "unknown_call_fault": 0,
+    "game_error": 0,
+    "save_files_unchanged": {
+      "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+      "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+      "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+      "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+    },
+    "normal_nand_shutdown": true,
+    "note": "No whole-story clear,hardware test or new cross-process save-write persistence test in this batch."
+  },
+  "source_layout_history": [
+    {
+      "original_functions": 601,
+      "current_functions": 601,
+      "body_tokens_match": true,
+      "per_function_binding_includes_match": true,
+      "platform_bindings_identical": true,
+      "game_modules": [
+        "app",
+        "combat",
+        "inventory",
+        "party",
+        "render",
+        "resources",
+        "runtime",
+        "save",
+        "script",
+        "ui",
+        "world"
+      ],
+      "game_sources": 51,
+      "abi_sources": 21,
+      "old_interaction_lines": 3175,
+      "notes": "Only private symbol names and the equivalent Words64/FumuBinary64 alias are normalized. Semantic operation pairs and original binding tables are verified separately.",
+      "revision": "domain-modules-v1",
+      "domain_directories": 12,
+      "production_sources": 75,
+      "source_registry": "tools/source_layout.py",
+      "module_guide": "src/game/README.md",
+      "module_checks": 4,
+      "original_binding_tables_identical": true,
+      "previous_executable_sha256": "dfa3d65540a0ce396c7911b27f6900cb4f92d2658de3f3f5ff786d11f7427182",
+      "executable_sha256": "721f4bf8800df6587e54de1d11804dac9dd6a935b12ae3cf270ed0184a96c3d1",
+      "source_list": {
+        "app": [
+          "application.c",
+          "cleanup.c",
+          "host.c",
+          "optional.c",
+          "presentation.c"
+        ],
+        "combat": [
+          "actions.c",
+          "animation.c",
+          "commands.c",
+          "control.c",
+          "presentation.c",
+          "rewards.c",
+          "round.c",
+          "rules.c",
+          "status.c"
+        ],
+        "inventory": [
+          "equipment.c",
+          "menu.c",
+          "trade.c",
+          "use.c"
+        ],
+        "party": [
+          "abilities.c",
+          "actors.c",
+          "progression.c",
+          "status.c"
+        ],
+        "render": [
+          "animation.c",
+          "graphics.c",
+          "surface.c"
+        ],
+        "resources": [
+          "resources.c"
+        ],
+        "runtime": [
+          "format.c",
+          "integer.c",
+          "numeric.c",
+          "softfloat.c",
+          "util.c"
+        ],
+        "save": [
+          "archive.c",
+          "files.c",
+          "load_menu.c",
+          "menu.c",
+          "records.c"
+        ],
+        "script": [
+          "dialog.c",
+          "script.c"
+        ],
+        "ui": [
+          "abilities.c",
+          "common.c",
+          "events.c",
+          "list.c",
+          "main_menu.c",
+          "messages.c"
+        ],
+        "world": [
+          "control.c",
+          "encounters.c",
+          "input.c",
+          "map.c",
+          "movement.c",
+          "npc.c",
+          "scene.c"
+        ]
+      },
+      "abi_files": [
+        "src/restored/abi/actor.c",
+        "src/restored/abi/archive.c",
+        "src/restored/abi/battle.c",
+        "src/restored/abi/display.c",
+        "src/restored/abi/filesystem.c",
+        "src/restored/abi/format.c",
+        "src/restored/abi/game.c",
+        "src/restored/abi/graphics.c",
+        "src/restored/abi/integer.c",
+        "src/restored/abi/io.c",
+        "src/restored/abi/libc.c",
+        "src/restored/abi/lifecycle.c",
+        "src/restored/abi/map.c",
+        "src/restored/abi/numeric.c",
+        "src/restored/abi/platform.c",
+        "src/restored/abi/resource.c",
+        "src/restored/abi/save.c",
+        "src/restored/abi/save_sections.c",
+        "src/restored/abi/script.c",
+        "src/restored/abi/softfloat.c",
+        "src/restored/abi/startup.c"
+      ],
+      "regression_note": "Migration initially omitted a function-local script binding include; restored,then2400 targeted script cases and112 full groups passed. In-function binding includes are included in the final comparison."
+    }
+  ],
+  "source_layout_native_verification": {
+    "revision": "whole-src-v1",
+    "sha256": "5eb4e56124be15d8dd565cdcd3eff1e47c3b5e9e5b4eaf394eb87792961f7a88",
+    "build_entries": 398,
+    "scope": "Whole-src build: startup, normal load, map/menu, complete small-bee battle, item use, touch attribute page, normal reload, end-game to title, new-game intro/story, normal NAND shutdown.",
+    "hp_before": 150,
+    "hp_after_battle": 144,
+    "experience_before": 0,
+    "experience_after": 2,
+    "enemy_records_cleared": true,
+    "hp_after_item": 150,
+    "bag_count_before": 6,
+    "bag_count_after": 5,
+    "normal_reload_state_matches": true,
+    "script_positions": [
+      889,
+      1239
+    ],
+    "unknown_call_fault": 0,
+    "game_error": 0,
+    "save_files_unchanged": {
+      "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+      "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+      "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+      "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+    },
+    "normal_nand_shutdown": true,
+    "note": "No whole-story clear, hardware test or new cross-process save-write test in this batch."
+  }
+}

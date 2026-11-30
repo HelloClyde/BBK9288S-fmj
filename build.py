@@ -1,4 +1,4 @@
-"""Build the landscape adapter and package a local 9288T KF2 input for V600."""
+"""Compile the recovered C game and landscape adapter for V600."""
 
 import argparse
 from hashlib import sha256
@@ -6,6 +6,8 @@ from pathlib import Path
 import struct
 import subprocess
 import tempfile
+from contextlib import nullcontext
+from tools.source_layout import production_sources, INCLUDE_DIRS
 
 
 ROOT = Path(__file__).resolve().parent
@@ -36,16 +38,10 @@ INPUT_PATCHES = {
 }
 TARGET_CODE = 0x310
 NAME = "伏魔记"
-SOURCES = (
-    "landscape.c",
-    "src/display.c",
-    "src/input.c",
-    "src/map.c",
-    "src/menus.c",
-)
 
 
-def build_adapter(sdk, toolchain, facade, work):
+
+def build_adapter(sdk, toolchain, facade, work, restored=False):
     include = sdk / "Down_Include"
     if not include.is_dir():
         raise ValueError(f"SDK headers missing: {include}")
@@ -73,22 +69,33 @@ def build_adapter(sdk, toolchain, facade, work):
     elf = work / "landscape.elf"
     raw = work / "landscape.bin"
     objects = []
-    for name in SOURCES:
-        source = ROOT / name
-        obj = work / source.with_suffix(".o").name
-        run("clang", "--target=s1c33-none-elf", "-DDL_DOWN", "-ffreestanding", "-fno-builtin",
+    sources = production_sources(ROOT, legacy=not restored)
+    if restored:
+        generated = sorted((ROOT / 'src/generated/9288t').glob('*.c'))
+        # Small translation units keep compiler memory and optimization time bounded.
+        for offset in range(0, len(generated), 24):
+            unit = work / f'recovered_{offset:03d}.c'
+            unit.write_text(''.join(f'#include "{s.as_posix()}"\n' for s in generated[offset:offset+24]),
+                            encoding='utf-8')
+            sources.append(unit)
+    for source in sources:
+        relative = source.relative_to(ROOT) if source.is_relative_to(ROOT) else Path(source.name)
+        obj = work / "objects" / relative.with_suffix(".o")
+        obj.parent.mkdir(parents=True, exist_ok=True)
+        run("clang", "--target=s1c33-none-elf", "-DDL_DOWN", *(['-DFUMU_RESTORED'] if restored else []), "-ffreestanding", "-fno-builtin",
             "-fno-strict-aliasing", "-fno-jump-tables", "-Os", "-Wall", "-Wextra",
-            "-Wno-nonportable-include-path", "-I", headers, "-I", facade,
+            "-Wno-nonportable-include-path", "-Wno-unused-label", "-I", headers, "-I", facade,
+            *[flag for directory in INCLUDE_DIRS for flag in ("-I", ROOT / directory)],
             "-c", source, "-o", obj)
         objects.append(obj)
-    run("ld.lld", "-T", ROOT / "landscape.ld", *objects, "-o", elf)
+    run("ld.lld", "-T", ROOT / ("restored.ld" if restored else "landscape.ld"), *objects, "-o", elf)
     symbols = {}
     report = run("llvm-readelf", "--symbols", "--wide", elf, text=True, capture_output=True)
     for line in report.stdout.splitlines():
         fields = line.split()
         if len(fields) >= 8 and fields[3] == "FUNC" and fields[-1] in INPUT_PATCHES:
             symbols[fields[-1]] = int(fields[1], 16) - GAME_BASE
-    if symbols.keys() != INPUT_PATCHES.keys():
+    if not restored and symbols.keys() != INPUT_PATCHES.keys():
         raise ValueError(f"Adapter symbols missing: {INPUT_PATCHES.keys() - symbols.keys()}")
     run("llvm-objcopy", "-O", "binary", elf, raw)
     return raw.read_bytes(), symbols
@@ -122,6 +129,13 @@ def patch_executable(source, adapter, symbols):
     code.extend(bytes(ADAPTER_OFFSET - len(code)))
     code.extend(adapter)
 
+    return package_executable(source, code)
+
+
+def package_executable(source, code):
+    if sha256(source).hexdigest() != SOURCE_SHA256:
+        raise ValueError("Unsupported original executable SHA-256")
+
     # The D300 loader reads only the linked program. The game opens its own
     # file and locates the unchanged LIB trailer from the end of the file.
     header = bytearray(TARGET_CODE)
@@ -139,7 +153,7 @@ def patch_executable(source, adapter, symbols):
     struct.pack_into("<8H", header, 0x100, 16, 16, 0x200, 0, 32, 64, 0x200, 0)
     header[0x110:0x210] = source[0x3C:0x13C]
     header[0x210:0x310] = header[0x110:0x210]
-    return bytes(header + code + library)
+    return bytes(header + bytes(code) + library)
 
 
 def main():
@@ -151,6 +165,8 @@ def main():
                         default=ROOT.parent / "_reference/BBK9288S-600-BBasic/src",
                         help="directory containing 9288s_sdk.h")
     parser.add_argument("-o", "--output", type=Path, default=ROOT / "dist" / (NAME + ".exe"))
+    parser.add_argument('--legacy', action='store_true', help='build the old binary-patched adapter for comparison')
+    parser.add_argument('--work-dir', type=Path, help='retain compiler objects, ELF and symbol tables for debugging')
     args = parser.parse_args()
     try:
         if args.original.resolve() == args.output.resolve():
@@ -158,9 +174,14 @@ def main():
         source = args.original.read_bytes()
         if sha256(source).hexdigest() != SOURCE_SHA256:
             raise ValueError("Unsupported original executable SHA-256")
-        with tempfile.TemporaryDirectory(prefix="fumu600-") as work:
-            adapter = build_adapter(args.sdk, args.toolchain, args.facade, Path(work))
-            result = patch_executable(source, *adapter)
+        if not args.legacy:
+            from tools.restore_c import generate
+            generate(args.original, ROOT / 'src/generated/9288t', check=True)
+        if args.work_dir:
+            args.work_dir.mkdir(parents=True, exist_ok=True)
+        with nullcontext(args.work_dir) if args.work_dir else tempfile.TemporaryDirectory(prefix="fumu600-") as work:
+            adapter = build_adapter(args.sdk, args.toolchain, args.facade, Path(work), restored=not args.legacy)
+            result = patch_executable(source, *adapter) if args.legacy else package_executable(source, adapter[0])
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_bytes(result)
         print(f"{args.output.resolve()} ({len(result)} bytes)")
