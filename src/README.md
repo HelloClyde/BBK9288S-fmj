@@ -28,7 +28,7 @@ src/
 
 - 每个组件用同名 `.h` 暴露接口，模块协作使用 `internal.h` 或 `*_internal.h`。
 - 交易、战斗、动画和消息格式化的帮助函数由对应模块维护，不集中塞进 UI 公共接口。
-- `entry.c` 连接 SDK CRT 与恢复入口；`target.h` 选择 9288S 原生横屏或 V600 旋转坐标。
+- `entry.c` 连接 SDK CRT 与恢复入口；`target.c/.h` 从固件屏幕尺寸配置显示、字模行跨度和触摸坐标。
 - 平台层分别维护 `application.h`、`display.h`、`input.h`、`map_input.h`、`menu_input.h`；坐标转换位于 `coordinates.h`，固件状态位于 `context.h`。
 - 原地址和触屏栈帧的数据视图位于 `compat/9288t/native_api.h`；原 CPU 寄存器与 ABI 处理也仅在兼容层使用。
 - 字节序读写属于 `game/core/endian.h`，不需要依赖存档模块。

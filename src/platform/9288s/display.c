@@ -5,8 +5,7 @@
 
 enum
 {
-    GAME_PITCH = WIDTH / 4,
-    LCD_PITCH = FUMU_LCD_WIDTH / 4
+    GAME_PITCH = WIDTH / 4
 };
 enum
 {
@@ -20,8 +19,10 @@ enum
 
 static T_GUI_HDC screen_dc;
 static unsigned char canvas[GAME_PITCH * HEIGHT];
-static unsigned char glyphs[LCD_PITCH * FUMU_LCD_HEIGHT];
+static unsigned char glyphs[FUMU_MAX_LCD_BYTES];
+static unsigned char lcd_frame[FUMU_MAX_LCD_BYTES];
 static int dirty;
+static int frame_ready;
 static int defer_paint;
 static int pen_x, pen_y;
 static struct
@@ -45,34 +46,40 @@ static void write_pixel(unsigned char *row, int x, unsigned int color)
     *part = (*part & ~(3u << shift)) | ((color & 3u) << shift);
 }
 
-/* The 9288S displays the canvas directly; V600 needs portrait scan lines. */
+/* SysBltFrame consumes a full native LCD frame, not a 240x160 subimage. */
+static void compose_lcd_frame(void)
+{
+    dirty = 0;
+
+    int pitch = fumu_display.pitch;
+    int bytes = pitch * fumu_display.height;
+    for (int i = 0; i < bytes; ++i)
+        lcd_frame[i] = 0xff;
+    for (int y = 0; y < HEIGHT; ++y)
+    {
+        const unsigned char *source = canvas + y * GAME_PITCH;
+        for (int x = 0; x < WIDTH; ++x)
+        {
+            int px = fumu_display.left + (fumu_display.rotated ? y : x);
+            int py = fumu_display.top + (fumu_display.rotated ? WIDTH - 1 - x : y);
+            write_pixel(lcd_frame + py * pitch, px, pixel(source, x));
+        }
+    }
+    frame_ready = 1;
+}
+
 void present(void)
 {
     if (!screen_dc || !dirty)
         return;
-    dirty = 0;
-
-#if FUMU_ROTATED_DISPLAY
+    compose_lcd_frame();
+#ifdef FUMU_TARGET_V600
     volatile unsigned char *lcd = (volatile unsigned char *)0x003c0000u;
-    for (int row = 0; row < WIDTH; ++row)
-    {
-        int x = WIDTH - 1 - row;
-        const unsigned char *source = canvas + x / 4;
-        volatile unsigned char *destination = lcd + row * LCD_PITCH;
-        unsigned int shift = 6 - 2 * (x & 3);
-        for (int group = 0; group < LCD_PITCH; ++group)
-        {
-            unsigned int a = (source[0] >> shift) & 3;
-            unsigned int b = (source[GAME_PITCH] >> shift) & 3;
-            unsigned int c = (source[2 * GAME_PITCH] >> shift) & 3;
-            unsigned int d = (source[3 * GAME_PITCH] >> shift) & 3;
-            destination[group] = (a << 6) | (b << 4) | (c << 2) | d;
-            if (group + 1 < LCD_PITCH)
-                source += 4 * GAME_PITCH;
-        }
-    }
+    for (int i = 0; i < fumu_display.pitch * fumu_display.height; ++i)
+        lcd[i] = lcd_frame[i];
 #else
-    firmware->SysBltFrame(screen_dc, canvas);
+    firmware->SysBltFrame(screen_dc, lcd_frame);
+    firmware->InvalidateRect(game_window, 0, FALSE);
 #endif
 }
 
@@ -277,7 +284,7 @@ static T_WORD draw_text(T_GUI_HDC dc, T_WORD x, T_WORD y, const T_BYTE *text, T_
             glyph[1] = text[offset++];
             glyph_width *= 2;
         }
-        for (int i = 0; i < glyph_height * LCD_PITCH; ++i)
+        for (int i = 0; i < glyph_height * fumu_display.pitch; ++i)
             glyphs[i] = 0xff;
         firmware->SysPrintString(screen_dc, 0, 0, glyph, glyphs);
         for (int row = 0; row < glyph_height; ++row)
@@ -285,7 +292,7 @@ static T_WORD draw_text(T_GUI_HDC dc, T_WORD x, T_WORD y, const T_BYTE *text, T_
             if ((unsigned int)(y + row) >= (unsigned int)height)
                 continue;
             unsigned char *destination = frame + (y + row) * GAME_PITCH;
-            const unsigned char *source = glyphs + row * LCD_PITCH;
+            const unsigned char *source = glyphs + row * fumu_display.pitch;
             for (int col = 0; col < glyph_width; ++col)
             {
                 unsigned int px = x + drawn + col;
@@ -429,9 +436,16 @@ void close_display(void)
 void repaint_display(T_GUI_HWND window)
 {
     T_GUI_HDC paint = firmware->BeginPaint(window);
+#ifdef FUMU_TARGET_V600
     firmware->EndPaint(window, paint);
     dirty = 1;
     present();
+#else
+    if (dirty || !frame_ready)
+        compose_lcd_frame();
+    firmware->SysBltFrame(paint, lcd_frame);
+    firmware->EndPaint(window, paint);
+#endif
 }
 
 void install_display_hooks(T_GUI_RelocationTable *gui)

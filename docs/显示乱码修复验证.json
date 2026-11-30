@@ -1,0 +1,121 @@
+{
+  "date": "2026-11-30",
+  "build": {
+    "recovered_sha256": "5c0826323efb96d1dd369cd3830b59870037af2344bb181f26613a43aa20e7d6",
+    "code_bytes": 512476,
+    "memory_limit_bytes": 1048576,
+    "resource_bytes": 701577,
+    "resource_storage": "external",
+    "resource_sha256": "861e9db104ded6dae51db020a08b0595d62ed2404e9916904562028f72b32931",
+    "initialized_data_bytes": 8060,
+    "original_text_bytes": 90960,
+    "original_text_embedded": false,
+    "original_code_range_zeroed": true,
+    "resource_library_identical": true
+  },
+  "executable_bytes": 513260,
+  "native_component": {
+    "executable_sha256": "5c0826323efb96d1dd369cd3830b59870037af2344bb181f26613a43aa20e7d6",
+    "raw_sha256": "e803dcd1285330454a8c11b5f4ea55f7a9479ae43f1b470253fde296b56471dd",
+    "resource_sha256": "861e9db104ded6dae51db020a08b0595d62ed2404e9916904562028f72b32931",
+    "display_geometry_checks": [
+      {
+        "width": 240,
+        "height": 160,
+        "pitch": 60,
+        "rotated": false,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 320,
+        "height": 240,
+        "pitch": 80,
+        "rotated": false,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 160,
+        "height": 240,
+        "pitch": 40,
+        "rotated": true,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      }
+    ],
+    "qemu_sha256": "b6fba0350f667b15147bdd2f7a5c7f17c3b22213abc15f45658d3744c6a8071c",
+    "checks": [
+      "D300 type/magic/payload",
+      "SDK CRT entry at 0x02700000",
+      "entire BSS reset",
+      "SDK and recovered service table initialization",
+      "native CreateMainWindow ABI and 240x160 geometry",
+      "callback binding",
+      "failed-create return path",
+      "R15 and stack preserved",
+      "original EXE path unchanged; no LIB embedded in EXE",
+      "actual resource initializer opens system/data/game LIB path",
+      "firmware screen-size query before window creation",
+      "full native frame, font pitch and touch at three screen geometries",
+      "9288S direction/keypad mapping",
+      "native dialog down/up confirmation",
+      "three same-position dialog taps with delivered events",
+      "outside-origin and drag cancellation",
+      "no unknown-call fault"
+    ],
+    "gui_rendering": "not tested",
+    "hardware": "not tested"
+  },
+  "available_firmware": {
+    "scope": "Available V600 firmware rendering test; only loader header adapted, exact native 9288S program bytes unchanged.",
+    "kernel": "0100200701202201",
+    "geometry": [
+      160,
+      240
+    ],
+    "pitch": 40,
+    "rotated": true,
+    "native_executable_sha256": "5c0826323efb96d1dd369cd3830b59870037af2344bb181f26613a43aa20e7d6",
+    "native_payload_sha256": "e803dcd1285330454a8c11b5f4ea55f7a9479ae43f1b470253fde296b56471dd",
+    "test_loader_sha256": "c80d9aacec14f1a440e7c7f982d4e7b81b92e88cf5475e8aa19273de4d5ff368",
+    "checks": [
+      "title readable",
+      "touch-selected save slot and loaded map",
+      "story text readable",
+      "dialog tap advances script"
+    ],
+    "script_positions": [
+      945,
+      974
+    ],
+    "unknown_call_fault": 0,
+    "game_error": 0,
+    "normal_nand_shutdown": true,
+    "save_hashes_unchanged": {
+      "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+      "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+      "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+      "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+    },
+    "limitation": "Not a complete original 9288S firmware test or a hardware test; 240x160 and 320x240 output also checked with controlled native service mocks."
+  },
+  "host_groups": 113,
+  "host_seconds": 160.44,
+  "resource_contents_changed": false,
+  "causes": [
+    "Fixed screen size/pitch could differ from physical LCD and font rasters.",
+    "SysBltFrame updates the window backing surface; missing invalidation and blit-before-EndPaint left stale LCD contents."
+  ],
+  "changes": [
+    "Query firmware screen geometry; compose complete native frames and match font pitch.",
+    "Use the same viewport/rotation for touch and direction keys.",
+    "Invalidate after staging frames; blit between BeginPaint and EndPaint."
+  ]
+}

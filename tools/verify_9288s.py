@@ -26,6 +26,17 @@ def verify(build, executable, sdk, qemu, report):
                                       str(build/'landscape.elf')], text=True)
     syms = {p[7]: int(p[1], 16) for line in listing.splitlines()
             if len(p := line.split()) >= 8 and p[0].rstrip(':').isdigit()}
+    fields=('GetScrWidth','GetScrHeight','SysBltFrame','GetSysCharWidth','GetSysCharHeight','SysPrintString',
+            'BeginPaint','EndPaint','InvalidateRect')
+    probe=build/'verification_gui_offsets.c'
+    probe.write_text('#include "9288s_sdk.h"\n#include <stddef.h>\nunsigned int offsets[] = {'+
+        ','.join(f'offsetof(T_GUI_RelocationTable,{name})' for name in fields)+'};\n')
+    subprocess.run([str(tc/'bin/clang.exe'),'--target=s1c33-none-elf','-DDL_DOWN',
+        '-Wno-nonportable-include-path',
+        '-I'+str(sdk/'include'),'-I'+str(build/'sdk'),'-c',str(probe),'-o',str(probe.with_suffix('.o'))],check=True)
+    subprocess.run([str(tc/'bin/llvm-objcopy.exe'),'-O','binary','--only-section=.data',
+        str(probe.with_suffix('.o')),str(probe.with_suffix('.bin'))],check=True)
+    slots=dict(zip(fields,struct.unpack(f'<{len(fields)}I',probe.with_suffix('.bin').read_bytes())))
     raw = (build/'landscape.bin').read_bytes()
     package = executable.read_bytes()
     offset, size = struct.unpack_from('<II', package, 0x98)
@@ -73,6 +84,11 @@ def verify(build, executable, sdk, qemu, report):
                 assert r.command('G'+struct.pack('<21I', *values).hex()) == 'OK'
             def breakpoint(address, add=True):
                 assert r.command(f'{"Z" if add else "z"}0,{address:x},2') == 'OK'
+            def reply(values,result=0):
+                values[4]=result
+                values[16]=struct.unpack('<I',r.read(values[18],4))[0]
+                values[18]+=4
+                set_registers(values)
             write(0x02700000, raw)
             bss, end = syms['__bss_start__'], syms['__bss_end__']
             write(bss, b'\xa5'*(end-bss))
@@ -82,6 +98,9 @@ def verify(build, executable, sdk, qemu, report):
             mock, create = 0x026e0000, 0x026e0100
             write(gui, struct.pack('<I', mock)*(1876//4))
             write(gui+0x84, struct.pack('<I', create))
+            query_width,query_height=0x026e1000,0x026e1040
+            write(gui+slots['GetScrWidth'],struct.pack('<I',query_width))
+            write(gui+slots['GetScrHeight'],struct.pack('<I',query_height))
             write(mock, struct.pack('<2H', 0x6c04, 0x0640))  # R4=0; RET
             stack, sentinel = transport.STACK, transport.SENTINEL
             write(stack, struct.pack('<I', sentinel))
@@ -98,6 +117,13 @@ def verify(build, executable, sdk, qemu, report):
             actual = b''.join(r.read(a, min(512, end-a)) for a in range(bss, end, 512))
             assert actual == expected, 'SDK CRT did not reset BSS/bind tables'
             breakpoint(syms['App_Main'], False)
+            for address in (query_width,query_height):breakpoint(address)
+            for address,result in ((query_width,240),(query_height,160)):
+                r.command('c')
+                values=registers()
+                assert values[16]==address
+                reply(values,result)
+                breakpoint(address,False)
             breakpoint(create)
             r.command('c')
             values = registers()
@@ -122,14 +148,23 @@ def verify(build, executable, sdk, qemu, report):
             assert values[16] == sentinel and values[4] == 0xffffffff
             assert values[15] == 0x13579bdf and values[18] == stack+4
 
-            def invoke(name, *args):
+            def invoke(name, *args, handlers=None):
                 write(stack, struct.pack('<I', sentinel))
                 call = [0]*21
                 call[15], call[16], call[18] = 0x13579bdf, syms[name], stack
-                call[6:6+len(args)] = args
+                call[6:6+min(4,len(args))] = args[:4]
+                for i,value in enumerate(args[4:]):write(stack+4+4*i,struct.pack('<I',value))
                 set_registers(call)
-                r.command('c')
-                after = registers()
+                handlers=handlers or {}
+                for address in handlers:breakpoint(address)
+                while True:
+                    r.command('c')
+                    after=registers()
+                    if after[16]==sentinel:break
+                    assert after[16] in handlers,hex(after[16])
+                    result=handlers[after[16]](after)
+                    reply(after,result or 0)
+                for address in handlers:breakpoint(address,False)
                 assert after[16] == sentinel and after[15] == 0x13579bdf
                 return after
 
@@ -183,10 +218,79 @@ def verify(build, executable, sdk, qemu, report):
             breakpoint(opened,False)
             r.command('c')
             assert registers()[16]==sentinel
+
+            # Exercise the actual renderer and font raster reader at physical
+            # pitches 60, 80 and 40. Old fixed-pitch code fails these checks.
+            blit,font_width,font_height,print_string=0x026e1080,0x026e10c0,0x026e1100,0x026e1140
+            for field,address in [('SysBltFrame',blit),('GetSysCharWidth',font_width),
+                                  ('GetSysCharHeight',font_height),('SysPrintString',print_string)]:
+                write(gui+slots[field],struct.pack('<I',address))
+            def read(address,size):
+                return b''.join(r.read(a,min(512,address+size-a)) for a in range(address,address+size,512))
+            def put(frame,pitch,x,y,color):
+                index=y*pitch+x//4;shift=6-2*(x%4)
+                frame[index]=(frame[index]&~(3<<shift))|(color<<shift)
+            geometry_checks=[]
+            for width,height in [(240,160),(320,240),(160,240)]:
+                assert invoke('fumu_configure_display',width,height)[4]==1
+                pitch=(width+3)//4;rotated=width<240
+                left=(width-(160 if rotated else 240))//2
+                top=(height-(240 if rotated else 160))//2
+                canvas=bytearray(9600);expected=bytearray(b'\xff'*(pitch*height))
+                for y in range(160):
+                    for x in range(240):
+                        color=(x//9+y//7)%4
+                        put(canvas,60,x,y,color)
+                        put(expected,pitch,left+(y if rotated else x),top+(239-x if rotated else y),color)
+                write(syms['canvas'],canvas)
+                write(syms['screen_dc'],struct.pack('<I',1))
+                write(syms['dirty'],struct.pack('<I',1))
+                write(syms['lcd_frame'],b'\xa5'*25600)
+                def check_blit(regs):
+                    assert regs[6]==1 and regs[7]==syms['lcd_frame']
+                    assert read(regs[7],len(expected))==expected,(width,height,'frame pitch/rotation')
+                invoke('present',handlers={blit:check_blit})
+                assert read(syms['lcd_frame']+len(expected),32)==b'\xa5'*32
+                begin_paint,end_paint=0x026e1180,0x026e11c0
+                write(gui+slots['BeginPaint'],struct.pack('<I',begin_paint))
+                write(gui+slots['EndPaint'],struct.pack('<I',end_paint))
+                order=[]
+                def begin(regs):
+                    order.append('begin');return 1
+                def paint_blit(regs):
+                    order.append('blit');return check_blit(regs)
+                def end_paint_call(regs):
+                    assert regs[6:8]==[0x1234,1];order.append('end')
+                invoke('repaint_display',0x1234,handlers={begin_paint:begin,blit:paint_blit,end_paint:end_paint_call})
+                assert order==['begin','blit','end'],order
+                write(syms['canvas'],b'\xff'*9600)
+                text=0x026c1000;write(text,b'\xb7\xfc\0')
+                glyph=bytearray(b'\xff'*(pitch*16));text_expected=bytearray(b'\xff'*9600)
+                for y in range(16):
+                    for x in range(16):
+                        color=0 if (x*3+y*5)%7<3 else 3
+                        put(glyph,pitch,x,y,color);put(text_expected,60,12+x,20+y,color)
+                def draw_glyph(regs):
+                    assert r.read(regs[9],3)==b'\xb7\xfc\0'
+                    address=struct.unpack('<I',r.read(regs[18]+4,4))[0]
+                    write(address,glyph)
+                result=invoke('draw_text',1,12,20,text,0xffffffff,handlers={
+                    font_width:lambda _:8,font_height:lambda _:16,print_string:draw_glyph})
+                assert result[4]==16 and read(syms['canvas'],9600)==text_expected,(width,height,'glyph pitch')
+                invoke('window_proc',0x1234,0x10,72,0)
+                assert r.read(0x02716d70,2)==struct.pack('<H',106 if rotated else 103)
+                write(syms['page_input'],struct.pack('<I',5))
+                px=left+(70 if rotated else 80);py=top+(159 if rotated else 70)
+                clear_event();event(1,(py<<16)|px);event(2,(py<<16)|px)
+                assert r.read(0x02716d6c,6)==struct.pack('<IH',0x10,28)
+                geometry_checks.append(dict(width=width,height=height,pitch=pitch,rotated=rotated,
+                                            full_frame_matches=True,glyph_matches=True,touch_matches=True,
+                                            paint_blit_precedes_end_paint=True))
             assert r.read(syms['fumu_last_fault'], 4) == bytes(4)
             result = dict(executable_sha256=hashlib.sha256(package).hexdigest(),
                 raw_sha256=hashlib.sha256(raw).hexdigest(),
                 resource_sha256=hashlib.sha256(library).hexdigest(),
+                display_geometry_checks=geometry_checks,
                 qemu_sha256=hashlib.sha256(qemu.read_bytes()).hexdigest(),
                 checks=['D300 type/magic/payload', 'SDK CRT entry at 0x02700000',
                         'entire BSS reset', 'SDK and recovered service table initialization',
@@ -194,6 +298,8 @@ def verify(build, executable, sdk, qemu, report):
                         'callback binding', 'failed-create return path', 'R15 and stack preserved',
                         'original EXE path unchanged; no LIB embedded in EXE',
                         'actual resource initializer opens system/data/game LIB path',
+                        'firmware screen-size query before window creation',
+                        'full native frame, font pitch and touch at three screen geometries',
                         '9288S direction/keypad mapping', 'native dialog down/up confirmation',
                         'three same-position dialog taps with delivered events',
                         'outside-origin and drag cancellation',

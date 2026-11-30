@@ -28,7 +28,7 @@ def package(executable, output, resources=None):
         '资源：A:\\系统\\数据\\游戏\\伏魔记.lib\n'
         '两个文件都必须安装，文件名不要更改。\n'
         '系统\\数据 是原游戏的存档目录；合并目录时保留已有 .game 文件。\n'
-        '9288S 使用 240×160 横屏，不旋转设备；此包不是 V600 版本。\n'
+        '程序按实际屏幕尺寸适配；160×240 竖屏需顺时针旋转设备观看。\n'
         '构建、资源审计和原生 CPU/ABI 组件测试已通过，完整固件 GUI 与真机运行尚待验证。\n'
         '源码：https://github.com/HelloClyde/BBK9288S-fmj\n')
     entries = {'系统/程序/伏魔记.exe': data, '系统/数据/游戏/伏魔记.lib': library,

@@ -21,8 +21,8 @@
     }
   },
   "build": {
-    "recovered_sha256": "b8f632e782b0da2b01f97af823e949407b4ae522e849404c32de1be8aa7d1b32",
-    "code_bytes": 470072,
+    "recovered_sha256": "5c0826323efb96d1dd369cd3830b59870037af2344bb181f26613a43aa20e7d6",
+    "code_bytes": 512476,
     "memory_limit_bytes": 1048576,
     "resource_bytes": 701577,
     "resource_storage": "external",
@@ -33,17 +33,46 @@
     "original_code_range_zeroed": true,
     "resource_library_identical": true
   },
-  "executable_bytes": 470856,
+  "executable_bytes": 513260,
   "category": "娱乐",
   "magic": "0x12345678",
-  "display": [
-    240,
-    160
-  ],
+  "display": "240x160 game canvas; native LCD geometry queried from firmware",
   "native_component": {
-    "executable_sha256": "b8f632e782b0da2b01f97af823e949407b4ae522e849404c32de1be8aa7d1b32",
-    "raw_sha256": "28fe614859b7cf2a5879b2a886114612b03c8262c44d162026aa13814cc43e0d",
+    "executable_sha256": "5c0826323efb96d1dd369cd3830b59870037af2344bb181f26613a43aa20e7d6",
+    "raw_sha256": "e803dcd1285330454a8c11b5f4ea55f7a9479ae43f1b470253fde296b56471dd",
     "resource_sha256": "861e9db104ded6dae51db020a08b0595d62ed2404e9916904562028f72b32931",
+    "display_geometry_checks": [
+      {
+        "width": 240,
+        "height": 160,
+        "pitch": 60,
+        "rotated": false,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 320,
+        "height": 240,
+        "pitch": 80,
+        "rotated": false,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 160,
+        "height": 240,
+        "pitch": 40,
+        "rotated": true,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      }
+    ],
     "qemu_sha256": "b6fba0350f667b15147bdd2f7a5c7f17c3b22213abc15f45658d3744c6a8071c",
     "checks": [
       "D300 type/magic/payload",
@@ -56,6 +85,8 @@
       "R15 and stack preserved",
       "original EXE path unchanged; no LIB embedded in EXE",
       "actual resource initializer opens system/data/game LIB path",
+      "firmware screen-size query before window creation",
+      "full native frame, font pitch and touch at three screen geometries",
       "9288S direction/keypad mapping",
       "native dialog down/up confirmation",
       "three same-position dialog taps with delivered events",
@@ -66,16 +97,16 @@
     "hardware": "not tested"
   },
   "host_test_groups": 113,
-  "host_seconds": 197.242,
-  "handwritten_files_formatted": 165,
-  "production_sources": 86,
+  "host_seconds": 160.44,
+  "handwritten_files_formatted": 166,
+  "production_sources": 87,
   "host_sources": 78,
   "original_gui_rendering_verified": false,
   "hardware_verified": false,
-  "package_sha256": "3aebd5fcb8013b545eda119471c3dbfcab6e0028602f1422c6a17a1c05306bbb",
+  "package_sha256": "b7abd162f93c13f472fef03199b2de00f36e6af4409f922d148a170922b0130d",
   "v600_build": {
-    "sha256": "a803aa6a9fcf8112ce6245126a6ccea6f4dc11baf08d08dcbd79e0f30ef0f8b7",
-    "bytes": 1172402,
+    "sha256": "07e766f2ab40bbbc7fcfe2ecbdd9f784b35a6c4b3100db7efcf71a4dac78f274",
+    "bytes": 1214642,
     "category": "游戏",
     "magic": "0xD500",
     "scope": "Build only; historical V600 native GUI tests are tied to their earlier hashes."
@@ -119,6 +150,49 @@
       },
       "host_seconds": 196.708,
       "package_sha256": "83b6295157906b9cc8e2b98d9f0ffcab29401621fca262a948e084a316d5e48d"
+    },
+    {
+      "build": {
+        "recovered_sha256": "b8f632e782b0da2b01f97af823e949407b4ae522e849404c32de1be8aa7d1b32",
+        "code_bytes": 470072,
+        "memory_limit_bytes": 1048576,
+        "resource_bytes": 701577,
+        "resource_storage": "external",
+        "resource_sha256": "861e9db104ded6dae51db020a08b0595d62ed2404e9916904562028f72b32931",
+        "initialized_data_bytes": 8060,
+        "original_text_bytes": 90960,
+        "original_text_embedded": false,
+        "original_code_range_zeroed": true,
+        "resource_library_identical": true
+      },
+      "executable_bytes": 470856,
+      "native_component": {
+        "executable_sha256": "b8f632e782b0da2b01f97af823e949407b4ae522e849404c32de1be8aa7d1b32",
+        "raw_sha256": "28fe614859b7cf2a5879b2a886114612b03c8262c44d162026aa13814cc43e0d",
+        "resource_sha256": "861e9db104ded6dae51db020a08b0595d62ed2404e9916904562028f72b32931",
+        "qemu_sha256": "b6fba0350f667b15147bdd2f7a5c7f17c3b22213abc15f45658d3744c6a8071c",
+        "checks": [
+          "D300 type/magic/payload",
+          "SDK CRT entry at 0x02700000",
+          "entire BSS reset",
+          "SDK and recovered service table initialization",
+          "native CreateMainWindow ABI and 240x160 geometry",
+          "callback binding",
+          "failed-create return path",
+          "R15 and stack preserved",
+          "original EXE path unchanged; no LIB embedded in EXE",
+          "actual resource initializer opens system/data/game LIB path",
+          "9288S direction/keypad mapping",
+          "native dialog down/up confirmation",
+          "three same-position dialog taps with delivered events",
+          "outside-origin and drag cancellation",
+          "no unknown-call fault"
+        ],
+        "gui_rendering": "not tested",
+        "hardware": "not tested"
+      },
+      "host_seconds": 197.242,
+      "package_sha256": "3aebd5fcb8013b545eda119471c3dbfcab6e0028602f1422c6a17a1c05306bbb"
     }
   ],
   "resource_bytes": 701577,
@@ -126,5 +200,39 @@
     "program": "A:\\系统\\程序\\伏魔记.exe",
     "resources": "A:\\系统\\数据\\游戏\\伏魔记.lib",
     "save_prefix": "A:\\系统\\数据\\伏魔记"
+  },
+  "available_firmware_rendering_verified": true,
+  "available_firmware_rendering": {
+    "scope": "Available V600 firmware rendering test; only loader header adapted, exact native 9288S program bytes unchanged.",
+    "kernel": "0100200701202201",
+    "geometry": [
+      160,
+      240
+    ],
+    "pitch": 40,
+    "rotated": true,
+    "native_executable_sha256": "5c0826323efb96d1dd369cd3830b59870037af2344bb181f26613a43aa20e7d6",
+    "native_payload_sha256": "e803dcd1285330454a8c11b5f4ea55f7a9479ae43f1b470253fde296b56471dd",
+    "test_loader_sha256": "c80d9aacec14f1a440e7c7f982d4e7b81b92e88cf5475e8aa19273de4d5ff368",
+    "checks": [
+      "title readable",
+      "touch-selected save slot and loaded map",
+      "story text readable",
+      "dialog tap advances script"
+    ],
+    "script_positions": [
+      945,
+      974
+    ],
+    "unknown_call_fault": 0,
+    "game_error": 0,
+    "normal_nand_shutdown": true,
+    "save_hashes_unchanged": {
+      "/系统/数据/伏魔记4.game": "f41c821c8cb1b26581d276df795ad2e5be4420a9b7d879be26e385efa71290b2",
+      "/系统/数据/伏魔记5.game": "5feac0cb65a67483af0402bf79e1e091808d028c95a2255c9dfca5119ea44117",
+      "/系统/数据/伏魔记0.game": "4ea19bdecdd62701b37a16ede16767a23ee526bd588d7502abc9bc64178e6c4a",
+      "/系统/数据/伏魔记1.game": "6dfaf01c0a1eda25114a9c25513d9a8e93b5d36124d8e51df67167edcb766b49"
+    },
+    "limitation": "Not a complete original 9288S firmware test or a hardware test; 240x160 and 320x240 output also checked with controlled native service mocks."
   }
 }

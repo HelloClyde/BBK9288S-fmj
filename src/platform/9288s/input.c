@@ -197,35 +197,19 @@ T_WORD window_proc(T_GUI_HWND window, T_WORD msg, T_GUI_WPARAM key, T_GUI_LPARAM
         {
         case SCANCODE_CURSORUP:
         case SCANCODE_CURSORBLOCKUP:
-#if FUMU_ROTATED_DISPLAY
-            key = SCANCODE_CURSORBLOCKRIGHT;
-#else
-            key = SCANCODE_CURSORBLOCKUP;
-#endif
+            key = fumu_display.rotated ? SCANCODE_CURSORBLOCKRIGHT : SCANCODE_CURSORBLOCKUP;
             break;
         case SCANCODE_CURSORRIGHT:
         case SCANCODE_CURSORBLOCKRIGHT:
-#if FUMU_ROTATED_DISPLAY
-            key = SCANCODE_CURSORBLOCKDOWN;
-#else
-            key = SCANCODE_CURSORBLOCKRIGHT;
-#endif
+            key = fumu_display.rotated ? SCANCODE_CURSORBLOCKDOWN : SCANCODE_CURSORBLOCKRIGHT;
             break;
         case SCANCODE_CURSORDOWN:
         case SCANCODE_CURSORBLOCKDOWN:
-#if FUMU_ROTATED_DISPLAY
-            key = SCANCODE_CURSORBLOCKLEFT;
-#else
-            key = SCANCODE_CURSORBLOCKDOWN;
-#endif
+            key = fumu_display.rotated ? SCANCODE_CURSORBLOCKLEFT : SCANCODE_CURSORBLOCKDOWN;
             break;
         case SCANCODE_CURSORLEFT:
         case SCANCODE_CURSORBLOCKLEFT:
-#if FUMU_ROTATED_DISPLAY
-            key = SCANCODE_CURSORBLOCKUP;
-#else
-            key = SCANCODE_CURSORBLOCKLEFT;
-#endif
+            key = fumu_display.rotated ? SCANCODE_CURSORBLOCKUP : SCANCODE_CURSORBLOCKLEFT;
             break;
         case SCANCODE_KEYPADENTER:
             key = SCANCODE_ENTER;

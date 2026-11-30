@@ -108,6 +108,7 @@ ABI_SOURCES=(
     "src/compat/9288t/abi/startup.c",
 )
 PLATFORM_SOURCES=(
+    "src/platform/9288s/target.c",
     "src/platform/9288s/entry.c",
     "src/platform/9288s/application.c",
     "src/platform/9288s/display.c",

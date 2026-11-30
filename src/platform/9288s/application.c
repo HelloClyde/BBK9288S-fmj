@@ -35,8 +35,8 @@ static T_GUI_HWND create_game_window(T_GUI_pMainWinCreate window)
 #endif
     window->MainWindowProc = window_proc;
     window->dwExStyle |= WS_EX_TOPMOST;
-    window->rx = FUMU_LCD_WIDTH;
-    window->by = FUMU_LCD_HEIGHT;
+    window->rx = fumu_display.width;
+    window->by = fumu_display.height;
     game_window = firmware->CreateMainWindow(window);
     if (game_window && game_window != BB9288_HWND_INVALID)
     {
@@ -60,6 +60,11 @@ __attribute__((section(".entry"), used)) long start_landscape(void)
 {
     firmware = native_gui_table;
     if (!firmware || !firmware->SysBltFrame || !firmware->GetMessage || !firmware->CreateMainWindow)
+        return -1;
+
+    int width = firmware->GetScrWidth ? firmware->GetScrWidth() : FUMU_LCD_WIDTH;
+    int height = firmware->GetScrHeight ? firmware->GetScrHeight() : FUMU_LCD_HEIGHT;
+    if (!fumu_configure_display(width, height))
         return -1;
 
     const unsigned int *source = (const unsigned int *)firmware;
