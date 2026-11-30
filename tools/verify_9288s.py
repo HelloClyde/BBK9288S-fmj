@@ -30,6 +30,9 @@ def verify(build, executable, sdk, qemu, report):
     package = executable.read_bytes()
     offset, size = struct.unpack_from('<II', package, 0x98)
     assert package[offset:offset+size] == raw
+    assert len(package)==offset+size
+    library=executable.with_suffix('.lib').read_bytes()
+    assert len(library)>4 and struct.unpack_from('<I',library,len(library)-4)[0]==0
     assert syms['DL_AppMain'] == 0x02700000
     assert package[0x0c:0x14] == '娱乐'.encode('gbk').ljust(8, b'\0')
     assert struct.unpack_from('<I', package, 0x50)[0] == 0x12345678
@@ -102,7 +105,8 @@ def verify(build, executable, sdk, qemu, report):
             window = struct.unpack('<13I', r.read(values[6], 52))
             assert window[7:11] == (0, 0, 240, 160), window
             assert window[6] == syms['window_proc']
-            assert r.read(0x02717a64, 19) == 'a:\\娱乐\\伏魔记.exe\0'.encode('gbk')
+            original_path='a:\\系统\\程序\\伏魔记.exe\0'.encode('gbk')
+            assert r.read(0x02717a64,len(original_path))==original_path
             assert r.read(0x02716388, 4) == struct.pack('<I', services[4])
             assert r.read(0x0271638c, 4) == struct.pack('<I', services[2])
             # Return a failed window allocation and check the complete CRT return
@@ -153,15 +157,43 @@ def verify(build, executable, sdk, qemu, report):
             event(4, inside+20)  # MSG_MOUSEMOVE; drag outside tap slop
             event(2, inside)
             assert r.read(0x02716d6c, 4) == bytes(4)
+
+            # Execute the real initializer up to its first external file open.
+            resource_path='a:\\系统\\数据\\游戏\\伏魔记.lib\0'.encode('gbk')
+            opened=0x026e0200
+            write(services[2],struct.pack('<I',opened))
+            context=[0]*20
+            context[16]=0x026cb000
+            write(0x026c0000,struct.pack('<20I',*context))
+            write(stack,struct.pack('<I',sentinel))
+            call=[0]*21
+            call[6:8]=[0x026c0000,0x0270bd22]
+            call[15],call[16],call[18]=0x13579bdf,syms['fumu_0bd22'],stack
+            set_registers(call)
+            breakpoint(opened)
+            r.command('c')
+            values=registers()
+            assert values[16]==opened
+            assert r.read(values[6],len(resource_path))==resource_path
+            # Simulate a missing resource and verify the safe early return.
+            values[4]=0
+            values[16]=struct.unpack('<I',r.read(values[18],4))[0]
+            values[18]+=4
+            set_registers(values)
+            breakpoint(opened,False)
+            r.command('c')
+            assert registers()[16]==sentinel
             assert r.read(syms['fumu_last_fault'], 4) == bytes(4)
             result = dict(executable_sha256=hashlib.sha256(package).hexdigest(),
                 raw_sha256=hashlib.sha256(raw).hexdigest(),
+                resource_sha256=hashlib.sha256(library).hexdigest(),
                 qemu_sha256=hashlib.sha256(qemu.read_bytes()).hexdigest(),
                 checks=['D300 type/magic/payload', 'SDK CRT entry at 0x02700000',
                         'entire BSS reset', 'SDK and recovered service table initialization',
                         'native CreateMainWindow ABI and 240x160 geometry',
                         'callback binding', 'failed-create return path', 'R15 and stack preserved',
-                        '9288S self-resource filename selected in RAM',
+                        'original EXE path unchanged; no LIB embedded in EXE',
+                        'actual resource initializer opens system/data/game LIB path',
                         '9288S direction/keypad mapping', 'native dialog down/up confirmation',
                         'three same-position dialog taps with delivered events',
                         'outside-origin and drag cancellation',

@@ -6,7 +6,7 @@
 
 ## 安装与操作
 
-先按下方命令构建，将 `dist/伏魔记.exe` 安装到原版 9288S 的 `A:\娱乐\伏魔记.exe`，从“娱乐”启动。此版本直接横屏显示，不需要旋转设备。完整原版固件与真机运行尚待验证。
+先按下方命令构建，将 `dist/伏魔记.exe` 安装到 `A:\系统\程序\伏魔记.exe`，资源 `dist/伏魔记.lib` 安装到 `A:\系统\数据\游戏\伏魔记.lib`。也可将安装 ZIP 中的“系统”目录直接合并到 A: 根目录。此版本直接横屏显示，不需要旋转设备。完整原版固件与真机运行尚待验证。
 
 V600 使用 `dist/伏魔记-V600.exe`，安装时仍命名为 `伏魔记.exe`，放入 `A:\系统\程序\`，从「系统 → 游戏」进入并顺时针旋转设备 90°。
 
@@ -85,7 +85,7 @@ python sdk/tools/bootstrap.py
 python -X utf8 build.py 'C:/path/to/原版伏魔记.exe'
 ```
 
-输出 `dist/伏魔记.exe`，使用 SDK CRT、原版 Apmk 和 SDK 的图标／D300 校验。游戏 LIB 资源附在程序段之后，尾部偏移与总文件大小随打包更新；装载程序、初始化数据与 BSS 保持在 1 MiB 范围内。`--toolchain` 或 `BBK9288S_TOOLCHAIN` 可选择符合 SDK 原生 GNU33 ABI 的工具链；默认不再依赖开发机的外部 SDK 路径。
+输出 `dist/伏魔记.exe` 与独立的 `dist/伏魔记.lib`，使用 SDK CRT、原版 Apmk 和 SDK 的图标／D300 校验。EXE 不再内嵌游戏资源，LIB 从固定数据目录读取；装载程序、初始化数据与 BSS 保持在 1 MiB 范围内。`--toolchain` 或 `BBK9288S_TOOLCHAIN` 可选择符合 SDK 原生 GNU33 ABI 的工具链；默认不再依赖开发机的外部 SDK 路径。
 
 ```powershell
 # 保留 ELF，执行无固件的原生入口／窗口 ABI 组件验证
@@ -98,7 +98,8 @@ python -X utf8 build.py 'C:/path/to/原版伏魔记.exe' --target v600 -o dist/�
 # 重新生成、主机回归与资源／原机器码审计
 python -X utf8 tools/restore_c.py 'C:/path/to/原版伏魔记.exe'
 python -X utf8 -m unittest discover -s tests -v
-python -X utf8 tools/audit_executable.py 'C:/path/to/原版伏魔记.exe' dist/伏魔记.exe
+python -X utf8 tools/audit_executable.py 'C:/path/to/原版伏魔记.exe' dist/伏魔记.exe --resources dist/伏魔记.lib
+python -X utf8 tools/package_install.py
 ```
 
 主机验证需要 GCC（可通过 `CC` 指定；Windows 自动识别 MSYS2 UCRT64）。`--target v600 --legacy` 可构建历史机器码补丁版用于对照，此模式不能称为 C 主体还原版。目录和验证详情见 [9288S 构建说明](docs/9288S构建.md)。

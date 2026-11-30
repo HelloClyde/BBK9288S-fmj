@@ -3,6 +3,9 @@
 #include "game/party/actors.h"
 #include "game/runtime/util.h"
 #include "game/save/files.h"
+#ifdef FUMU_TARGET_9288S
+#include "platform/9288s/application.h"
+#endif
 
 enum
 {
@@ -604,9 +607,15 @@ void fumu_recovered_filesystem(FumuContext *c, FumuWord entry)
         fumu_pushn(c, 3);
         c->sp = stack - 792;
         bridge.frame = c->sp;
-        FumuResourceInitializationOps ops = {&bridge, allocate_initial_resource,
-                                             clear_initial_screen, restart_initial_timer,
-                                             initial_clock_seed};
+        FumuResourceInitializationOps ops = {&bridge,
+                                             allocate_initial_resource,
+                                             clear_initial_screen,
+                                             restart_initial_timer,
+                                             initial_clock_seed,
+                                             0};
+#ifdef FUMU_TARGET_9288S
+        ops.resource_path = fumu_resource_file_path();
+#endif
         fumu_initialize_game_resources(c->r[15], &fs, &ops, FUMU_ADDRESS(c->sp));
         c->sp = stack - 16;
         fumu_popn(c, 3);

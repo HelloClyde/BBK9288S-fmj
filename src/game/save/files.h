@@ -46,6 +46,7 @@ typedef struct
     void (*clear_screen)(void *);
     void (*restart_timer)(void *);
     unsigned char (*clock_seed)(void *);
+    const unsigned char *resource_path;
 } FumuResourceInitializationOps;
 typedef struct
 {

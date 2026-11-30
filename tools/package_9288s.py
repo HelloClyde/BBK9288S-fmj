@@ -1,4 +1,4 @@
-"""Use the pinned SDK's Apmk and validator, then preserve Fumuji's LIB trailer."""
+"""Package the 9288S executable and export its separate game resource library."""
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import shutil
@@ -33,10 +33,11 @@ def package(original: bytes, raw: bytes, sdk: Path, work: Path) -> bytes:
     end = program_offset + program_size
     if program_offset != 0x310 or program_size != len(raw) or len(core) != end:
         raise ValueError('Unexpected SDK package layout')
-    # The game locates LIB data by reading the final file-offset word. The OS
-    # loads only program_size, so resources do not consume the 1 MiB code area.
-    core.extend(original[0x18514:-4])
-    core.extend(struct.pack('<I', end))
-    struct.pack_into('<I', core, 8, len(core))
     struct.pack_into('<I', core, 0xa0, end)
     return bytes(core)
+
+
+def resource_library(original: bytes) -> bytes:
+    # The existing resource reader reads a final offset then seeks to LIB.
+    # LIB starts at byte zero in the sidecar; its actual asset bytes are intact.
+    return original[0x18514:-4] + struct.pack('<I', 0)

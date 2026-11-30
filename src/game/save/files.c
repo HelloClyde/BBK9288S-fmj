@@ -10,14 +10,16 @@ void fumu_initialize_game_resources(FumuWord base, const FumuFileOps *fs,
     ops->clear_screen(ops->context);
     fumu_fill_bytes(ws->executable_path, 0, 25);
     fumu_string_copy(ws->executable_path, FUMU_ADDRESS(base + 0x02717a64));
+    const unsigned char *resource_path =
+        ops->resource_path ? ops->resource_path : ws->executable_path;
     const unsigned char *mode = FUMU_ADDRESS(base + 0x02717a7c);
-    FumuFileHandle file = fs->open(fs->context, ws->executable_path, mode);
+    FumuFileHandle file = fs->open(fs->context, resource_path, mode);
     if (!file)
         return;
     fs->seek(fs->context, file, 0xfffffffcu, 2);
     fs->read(fs->context, (unsigned char *)&ws->library_offset, 4, file);
     fs->close(fs->context, file);
-    file = fs->open(fs->context, ws->executable_path, mode);
+    file = fs->open(fs->context, resource_path, mode);
     FumuWord size = fumu_file_length(fs, file);
     unsigned short blocks = (unsigned short)(size >> 10),
                    remainder = (unsigned short)(size - ((FumuWord)blocks << 10));

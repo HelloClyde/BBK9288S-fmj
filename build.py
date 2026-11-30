@@ -189,6 +189,11 @@ def main():
         facade = args.facade or args.sdk / 'include'
         if args.original.resolve() == args.output.resolve():
             raise ValueError("Output must differ from the original executable")
+        if args.target == '9288s':
+            if args.output.suffix.lower() != '.exe':
+                raise ValueError('The 9288S output must end in .exe; its resource file uses .lib')
+            if args.original.resolve() == args.output.with_suffix('.lib').resolve():
+                raise ValueError('Resource output must differ from the original executable')
         source = args.original.read_bytes()
         if sha256(source).hexdigest() != SOURCE_SHA256:
             raise ValueError("Unsupported original executable SHA-256")
@@ -206,6 +211,11 @@ def main():
                 result = patch_executable(source, *adapter) if args.legacy else package_executable(source, adapter[0])
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_bytes(result)
+        if args.target == '9288s':
+            from tools.package_9288s import resource_library
+            resource_output = args.output.with_suffix('.lib')
+            resource_output.write_bytes(resource_library(source))
+            print(f"{resource_output.resolve()} ({resource_output.stat().st_size} resource bytes)")
         print(f"{args.output.resolve()} ({len(result)} bytes)")
         print(f"SHA-256 {sha256(result).hexdigest()}")
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
