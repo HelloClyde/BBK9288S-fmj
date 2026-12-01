@@ -6,6 +6,9 @@ enum { CALLS=512,FILES=16,CAPACITY=65536,HANDLES=64 };
 typedef struct { unsigned char name[64];FumuWord length,linked;unsigned char data[CAPACITY]; } TestArchiveFile;
 typedef struct { FumuWord file,position,open; } TestArchiveHandle;
 FumuWord test_archive_enabled,test_archive_count,test_archive_log[CALLS*24];
+/* The V600 firmware clamps seeks beyond EOF and returns the actual position.
+ * Keep this opt-in so existing injected I/O failures retain their model. */
+FumuWord test_archive_clamp_seek;
 FumuWord test_archive_override[CALLS],test_archive_returns[CALLS],test_archive_group_counts[8];
 unsigned char test_archive_paths[CALLS*64],test_archive_records[8*8*544];
 TestArchiveFile test_archive_files[FILES];TestArchiveHandle test_archive_handles[HANDLES];
@@ -14,7 +17,7 @@ extern FumuWord test_fs_diskfree_result;
 void test_write_diskfree(FumuContext *);
 void test_configure_archive(void)
 {
-    test_archive_enabled=1;test_archive_count=group=active_group=find_index=opens=0;
+    test_archive_enabled=1;test_archive_count=group=active_group=find_index=opens=0;test_archive_clamp_seek=0;
     memset(test_archive_log,0,sizeof(test_archive_log));memset(test_archive_paths,0,sizeof(test_archive_paths));
     memset(test_archive_files,0,sizeof(test_archive_files));memset(test_archive_handles,0,sizeof(test_archive_handles));
     memset(test_archive_override,0,sizeof(test_archive_override));memset(test_archive_returns,0,sizeof(test_archive_returns));
@@ -58,6 +61,11 @@ int test_archive_call(FumuContext *c,FumuWord pc)
     } else if (method==4 || method==16 || method==8 || method==12) {
         h=handle(method==8 || method==12 ? c->r[9] : c->r[6]);
         if (!h) raw=0xffffffffu;
+        else if (method==16) {
+            FumuWord length=test_archive_files[h->file].length;
+            FumuWord position=c->r[7]+(c->r[8]==1 ? h->position : c->r[8]==2 ? length : 0);
+            raw=test_archive_clamp_seek && position>length ? length : position;
+        }
         else if (method==8 || method==12) {
             TestArchiveFile *f=test_archive_files+h->file;
             FumuWord limit=method==8 ? f->length : CAPACITY;
@@ -85,7 +93,8 @@ int test_archive_call(FumuContext *c,FumuWord pc)
         }
     } else if (h && method==4 && !raw) h->open=0;
     else if (h && method==16 && raw!=0xffffffffu) {
-        if (!c->r[8]) h->position=c->r[7];
+        if (test_archive_clamp_seek) h->position=raw;
+        else if (!c->r[8]) h->position=c->r[7];
         else if (c->r[8]==1) h->position+=c->r[7];
         else h->position=test_archive_files[h->file].length+c->r[7];
     } else if (h && (method==8 || method==12) && raw!=0xffffffffu) {

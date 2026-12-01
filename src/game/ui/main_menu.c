@@ -1,6 +1,7 @@
 #include "game/ui/main_menu.h"
 #include "game/app/internal.h"
 #include "game/runtime/util.h"
+#include "game/world/movement.h"
 
 typedef struct
 {
@@ -21,8 +22,18 @@ void fumu_open_map_menu(const FumuGameHost *h)
     fumu_copy_bytes(ws->main_menu, FUMU_ADDRESS(h->base + 0x02717860), 18);
     fumu_copy_bytes(ws->items_menu, FUMU_ADDRESS(h->base + 0x02717880), 10);
     fumu_copy_bytes(ws->system_menu, FUMU_ADDRESS(h->base + 0x0271788c), 34);
+    if (h->walking_speed)
+    {
+        /* GBK: 走路速度; 标准, 迅速. Keep the original three menu entries. */
+        fumu_copy_bytes(ws->system_menu + 24,
+                        (const unsigned char *)"\xd7\xdf\xc2\xb7\xcb\xd9\xb6\xc8", 8);
+        ws->system_menu[32] = 0;
+    }
     fumu_copy_bytes(ws->stats_menu, FUMU_ADDRESS(h->base + 0x02717874), 10);
     fumu_copy_bytes(ws->money_label, FUMU_ADDRESS(h->base + 0x027178b0), 8);
+    if (h->walking_speed)
+        fumu_copy_bytes(ws->money_label + 8,
+                        (const unsigned char *)"\xb1\xea\xd7\xbc\xd1\xb8\xcb\xd9", 9);
     for (unsigned char actor = 0; actor < 3; ++actor)
         if (fumu_game_party(h)[actor].identity)
         {
@@ -94,7 +105,8 @@ void fumu_open_map_menu(const FumuGameHost *h)
         else if (selected == 3)
         {
             unsigned char choice = fumu_game_select_list(
-                h, 40, 30, 8, 3, FUMU_TOKEN(ws->system_menu), 0, FUMU_TOKEN(&ws->sub_first));
+                h, 40, h->walking_speed ? 17 : 30, 8, h->walking_speed ? 4 : 3,
+                FUMU_TOKEN(ws->system_menu), 0, FUMU_TOKEN(&ws->sub_first));
             if (choice == 0)
             {
                 CALL(h, LOAD_FROM_MENU, 0);
@@ -113,6 +125,16 @@ void fumu_open_map_menu(const FumuGameHost *h)
             }
             if (choice == 2)
                 *fumu_game_error(h) = 253;
+            if (choice == 3 && h->walking_speed)
+            {
+                unsigned char speed = (unsigned char)h->walking_speed(h->context, FUMU_WALK_QUERY);
+                ws->sub_first = 0;
+                unsigned char selected_speed =
+                    fumu_game_select_list(h, 112, 50, 4, 2, FUMU_TOKEN(ws->money_label + 8), speed,
+                                          FUMU_TOKEN(&ws->sub_first));
+                if (selected_speed <= FUMU_WALK_RAPID)
+                    h->walking_speed(h->context, selected_speed);
+            }
         }
         if (*fumu_game_error(h))
             return;

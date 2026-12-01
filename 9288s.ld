@@ -13,15 +13,17 @@ SECTIONS
     .text : { *(.entry) *(.text .text.*) }
     .rodata : { *(.rodata .rodata.*) *(.srodata*) }
     .data : { *(.data .data.*) *(.sdata*) }
+    . = ALIGN(4);
+    .end : { LONG(0xffffffff) }
+    __payload_end__ = .;
+    /* Keep zero-initialized storage out of the file. The SDK CRT clears it in
+       the fixed 1 MiB download region; the memory limit still includes BSS. */
     .bss (NOLOAD) : ALIGN(4)
     {
         __bss_start__ = .;
         *(.bss .bss.*) *(.sbss*) *(COMMON)
         __bss_end__ = .;
     }
-    . = ALIGN(4);
-    .end : { LONG(0xffffffff) }
-    __payload_end__ = .;
     ASSERT(. <= 0x02800000, "game download memory exhausted")
     /DISCARD/ : { *(.comment .note* .eh_frame* .llvm_addrsig) }
 }

@@ -1,0 +1,134 @@
+{
+  "firmware": "0100200701202201",
+  "executable_sha256": "04c528ea3b1b2fe4151a2abfc38fe75021a7a681b24394ec42c43353be9e99de",
+  "payload_sha256": "964d498fcccbdec41e782af795b88da85b6ba63e6da934c408df4263556386d0",
+  "scope": "Exact new native payload loaded by firmware under a V600-compatible header; production fumu_merge_actor_archive called with real vendor open/seek/read/write/close/remove services. Controlled pack/allocation/enumeration callbacks; no full GUI save/load or hardware claim.",
+  "cases": [
+    {
+      "order": [
+        1,
+        2,
+        3
+      ],
+      "status": [
+        1,
+        4096,
+        0,
+        0
+      ],
+      "archive_sha256": "a11a891a7dcdf266b2603013ba99ec0d61795008d611aa792c75a2530fdc9d19"
+    },
+    {
+      "order": [
+        1,
+        3,
+        2
+      ],
+      "status": [
+        1,
+        4096,
+        0,
+        0
+      ],
+      "archive_sha256": "a11a891a7dcdf266b2603013ba99ec0d61795008d611aa792c75a2530fdc9d19"
+    },
+    {
+      "order": [
+        2,
+        1,
+        3
+      ],
+      "status": [
+        1,
+        4096,
+        0,
+        0
+      ],
+      "archive_sha256": "a11a891a7dcdf266b2603013ba99ec0d61795008d611aa792c75a2530fdc9d19"
+    },
+    {
+      "order": [
+        2,
+        3,
+        1
+      ],
+      "status": [
+        1,
+        4096,
+        0,
+        0
+      ],
+      "archive_sha256": "a11a891a7dcdf266b2603013ba99ec0d61795008d611aa792c75a2530fdc9d19"
+    },
+    {
+      "order": [
+        3,
+        1,
+        2
+      ],
+      "status": [
+        1,
+        4096,
+        0,
+        0
+      ],
+      "archive_sha256": "a11a891a7dcdf266b2603013ba99ec0d61795008d611aa792c75a2530fdc9d19"
+    },
+    {
+      "order": [
+        3,
+        2,
+        1
+      ],
+      "status": [
+        1,
+        4096,
+        0,
+        0
+      ],
+      "archive_sha256": "a11a891a7dcdf266b2603013ba99ec0d61795008d611aa792c75a2530fdc9d19"
+    },
+    {
+      "order": [
+        2,
+        0,
+        0
+      ],
+      "status": [
+        1,
+        4096,
+        0,
+        0
+      ],
+      "archive_sha256": "d87855436b4c62e2d24d9e8e704964237d5be5f5192478c2efa854d45a34d7d6"
+    },
+    {
+      "order": [
+        3,
+        0,
+        0
+      ],
+      "status": [
+        1,
+        4096,
+        0,
+        0
+      ],
+      "archive_sha256": "42667d764bbebaece75fef6e29783d5ef5c965c7dbd32dd02c3f2262e99c0d42"
+    },
+    {
+      "order": [
+        1,
+        0,
+        3
+      ],
+      "status": [
+        1,
+        4096,
+        0,
+        0
+      ],
+      "archive_sha256": "dcb4b0980c4e504ffa3cc0aa9a9bf1646e54983f2ae06100123073afc98f0f7f"
+    }
+  ]
+}

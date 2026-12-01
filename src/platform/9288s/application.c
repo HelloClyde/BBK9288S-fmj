@@ -3,6 +3,8 @@
 #include "platform/9288s/context.h"
 #include "platform/9288s/display.h"
 #include "platform/9288s/input.h"
+#include "platform/9288s/map_input.h"
+#include "platform/9288s/movement_settings.h"
 
 T_GUI_RelocationTable *firmware;
 T_GUI_WndProc game_proc;
@@ -66,6 +68,9 @@ __attribute__((section(".entry"), used)) long start_landscape(void)
     int height = firmware->GetScrHeight ? firmware->GetScrHeight() : FUMU_LCD_HEIGHT;
     if (!fumu_configure_display(width, height))
         return -1;
+    if (!open_display())
+        return -1;
+    load_movement_settings();
 
     const unsigned int *source = (const unsigned int *)firmware;
     unsigned int *destination = (unsigned int *)&game_gui;
@@ -88,5 +93,7 @@ __attribute__((section(".entry"), used)) long start_landscape(void)
     if (game_window && game_window != BB9288_HWND_INVALID)
         firmware->ShowStatusBarAndDesktop(TRUE, TRUE);
     native_gui_table = firmware;
+    close_map_input();
+    close_display();
     return result;
 }

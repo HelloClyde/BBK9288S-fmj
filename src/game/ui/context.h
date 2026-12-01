@@ -10,6 +10,7 @@ enum
     FUMU_EVENT_KEY = 0x10,
     FUMU_EVENT_KEY_UP = 0x12,
     FUMU_EVENT_TIMER = 0x144,
+    FUMU_EVENT_WALK = 0x148,
     FUMU_EVENT_EXIT = 0x7fe
 };
 enum
@@ -72,5 +73,6 @@ typedef struct
                             const FumuInventoryEntry *, unsigned char initial, unsigned char *first,
                             FumuWord workspace);
     FumuWord (*choose_command)(void *, unsigned char actor, FumuWord workspace);
+    void (*pace_animation)(void *);
 } FumuInteraction;
 #endif

@@ -24,6 +24,8 @@ T_WORD read_paged_message(T_WORD filter, void *message, enum InputMode mode)
 {
     if (previous_input != mode)
     {
+        if (mode != INPUT_MAP)
+            cancel_map_movement();
         dialog_pressed = 0;
         swipe_mode = SWIPE_NONE;
         previous_input = mode;
@@ -159,6 +161,8 @@ T_WORD window_proc(T_GUI_HWND window, T_WORD msg, T_GUI_WPARAM key, T_GUI_LPARAM
         repaint_display(window);
         return 0;
     }
+    if (msg == MSG_TIMER && key == MAP_WALK_TIMER)
+        return map_walk_timer(window, page_input == INPUT_MAP);
     if ((msg == MSG_LBUTTONDOWN || msg == MSG_LBUTTONUP || msg == MSG_LBUTTONDBLCLK ||
          msg == MSG_MOUSEMOVE) &&
         menu_owns_touch(msg, data))
@@ -180,7 +184,7 @@ T_WORD window_proc(T_GUI_HWND window, T_WORD msg, T_GUI_WPARAM key, T_GUI_LPARAM
         dialog_pressed = 0;
         swipe_mode = SWIPE_NONE;
         cancel_menu_press();
-        cancel_map_touch();
+        cancel_map_movement();
     }
     if (msg == MSG_KEYDOWN || msg == MSG_KEYUP)
     {
@@ -218,6 +222,10 @@ T_WORD window_proc(T_GUI_HWND window, T_WORD msg, T_GUI_WPARAM key, T_GUI_LPARAM
             break;
         }
     }
+    if (map_key(msg, key, page_input == INPUT_MAP))
+        return 0;
+    if (msg == MSG_KEYDOWN)
+        remember_title_key(key);
     return game_proc(window, msg, key, data);
 }
 
@@ -230,5 +238,27 @@ T_WORD get_game_message(T_GUI_pMsg msg, T_GUI_HWND window)
         hide_description();
     }
     present();
-    return firmware->GetMessage(msg, window ? window : game_window);
+    for (;;)
+    {
+#ifndef FUMU_TARGET_V600
+        /* Let the firmware's input task sample short presses between frames. */
+        if (tpDL_ROS33Table && tpDL_ROS33Table->ros33_rot_rdq)
+            bb9288_task_yield();
+#endif
+        /* Pirate Ship and the original reader pass zero for the thread queue. */
+        T_WORD result = firmware->GetMessage(msg, window);
+        if (!result)
+            return result;
+        if (msg->message == MSG_PAINT)
+        {
+            /* Timed text redraws after every game event. Feeding our own paint
+             * back into that loop continuously invalidates the window and can
+             * starve the timer and input queue. Finish platform paint here. */
+            firmware->TranslateMessage(msg);
+            firmware->DispatchMessage(msg);
+            continue;
+        }
+        if (msg->message != MSG_IDLE)
+            return result;
+    }
 }

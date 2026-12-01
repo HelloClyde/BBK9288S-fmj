@@ -2,6 +2,36 @@
 #include "game/runtime/util.h"
 #include "game/save/archive_internal.h"
 
+static int position_actor_record(const FumuFileOps *fs, FumuArchiveWorkspace *ws, FumuWord offset)
+{
+    FumuWord position = fs->seek(fs->context, ws->work, offset, 0);
+    /* The firmware returns the actual position and clamps seeks past EOF.
+     * Extend that gap before writing the packed actor, which stays in scratch.
+     * path is rebuilt before its next use; keep the enumeration pattern intact. */
+    if (position < offset)
+    {
+        fumu_fill_bytes(ws->path, 0, sizeof(ws->path));
+        while (position < offset)
+        {
+            FumuWord bytes = offset - position;
+            if (bytes > sizeof(ws->path))
+                bytes = sizeof(ws->path);
+            if (fs->write(fs->context, ws->path, bytes, ws->work) != bytes)
+                return 0;
+            position += bytes;
+        }
+    }
+    return 1;
+}
+
+static int abort_actor_archive(const FumuFileOps *fs, FumuArchiveWorkspace *ws)
+{
+    fs->close(fs->context, ws->work);
+    if (ws->has_previous)
+        fs->close(fs->context, ws->previous);
+    return 0;
+}
+
 void fumu_private_archive_observe(const FumuArchiveOps *ops, FumuArchivePhase phase,
                                   unsigned int index, FumuWord detail)
 {
@@ -57,7 +87,8 @@ int fumu_merge_actor_archive(const FumuArchiveOps *ops, const FumuArchivePaths *
             continue;
         ws->visited[identity - 1] = 1;
         ops->pack(context, (unsigned char)slot, (FumuSavedActor *)scratch);
-        fs->seek(context, ws->work, (identity - 1u) * sizeof(FumuSavedActor), 0);
+        if (!position_actor_record(fs, ws, (identity - 1u) * sizeof(FumuSavedActor)))
+            return abort_actor_archive(fs, ws);
         fs->write(context, scratch, sizeof(FumuSavedActor), ws->work);
     }
     fumu_fill_bytes(ws->pattern, 0, 250);
@@ -80,7 +111,11 @@ int fumu_merge_actor_archive(const FumuArchiveOps *ops, const FumuArchivePaths *
         {
             /* The original does not bound the byte identity to the 25 flags. */
             ws->visited[index] = 1;
-            fs->seek(context, ws->work, (FumuWord)index * sizeof(FumuSavedActor), 0);
+            if (!position_actor_record(fs, ws, (FumuWord)index * sizeof(FumuSavedActor)))
+            {
+                fs->find_close(context, &ws->found);
+                return abort_actor_archive(fs, ws);
+            }
             error = fs->write(context, scratch, sizeof(FumuSavedActor), ws->work) == 0xffffffffu;
         }
         fumu_private_archive_observe(ops, ARCHIVE_NEXT_TEMPORARY, 0, 0);
@@ -104,7 +139,8 @@ int fumu_merge_actor_archive(const FumuArchiveOps *ops, const FumuArchivePaths *
             FumuWord offset = index * sizeof(FumuSavedActor);
             fs->seek(context, ws->previous, offset, 0);
             fs->read(context, scratch, sizeof(FumuSavedActor), ws->previous);
-            fs->seek(context, ws->work, offset, 0);
+            if (!position_actor_record(fs, ws, offset))
+                return abort_actor_archive(fs, ws);
             fs->write(context, scratch, sizeof(FumuSavedActor), ws->work);
         }
     fumu_fill_bytes(ws->path, 0, 250);

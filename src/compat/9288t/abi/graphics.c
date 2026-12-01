@@ -28,6 +28,14 @@
 #include "game/world/npc.h"
 #include "game/world/scene.h"
 #include "generated/9288t/functions.h"
+#ifdef FUMU_TARGET_9288S
+#include "platform/9288s/display.h"
+static void pace_animation(void *context)
+{
+    (void)context;
+    pace_animation_frame();
+}
+#endif
 
 typedef struct
 {
@@ -210,8 +218,8 @@ static unsigned char restore_party_actor(void *opaque, unsigned char identity, F
     c->sp = stack;
     return restored;
 }
-static FumuWord capture_description(void *opaque, const FumuGraphicsRect *box, unsigned char first,
-                                    FumuWord text, FumuWord workspace)
+static FumuWord describe_interaction(void *opaque, const FumuGraphicsRect *box, unsigned char first,
+                                     FumuWord text, FumuWord workspace)
 {
     GraphicsBridge *bridge = opaque;
     FumuContext *c = bridge->cpu;
@@ -672,7 +680,7 @@ static void recover_interaction(FumuContext *c, FumuWord entry, GraphicsBridge *
                           .workspace = FUMU_ADDRESS(c->sp),
                           .choose_list = choose_touch_list,
                           .restore_party = restore_party_actor,
-                          .describe = capture_description,
+                          .describe = describe_interaction,
                           .choose_ability = choose_ability,
                           .choose_target = choose_battle_target,
                           .choose_save_slot = choose_save_slot,
@@ -680,6 +688,10 @@ static void recover_interaction(FumuContext *c, FumuWord entry, GraphicsBridge *
                           .save_snapshot = save_snapshot,
                           .choose_item = choose_item,
                           .choose_command = choose_command};
+#ifdef FUMU_TARGET_9288S
+    if (entry == 0x0270c3a6)
+        ui.pace_animation = pace_animation;
+#endif
     if (partial_message)
     {
         static const unsigned char horizontal[15] = {112, 96, 96, 80, 80, 64, 64, 48,

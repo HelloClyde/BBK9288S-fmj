@@ -1,0 +1,241 @@
+{
+  "date": "2026-11-30",
+  "executable_sha256": "de988242b81e4ce5f7fad5db489a61eb80240162e55c88ea25cb55d2e939701b",
+  "executable_bytes": 324948,
+  "package_sha256": "1d739a2f7aca18b342a999ffcc36147dfaa3e454bbf13867490b976d376d977c",
+  "resource_sha256": "861e9db104ded6dae51db020a08b0595d62ed2404e9916904562028f72b32931",
+  "firmware": "0100200608021118",
+  "firmware_sha256": "767d4ac9f9c80a6c007014bbdfa6969bb3e12274b6a893da409982490265df9b",
+  "header_modified": false,
+  "code_injected": false,
+  "game_state_modified": false,
+  "startup_memory": {
+    "old_executable_bytes": 514520,
+    "new_executable_bytes": 324948,
+    "old_bss_bytes": 190320,
+    "new_bss_bytes": 2380,
+    "display_bytes_at_160x240": 20480,
+    "compatibility_stack_bytes": 65536,
+    "lazy_description_bytes": 12480,
+    "lazy_map_workspace_bytes": 49152
+  },
+  "native_s_gui": {
+    "profile_events": [
+      {
+        "name": "DL_AppMain",
+        "seconds": 9.798417199999676
+      },
+      {
+        "name": "App_Main",
+        "seconds": 9.799557599995751
+      },
+      {
+        "name": "fumu_initialize_game_resources",
+        "seconds": 9.811745700004394
+      },
+      {
+        "name": "fumu_initialize_game_resources_return",
+        "seconds": 9.977878699995927
+      },
+      {
+        "name": "fumu_play_opening_splash",
+        "seconds": 9.980479999998352
+      },
+      {
+        "name": "fumu_play_opening_splash_return",
+        "seconds": 14.874341500006267
+      },
+      {
+        "name": "select_title_menu",
+        "seconds": 14.87579679999908
+      }
+    ],
+    "phase_seconds": {
+      "resources_initialize": 0.16613299999153242,
+      "opening": 4.893861500007915,
+      "program_entry_to_title": 5.077379599999404
+    },
+    "phase_timing_scope": "emulator; starts after EXE load; no hardware timing claim",
+    "opening_timeline_records": 82,
+    "opening_timeline_ticks": 200,
+    "unique_animation_samples": 3,
+    "dialog_exit_script_position": 1261,
+    "camera_bytes": {
+      "before": [
+        12,
+        254,
+        24,
+        15
+      ],
+      "walked": [
+        11,
+        254,
+        24,
+        15
+      ],
+      "touch": [
+        10,
+        254,
+        24,
+        15
+      ]
+    },
+    "visible_lcd_matches_submitted_frame": {
+      "menu": true,
+      "walked": true,
+      "touch": true
+    },
+    "error": 0,
+    "fault": 0,
+    "cleanup": {
+      "exit": {
+        "display_pointers_cleared": true,
+        "compatibility_stack_released": true
+      },
+      "reexit": {
+        "display_pointers_cleared": true,
+        "compatibility_stack_released": true
+      }
+    },
+    "captures": {
+      "startup-final-animation-1": "2a18cd525cb31c94e6c4ba05850a433f22b7c98f7de67dd30687c7dec5e6e719",
+      "startup-final-animation-2": "01e52f2d5e733338ba59b88718d2e1b6a607ae088b73bd262be15679cf18633a",
+      "startup-final-animation-3": "378d7be01ea197c57b89b459136d7d1acda1f96d282f39389edf40ce95686776",
+      "startup-final-animation-4": "378d7be01ea197c57b89b459136d7d1acda1f96d282f39389edf40ce95686776",
+      "startup-final-title": "99934ff80d9173ff7266205efa97e109b8282323054cafdbdf0fd07ea40b6418",
+      "startup-final-last-dialog": "e489c12ed78a8fdeecd028c0363ebd6585ba23b1c179097039e45910958d37da",
+      "startup-final-menu": "1c89abd3dd0b16b86ba004c47506ba4caa522093a0e0388079136f9e6db3c6f1",
+      "startup-final-walked": "e147682acacc6cd5317f7f440ba5585aebbdff3878710534692eedddd056f99d",
+      "startup-final-touch": "ae394ded12e0992d2f16df53e21041bc67a45bd6321d9eab4f87ec31e6d329f8",
+      "startup-final-exited": "24ce372883538b9f52dfd9099ceb4fb86b57489c8fdaae3e9c8866376db23a0c",
+      "startup-final-reopened": "99934ff80d9173ff7266205efa97e109b8282323054cafdbdf0fd07ea40b6418",
+      "startup-final-reexited": "4d1c7dd202b727953bec875d42dad3cea0dc2bcfb32714c66819ad4f927aeb61"
+    }
+  },
+  "host_regression": {
+    "passed": 118,
+    "seconds": 177.682
+  },
+  "native_component": {
+    "executable_sha256": "de988242b81e4ce5f7fad5db489a61eb80240162e55c88ea25cb55d2e939701b",
+    "raw_sha256": "c4703eeee1b57bf10023a47a6f1ec87f9d9fab5a4b6948df81ea6301b52765ab",
+    "resource_sha256": "861e9db104ded6dae51db020a08b0595d62ed2404e9916904562028f72b32931",
+    "payload_bytes": 324164,
+    "bss_bytes": 2380,
+    "bss_stored_in_file": false,
+    "dynamic_memory_checks": {
+      "display_allocation_failure": true,
+      "display_reopen_reuses_allocation": true,
+      "description_lazy_failure": true,
+      "map_workspace_lazy_failure_and_release": true,
+      "heap_guards_intact": true,
+      "root_failure_releases_stack": true,
+      "stack_allocation_failure": true
+    },
+    "display_geometry_checks": [
+      {
+        "width": 240,
+        "height": 160,
+        "pitch": 60,
+        "rotated": false,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 320,
+        "height": 240,
+        "pitch": 80,
+        "rotated": false,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 160,
+        "height": 240,
+        "pitch": 40,
+        "rotated": true,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 244,
+        "height": 164,
+        "pitch": 61,
+        "rotated": false,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 166,
+        "height": 244,
+        "pitch": 42,
+        "rotated": true,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      }
+    ],
+    "qemu_sha256": "b6fba0350f667b15147bdd2f7a5c7f17c3b22213abc15f45658d3744c6a8071c",
+    "checks": [
+      "D300 type/magic/payload",
+      "SDK CRT entry at 0x02700000",
+      "entire BSS reset",
+      "SDK and recovered service table initialization",
+      "BSS excluded from file; CRT clears poisoned storage outside loaded payload",
+      "native CreateMainWindow ABI and 240x160 geometry",
+      "callback binding",
+      "failed-create return path",
+      "R15 and stack preserved",
+      "original EXE path unchanged; no LIB embedded in EXE",
+      "actual resource initializer opens system/data/game LIB path",
+      "firmware screen-size query before window creation",
+      "full native frame, font pitch and touch at five screen geometries",
+      "packed rotation and unaligned centering fallback",
+      "coalesced invalidation; one blit inside paint; clean frames do not redraw",
+      "visible LCD submission and restoration of both firmware paint modes",
+      "untimed animation submits each dirty frame before waiting for its timer event",
+      "display allocation failure, bounded heap buffers and cleanup on failed window creation",
+      "single title key/tap reused without another OS message",
+      "firmware input yield, internal paint dispatch, idle filtering and original thread-queue selection",
+      "9288S direction/keypad mapping",
+      "native dialog down/up confirmation",
+      "three same-position dialog taps with delivered events",
+      "outside-origin and drag cancellation",
+      "no unknown-call fault"
+    ],
+    "gui_rendering": "not tested",
+    "hardware": "not tested"
+  },
+  "build": {
+    "recovered_sha256": "de988242b81e4ce5f7fad5db489a61eb80240162e55c88ea25cb55d2e939701b",
+    "code_bytes": 324164,
+    "memory_limit_bytes": 1048576,
+    "resource_bytes": 701577,
+    "resource_storage": "external",
+    "resource_sha256": "861e9db104ded6dae51db020a08b0595d62ed2404e9916904562028f72b32931",
+    "initialized_data_bytes": 8060,
+    "original_text_bytes": 90960,
+    "original_text_embedded": false,
+    "original_code_range_zeroed": true,
+    "resource_library_identical": true
+  },
+  "v600_build": {
+    "sha256": "dc8fd10950a482f7825c6f7af74e41927df6938bba79aef1f1fc4fa0912f297a",
+    "bytes": 1028654,
+    "category": "游戏",
+    "magic": "0xD500",
+    "scope": "build and original resource audit; no new full-firmware test"
+  },
+  "handwritten_files_formatted": 167,
+  "hardware_verified": false,
+  "full_game_verified": false
+}

@@ -1,0 +1,250 @@
+{
+  "firmware": "0100200608021118",
+  "firmware_sha256": "767d4ac9f9c80a6c007014bbdfa6969bb3e12274b6a893da409982490265df9b",
+  "pirate_exe_sha256": "72436ffb1a7ac3acfbd451ec8935ed5a66ce015dd1974f0f887ded79b3b44e8f",
+  "executable_sha256": "d6b0875743724af6c3ca1d371624c7d0e18f68c7c10c0eba401496c9f8e2a8c7",
+  "executable_bytes": 514344,
+  "header_modified": false,
+  "code_injected": false,
+  "title_touch_down_before_release": "save slot menu visible before pointer release",
+  "physical_key_ms": 180,
+  "key_selection_and_confirm": "save slot menu reached with one direction press and one enter press",
+  "error": 0,
+  "fault": 0,
+  "display": [
+    160,
+    240,
+    40,
+    1,
+    0,
+    0
+  ],
+  "new_game_dialog": {
+    "script_positions": [
+      945,
+      974,
+      1003
+    ],
+    "error": 0,
+    "fault": 0,
+    "actor_identity": 1
+  },
+  "host_regression": {
+    "passed": 117,
+    "seconds": 256.745
+  },
+  "native_component": {
+    "executable_sha256": "d6b0875743724af6c3ca1d371624c7d0e18f68c7c10c0eba401496c9f8e2a8c7",
+    "raw_sha256": "145faece86b04b1a95ee20940d0993ae97dfa9d443063a6946514cf144546465",
+    "resource_sha256": "861e9db104ded6dae51db020a08b0595d62ed2404e9916904562028f72b32931",
+    "display_geometry_checks": [
+      {
+        "width": 240,
+        "height": 160,
+        "pitch": 60,
+        "rotated": false,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 320,
+        "height": 240,
+        "pitch": 80,
+        "rotated": false,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 160,
+        "height": 240,
+        "pitch": 40,
+        "rotated": true,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 244,
+        "height": 164,
+        "pitch": 61,
+        "rotated": false,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 166,
+        "height": 244,
+        "pitch": 42,
+        "rotated": true,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      }
+    ],
+    "qemu_sha256": "b6fba0350f667b15147bdd2f7a5c7f17c3b22213abc15f45658d3744c6a8071c",
+    "checks": [
+      "D300 type/magic/payload",
+      "SDK CRT entry at 0x02700000",
+      "entire BSS reset",
+      "SDK and recovered service table initialization",
+      "native CreateMainWindow ABI and 240x160 geometry",
+      "callback binding",
+      "failed-create return path",
+      "R15 and stack preserved",
+      "original EXE path unchanged; no LIB embedded in EXE",
+      "actual resource initializer opens system/data/game LIB path",
+      "firmware screen-size query before window creation",
+      "full native frame, font pitch and touch at five screen geometries",
+      "packed rotation and unaligned centering fallback",
+      "coalesced invalidation; one blit inside paint; clean frames do not redraw",
+      "single title key/tap reused without another OS message",
+      "firmware input yield, idle filtering and original thread-queue selection",
+      "9288S direction/keypad mapping",
+      "native dialog down/up confirmation",
+      "three same-position dialog taps with delivered events",
+      "outside-origin and drag cancellation",
+      "no unknown-call fault"
+    ],
+    "gui_rendering": "not tested",
+    "hardware": "not tested"
+  },
+  "save_seek_api_regression": {
+    "firmware": "0100200608021118",
+    "table": "0x20002ac",
+    "cases": [
+      {
+        "order": [
+          1,
+          2,
+          3
+        ],
+        "trace": [
+          {
+            "identity": 1,
+            "seek": 0,
+            "position": 0,
+            "wrote": 163
+          },
+          {
+            "identity": 2,
+            "seek": 163,
+            "position": 163,
+            "wrote": 163
+          },
+          {
+            "identity": 3,
+            "seek": 326,
+            "position": 326,
+            "wrote": 163
+          }
+        ],
+        "size": 489,
+        "read": 489,
+        "records": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "order": [
+          1,
+          3,
+          2
+        ],
+        "trace": [
+          {
+            "identity": 1,
+            "seek": 0,
+            "position": 0,
+            "wrote": 163
+          },
+          {
+            "identity": 3,
+            "seek": 163,
+            "position": 163,
+            "wrote": 163
+          },
+          {
+            "identity": 2,
+            "seek": 163,
+            "position": 163,
+            "wrote": 163
+          }
+        ],
+        "size": 326,
+        "read": 326,
+        "records": [
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "order": [
+          3,
+          1,
+          2
+        ],
+        "trace": [
+          {
+            "identity": 3,
+            "seek": 0,
+            "position": 0,
+            "wrote": 163
+          },
+          {
+            "identity": 1,
+            "seek": 0,
+            "position": 0,
+            "wrote": 163
+          },
+          {
+            "identity": 2,
+            "seek": 163,
+            "position": 163,
+            "wrote": 163
+          }
+        ],
+        "size": 326,
+        "read": 326,
+        "records": [
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "order": [
+          2
+        ],
+        "trace": [
+          {
+            "identity": 2,
+            "seek": 0,
+            "position": 0,
+            "wrote": 163
+          }
+        ],
+        "size": 163,
+        "read": 163,
+        "records": [
+          2,
+          0,
+          0
+        ]
+      }
+    ],
+    "remove": 0
+  },
+  "package_sha256": "08d7f04dc33ea6cc4e9a681625d37dbee7494e1deea4ace22458f8924d39376c",
+  "hardware": "not tested; user device response remains to be confirmed"
+}

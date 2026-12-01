@@ -4,13 +4,18 @@
 #include "platform/9288s/display.h"
 #include "platform/9288s/input.h"
 #include "platform/9288s/map_input.h"
+#include "platform/9288s/memory.h"
 #include "platform/9288s/menu_input.h"
 
 typedef FumuWord (*Service)(FumuWord, FumuWord, FumuWord, FumuWord, FumuWord, FumuWord, FumuWord,
                             FumuWord, FumuWord, FumuWord, FumuWord, FumuWord, FumuWord, FumuWord,
                             FumuWord, FumuWord);
 static FumuContext *active;
-static FumuWord virtual_stack[16384];
+enum
+{
+    GAME_STACK_BYTES = 65536
+};
+static FumuWord *virtual_stack;
 #ifdef FUMU_TRACE_SERVICES
 volatile FumuWord fumu_file_trace[4];
 volatile unsigned char fumu_file_path[256];
@@ -22,12 +27,16 @@ volatile unsigned char fumu_file_path[256];
 static FumuWord enter(FumuWord pc, FumuWord a, FumuWord b, FumuWord d, FumuWord e, FumuWord f,
                       FumuWord g, FumuWord h)
 {
+    if (!virtual_stack)
+        virtual_stack = platform_allocate(GAME_STACK_BYTES);
+    if (!virtual_stack)
+        return 0xffffffffu;
     FumuContext local = {0};
     FumuContext *previous = active;
     if (previous)
         local = *previous;
     else
-        local.sp = (FumuWord)(virtual_stack + sizeof(virtual_stack) / sizeof(*virtual_stack));
+        local.sp = (FumuWord)(virtual_stack + GAME_STACK_BYTES / sizeof(*virtual_stack));
     local.r[6] = a;
     local.r[7] = b;
     local.r[8] = d;
@@ -216,6 +225,11 @@ long start_restored(void)
     /* Read the six firmware relocation tables and perform original C runtime
      * initialization, then let the landscape adapter install its GUI services. */
     enter(0x02700014, 0, 0, 0, 0, 0, 0, 0);
+    if (!virtual_stack)
+        return -1;
     enter(0x0270005e, 0, 0, 0, 0, 0, 0, 0);
-    return start_landscape();
+    long result = start_landscape();
+    platform_release(virtual_stack);
+    virtual_stack = 0;
+    return result;
 }

@@ -1,6 +1,14 @@
 #include "game/app/game.h"
 #include "compat/9288t/runtime.h"
 #include "generated/9288t/functions.h"
+#ifndef FUMU_HOST_TEST
+#include "platform/9288s/map_input.h"
+static FumuWord walking_speed(void *context, FumuWord value)
+{
+    (void)context;
+    return set_map_walk_speed(value);
+}
+#endif
 
 static FumuWord invoke_game(void *opaque, FumuGameOperation operation, const FumuWord arguments[4],
                             FumuWord workspace)
@@ -121,7 +129,11 @@ void fumu_recovered_game(FumuContext *c, FumuWord entry)
     FumuWord argument = c->r[6];
     if (save >= 0)
         fumu_pushn(c, (unsigned int)save);
-    FumuGameHost host = {c->r[15], stack - frame, c, invoke_game};
+    FumuGameHost host = {
+        .base = c->r[15], .workspace = stack - frame, .context = c, .invoke = invoke_game};
+#ifndef FUMU_HOST_TEST
+    host.walking_speed = walking_speed;
+#endif
     c->sp = host.workspace - 2048;
     switch (entry)
     {

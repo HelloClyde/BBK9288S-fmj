@@ -1,5 +1,6 @@
 #include "platform/9288s/menu_input.h"
 #include "compat/9288t/native_api.h"
+#include "game/ui/context.h"
 #include "platform/9288s/context.h"
 #include "platform/9288s/coordinates.h"
 #include "platform/9288s/display.h"
@@ -24,6 +25,7 @@ static struct
 {
     int layout, left, right, top, rows, row_height, first;
     int pressed, choice, x, y, enabled, owns_press;
+    int title_key, title_key_ready;
 } menu_touch;
 
 T_WORD start_touch_battle(T_WORD encounter)
@@ -47,11 +49,13 @@ static void begin_menu_touch(int layout, int left, int right, int top, int rows,
     menu_touch.pressed = -1;
     menu_touch.choice = -1;
     menu_touch.owns_press = 0;
+    menu_touch.title_key_ready = 0;
 }
 
 static T_WORD menu_result(T_WORD original, int count)
 {
     menu_touch.layout = MENU_INACTIVE;
+    menu_touch.title_key_ready = 0;
     if ((unsigned int)original < (unsigned int)count &&
         (unsigned int)menu_touch.choice < (unsigned int)count)
         return menu_touch.choice;
@@ -217,6 +221,16 @@ int menu_owns_touch(T_WORD msg, T_GUI_LPARAM point)
 
 T_WORD get_touch_menu_message(T_WORD filter, void *message)
 {
+    /* The legacy title consumes a key to stop its animation, then reads again
+     * before applying it. Reuse that first press instead of waiting for repeat. */
+    if (menu_touch.layout == MENU_TITLE && menu_touch.title_key_ready)
+    {
+        FumuGameEvent *event = message;
+        event->message = FUMU_EVENT_KEY;
+        event->key = (short)menu_touch.title_key;
+        menu_touch.title_key_ready = 0;
+        return 0;
+    }
     if (menu_touch.layout == MENU_INACTIVE)
         return read_paged_message(filter, message, INPUT_NORMAL);
     if (menu_touch.layout == MENU_LIST)
@@ -246,6 +260,15 @@ T_WORD touch_menu_message(T_GUI_HWND window, T_WORD msg, T_GUI_WPARAM flags, T_G
     int row = menu_hit(x, y);
     if (msg != MSG_LBUTTONUP)
     {
+        /* Like Pirate Ship, the fixed title menu acts on the initial press.
+         * Lists retain release/drag handling because they can scroll. */
+        if (menu_touch.layout == MENU_TITLE && row >= 0)
+        {
+            menu_touch.pressed = -1;
+            menu_touch.choice = row;
+            remember_title_key(SCANCODE_ENTER);
+            return game_proc(window, MSG_KEYDOWN, SCANCODE_ENTER, 0);
+        }
         menu_touch.pressed = row;
         menu_touch.x = x;
         menu_touch.y = y;
@@ -256,10 +279,21 @@ T_WORD touch_menu_message(T_GUI_HWND window, T_WORD msg, T_GUI_WPARAM flags, T_G
     if (row < 0 || row != pressed || moved)
         return result;
     menu_touch.choice = row;
+    remember_title_key(SCANCODE_ENTER);
     return game_proc(window, MSG_KEYDOWN, SCANCODE_ENTER, 0);
 }
 
 void cancel_menu_press(void)
 {
     menu_touch.pressed = -1;
+    menu_touch.title_key_ready = 0;
+}
+
+void remember_title_key(T_GUI_WPARAM key)
+{
+    if (menu_touch.layout == MENU_TITLE)
+    {
+        menu_touch.title_key = key;
+        menu_touch.title_key_ready = 1;
+    }
 }

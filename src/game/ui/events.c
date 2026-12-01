@@ -107,9 +107,11 @@ FumuWord fumu_game_window_message(FumuInteraction *ui, FumuWord window, FumuWord
         state->window = window;
         state->dc = SERVICE(ui, ACQUIRE_DC, window);
         break;
+    case FUMU_EVENT_WALK:
+        state->key = (unsigned short)wparam;
+        return 0;
     case 0x10:
         state->key = (unsigned short)wparam;
-        state->message = 0x10;
         break;
     case 0x12:
         state->key = (unsigned short)wparam;

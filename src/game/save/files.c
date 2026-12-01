@@ -21,15 +21,19 @@ void fumu_initialize_game_resources(FumuWord base, const FumuFileOps *fs,
     fs->close(fs->context, file);
     file = fs->open(fs->context, resource_path, mode);
     FumuWord size = fumu_file_length(fs, file);
-    unsigned short blocks = (unsigned short)(size >> 10),
-                   remainder = (unsigned short)(size - ((FumuWord)blocks << 10));
+    /* The external 9288S LIB is read through the native filesystem. Larger
+     * transfers avoid hundreds of SDK calls; retain the original EXE path. */
+    unsigned int block_shift = ops->resource_path ? 15 : 10;
+    FumuWord block_size = 1u << block_shift;
+    unsigned short blocks = (unsigned short)(size >> block_shift),
+                   remainder = (unsigned short)(size - ((FumuWord)blocks << block_shift));
     fumu_store32(base + 0x027167c0, ops->allocate(ops->context, size + 1024));
     fs->seek(fs->context, file, ws->library_offset, 0);
     for (unsigned int block = 0; block < blocks; ++block)
-        fs->read(fs->context, FUMU_ADDRESS(fumu_load32(base + 0x027167c0) + 1024u * block), 1024,
-                 file);
-    fs->read(fs->context, FUMU_ADDRESS(fumu_load32(base + 0x027167c0) + 1024u * blocks), remainder,
-             file);
+        fs->read(fs->context, FUMU_ADDRESS(fumu_load32(base + 0x027167c0) + block_size * block),
+                 block_size, file);
+    fs->read(fs->context, FUMU_ADDRESS(fumu_load32(base + 0x027167c0) + block_size * blocks),
+             remainder, file);
     fs->close(fs->context, file);
     fumu_store8(base + 0x027164fc, (unsigned char)fumu_optional_probe());
     fumu_optional_byte_option(0);

@@ -2,10 +2,12 @@
 #include "compat/9288t/native_api.h"
 #include "platform/9288s/context.h"
 #include "platform/9288s/coordinates.h"
+#include "platform/9288s/memory.h"
 
 enum
 {
-    GAME_PITCH = WIDTH / 4
+    GAME_PITCH = WIDTH / 4,
+    GAME_BYTES = GAME_PITCH * HEIGHT
 };
 enum
 {
@@ -18,11 +20,10 @@ enum
 };
 
 static T_GUI_HDC screen_dc;
-static unsigned char canvas[GAME_PITCH * HEIGHT];
-static unsigned char glyphs[FUMU_MAX_LCD_BYTES];
-static unsigned char lcd_frame[FUMU_MAX_LCD_BYTES];
+static unsigned char *canvas, *glyphs, *lcd_frame;
 static int dirty;
 static int frame_ready;
+static int paint_pending;
 static int defer_paint;
 static int pen_x, pen_y;
 static struct
@@ -31,8 +32,25 @@ static struct
     int left, top, width, height;
     int offset, max_offset;
     T_BYTE text[256];
-    unsigned char raster[GAME_PITCH * DESCRIPTION_HEIGHT];
+    unsigned char *raster;
 } description;
+
+int open_display(void)
+{
+    if (canvas)
+        return 1;
+    unsigned int frame_bytes = fumu_display.pitch * fumu_display.height;
+    canvas = platform_allocate(GAME_BYTES + frame_bytes + fumu_display.pitch * 32);
+    if (!canvas)
+        return 0;
+    lcd_frame = canvas + GAME_BYTES;
+    glyphs = lcd_frame + frame_bytes;
+    for (unsigned int i = 0; i < GAME_BYTES; ++i)
+        canvas[i] = 0;
+    frame_ready = paint_pending = 0;
+    dirty = 1;
+    return 1;
+}
 
 static unsigned int pixel(const unsigned char *row, int x)
 {
@@ -53,8 +71,46 @@ static void compose_lcd_frame(void)
 
     int pitch = fumu_display.pitch;
     int bytes = pitch * fumu_display.height;
-    for (int i = 0; i < bytes; ++i)
-        lcd_frame[i] = 0xff;
+    if (bytes != GAME_BYTES)
+        for (int i = 0; i < bytes; ++i)
+            lcd_frame[i] = 0xff;
+    if (!(fumu_display.left & 3))
+    {
+        int left = fumu_display.left / 4;
+        if (!fumu_display.rotated)
+        {
+            for (int y = 0; y < HEIGHT; ++y)
+                for (int x = 0; x < GAME_PITCH; ++x)
+                    lcd_frame[(fumu_display.top + y) * pitch + left + x] =
+                        canvas[y * GAME_PITCH + x];
+        }
+        else
+        {
+            /* Transpose packed 4x4 blocks: four source bytes, four output bytes.
+             * This avoids 38,400 per-pixel read/modify/write operations. */
+            for (int y = 0; y < HEIGHT; y += 4)
+                for (int x = 0; x < GAME_PITCH; ++x)
+                {
+                    unsigned int a = canvas[y * GAME_PITCH + x];
+                    unsigned int b = canvas[(y + 1) * GAME_PITCH + x];
+                    unsigned int c = canvas[(y + 2) * GAME_PITCH + x];
+                    unsigned int d = canvas[(y + 3) * GAME_PITCH + x];
+                    unsigned char *out =
+                        lcd_frame + (fumu_display.top + WIDTH - 1 - 4 * x) * pitch + left + y / 4;
+                    for (int column = 0; column < 4; ++column)
+                    {
+                        out[-column * pitch] = (unsigned char)((a & 0xc0) | ((b >> 2) & 0x30) |
+                                                               ((c >> 4) & 0x0c) | ((d >> 6) & 3));
+                        a <<= 2;
+                        b <<= 2;
+                        c <<= 2;
+                        d <<= 2;
+                    }
+                }
+        }
+        frame_ready = 1;
+        return;
+    }
     for (int y = 0; y < HEIGHT; ++y)
     {
         const unsigned char *source = canvas + y * GAME_PITCH;
@@ -72,14 +128,17 @@ void present(void)
 {
     if (!screen_dc || !dirty)
         return;
-    compose_lcd_frame();
 #ifdef FUMU_TARGET_V600
+    compose_lcd_frame();
     volatile unsigned char *lcd = (volatile unsigned char *)0x003c0000u;
     for (int i = 0; i < fumu_display.pitch * fumu_display.height; ++i)
         lcd[i] = lcd_frame[i];
 #else
-    firmware->SysBltFrame(screen_dc, lcd_frame);
-    firmware->InvalidateRect(game_window, 0, FALSE);
+    if (!paint_pending)
+    {
+        paint_pending = 1;
+        firmware->InvalidateRect(game_window, 0, FALSE);
+    }
 #endif
 }
 
@@ -145,7 +204,7 @@ static void draw_complete_frame(T_GUI_HDC dc, const unsigned char *frame)
     (void)dc;
     if (defer_paint)
         return;
-    for (unsigned int i = 0; i < sizeof(canvas); ++i)
+    for (unsigned int i = 0; i < GAME_BYTES; ++i)
         canvas[i] = frame[i];
     dirty = 1;
     present();
@@ -345,8 +404,12 @@ void scroll_description(int offset)
 {
     if (!description.cached)
     {
+        if (!description.raster)
+            description.raster = platform_allocate(GAME_PITCH * DESCRIPTION_HEIGHT);
+        if (!description.raster)
+            return;
         /* Use the native line wrapping once, then scroll the cached text pixels. */
-        for (unsigned int i = 0; i < sizeof(description.raster); ++i)
+        for (unsigned int i = 0; i < GAME_PITCH * DESCRIPTION_HEIGHT; ++i)
             description.raster[i] = 0xff;
         description.rasterizing = 1;
         int last = native_draw_description(0, 0, description.width - 1, DESCRIPTION_HEIGHT - 1, 0,
@@ -426,15 +489,24 @@ void hide_description(void)
 
 void close_display(void)
 {
+    paint_pending = 0;
+    frame_ready = 0;
     if (screen_dc)
     {
         firmware->ReleaseDC(screen_dc);
         screen_dc = 0;
     }
+    platform_release(description.raster);
+    description.raster = 0;
+    description.visible = description.cached = description.rasterizing = 0;
+    platform_release(canvas);
+    canvas = glyphs = lcd_frame = 0;
 }
 
 void repaint_display(T_GUI_HWND window)
 {
+    if (!canvas)
+        return;
     T_GUI_HDC paint = firmware->BeginPaint(window);
 #ifdef FUMU_TARGET_V600
     firmware->EndPaint(window, paint);
@@ -443,9 +515,23 @@ void repaint_display(T_GUI_HWND window)
 #else
     if (dirty || !frame_ready)
         compose_lcd_frame();
+    /* Sprite drawing can leave MiniGUI in backing-store-only mode. A complete
+     * frame must update the visible LCD as well, including after dialog exit. */
+    T_BOOL instant = firmware->CheckInstantPaint ? firmware->CheckInstantPaint() : TRUE;
+    if (firmware->SetInstantPaint)
+        firmware->SetInstantPaint(TRUE);
     firmware->SysBltFrame(paint, lcd_frame);
+    if (firmware->SetInstantPaint)
+        firmware->SetInstantPaint(instant);
     firmware->EndPaint(window, paint);
+    paint_pending = 0;
 #endif
+}
+
+void pace_animation_frame(void)
+{
+    if (dirty || !frame_ready)
+        repaint_display(game_window);
 }
 
 void install_display_hooks(T_GUI_RelocationTable *gui)

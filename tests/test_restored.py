@@ -2355,7 +2355,9 @@ class HostChecks(unittest.TestCase):
                 preferred=wanted[trial%len(wanted)]
                 matches=[i for i in candidates if log[i*24+21]==preferred]
                 selected=matches or candidates;index=selected[trial%len(selected)];method=log[index*24]-0x02200000
-                raw=0 if method==0 else rng.choice([0,1,MASK])
+                # Successful seek results are positions, not injected status codes.
+                # Forward clamping is covered by the actor-order round trips.
+                raw=0 if method==0 else MASK if method==16 else rng.choice([0,1,MASK])
                 failures=[execute(self.lib.test_run_oracle,[(index,raw)]),execute(self.lib.test_run,[(index,raw)])]
                 for part,(expected,actual) in enumerate(zip(*failures)):
                     self.assertEqual(expected,actual,(trial,last,target,ids,hex(log[index*24+21]),raw,part))
@@ -2599,6 +2601,137 @@ class HostChecks(unittest.TestCase):
 
     def test_complete_snapshot_save_files_payload_and_failure_paths(self):
         self.check_snapshot_save_chain((0xd192,))
+
+    def test_actor_snapshot_roundtrip_all_party_orders(self):
+        self.check_actor_snapshot_orders(False)
+
+    def test_actor_archive_clamped_temporary_records_and_padding_failure(self):
+        directory=b'a:/save/data/';prefix=directory+b'actor';scratch=0x02840000
+        temporary=[(b'actorI.gamt',bytes([1,25])+bytes([25])*161),
+                   (b'actor3.gamt',bytes([1,3])+bytes([3])*161)]
+        old=bytearray(4096)
+        for identity in (1,2,3):old[(identity-1)*163:identity*163]=bytes([1,identity])+bytes([100+identity])*161
+        for has_previous in (False,True):
+            with self.subTest(has_previous=has_previous):
+                last=0 if has_previous else 255;target=1 if has_previous else 0
+                files=[(directory+b'actor1.game',bytes(old))] if has_previous else []
+                groups=([[b'actor1.game']] if has_previous else [])+[[],[name for name,_ in temporary]]
+                files+=temporary
+                def execute(overrides=()):
+                    self.prepare_actor_file_services(0);self.configure_actor_heap(MASK)
+                    self.configure_archive(files,groups,overrides)
+                    C.c_uint32.in_dll(self.lib,'test_archive_clamp_seek').value=1
+                    for address,data in ((0x16764,prefix+b'\0'),(0x17b48,directory+b'\0'),
+                                         (0x17af0,directory+b'*.gamt\0'),(0x17b30,b'w\0'),
+                                         (0x17b34,b'svtm.game\0')):
+                        self.write(BASE+address,data)
+                    self.write(BASE+0x168ec,bytes(120));self.write(BASE+0x1678b,bytes([last]))
+                    self.write(BASE+0x1675c,b'\0');self.write(scratch,bytes(256))
+                    self.write(0x028a0000,bytes(8192))
+                    c=self.random_context(random.Random(0x253),r6=target,r7=scratch)
+                    self.write(c.sp-2048,bytes(2304));self.lib.test_run(C.byref(c),BASE+0xd2b2)
+                    return c.r[4],self.archive_log()
+                result,log=execute();self.assertEqual(result,1)
+                images={name:data for name,size,linked,data in log[2] if linked}
+                expected=old.copy() if has_previous else bytearray(4096)
+                for name,data in temporary:expected[(data[1]-1)*163:data[1]*163]=data
+                destination=prefix+bytes([2*target+49])+b'.game'
+                self.assertEqual(images[destination],bytes(expected))
+                if has_previous:self.assertEqual(images[prefix+b'1.game'],bytes(old))
+                words=log[0]
+                padding=next(i for i in range(len(words)//24)
+                             if words[24*i]==0x0220000c and words[24*i+9]==250)
+                for short_write in (0,249,MASK):
+                    result,failed=execute([(padding,short_write)])
+                    self.assertEqual(result,0)
+                    self.assertFalse(any(linked and name==destination for name,size,linked,data in failed[2]))
+                    handles=struct.unpack('<192I',failed[3])
+                    self.assertFalse(any(handles[2::3]))
+
+    def test_actor_snapshot_order_with_firmware_seek_clamp(self):
+        self.check_actor_snapshot_orders(True)
+
+    def check_actor_snapshot_orders(self,clamp_seek):
+        from itertools import permutations
+        initial=(ROOT/'../tmp/fumu9288t-native/original.exe').read_bytes()[0x248+0x16350:0x248+0x16350+8060]
+        directory=b'a:/save/data/';prefix=directory+b'actor'
+        resource=0x02940000;gui=0x02a80000
+        blob,_=resource_fixture({(11,2,8):bytes([11,2,8,8,8,3])+bytes(256),
+                                (11,2,15):bytes([11,2,160,128,1,3])+bytes(5376)})
+        orders=list(permutations((1,2,3)))+[(2,0,0),(3,0,0),(1,0,3)]
+        # Independent expected records after the firmware clamps out-of-file seeks.
+        physical_records={(1,2,3):(1,2,3),(1,3,2):(1,2,0),(2,1,3):(1,3,0),
+                          (2,3,1):(1,3,0),(3,1,2):(1,2,0),(3,2,1):(1,2,0),
+                          (2,0,0):(2,0,0),(3,0,0):(3,0,0),(1,0,3):(1,3,0)}
+        loaded_orders={(1,2,3):(1,2,3),(1,3,2):(1,0,2),(2,1,3):(3,1,0),
+                       (2,3,1):(3,0,1),(3,1,2):(0,1,2),(3,2,1):(0,2,1),
+                       (2,0,0):(0,0,0),(3,0,0):(0,0,0),(1,0,3):(1,0,0)}
+        for order in orders:
+            with self.subTest(order=order):
+                results=[]
+                for method in (self.lib.test_run_oracle,self.lib.test_run):
+                    game=bytearray(initial);game[0x40c]=0;game[0x43b]=255;game[0x7e5]=0
+                    struct.pack_into('<I',game,0x34,gui)
+                    struct.pack_into('<I',game,0x410,0x02880000)
+                    struct.pack_into('<I',game,0x470,resource)
+                    struct.pack_into('<II',game,0x804,0x028b0000,0x028b1000)
+                    struct.pack_into('<II',game,0xa24,0x5678,0x1234)
+                    game[0x59c:0x6b4]=bytes(280)
+                    blocks=[];expected={}
+                    for slot,identity in enumerate(order):
+                        if not identity:continue
+                        actor=bytearray(40);actor[:4]=bytes([1,identity,1,0])
+                        pointers=[0x02850000+1024*slot+256*i for i in range(4)]
+                        struct.pack_into('<4I',actor,20,*pointers)
+                        data=[bytes([identity*16+i])*size for i,size in enumerate((12,26,8,100))]
+                        blocks.extend(zip(pointers,data));game[0x59c+40*slot:0x5c4+40*slot]=actor
+                        expected[identity]=bytes(actor[:11])+bytes(actor[12:18])+b''.join(data)
+                    self.lib.test_configure_graphics();self.lib.test_configure_input()
+                    self.configure_actor_heap(MASK);self.configure_archive([], [[],[],[]])
+                    C.c_uint32.in_dll(self.lib,'test_archive_clamp_seek').value=clamp_seek
+                    self.write(BASE+0x16350,bytes(game));self.prepare_actor_file_services(0)
+                    self.write(gui,b''.join(struct.pack('<I',0x02400000+i) for i in range(0,0x800,4)))
+                    for address,data in ((0x16764,prefix+b'\0'),(0x17b48,directory+b'\0'),
+                                         (0x17af0,directory+b'*.gamt\0'),(0x17b30,b'w\0'),
+                                         (0x17b34,b'svtm.game\0')):
+                        self.write(BASE+address,data)
+                    self.write(resource,blob);self.write(0x02880000,bytes(65536))
+                    self.write(0x028b0000,bytes(256));self.write(0x028b1000,bytes(300))
+                    self.write(0x028a0000,bytes(16384))
+                    for pointer,data in blocks:self.write(pointer,data)
+                    events=[(1,0x144,0)]*6+[(1,0x10,28)]
+                    C.c_uint32.in_dll(self.lib,'test_input_length').value=len(events)
+                    (C.c_uint32*(1024*3)).in_dll(self.lib,'test_input_events')[:3*len(events)]=[v for e in events for v in e]
+                    c=self.random_context(random.Random(0x132),r6=0);self.write(c.sp-4096,bytes(6144))
+                    method(C.byref(c),BASE+0xd192);self.assertEqual(c.r[4],1)
+                    files=[(name,data) for name,size,linked,data in self.archive_log()[2] if linked]
+                    images=dict(files);snapshot=images[prefix+b'0.game'];archive=images[prefix+b'1.game']
+                    self.assertEqual(snapshot[12:15],bytes(order))
+                    original_bug=clamp_seek and method==self.lib.test_run_oracle
+                    if original_bug:
+                        for record,identity in enumerate(physical_records[order]):
+                            self.assertEqual(archive[record*163:(record+1)*163],expected[identity] if identity else bytes(163))
+                    else:
+                        for identity,packed in expected.items():
+                            self.assertEqual(archive[(identity-1)*163:identity*163],packed)
+                    # Reload the bytes actually produced above through the full loader.
+                    self.configure_archive(files,[[b'actor0.game'],[b'actor1.game']])
+                    C.c_uint32.in_dll(self.lib,'test_archive_clamp_seek').value=clamp_seek
+                    self.configure_actor_heap(MASK)
+                    c=self.random_context(random.Random(0x132),r6=0);self.write(c.sp-4096,bytes(6144))
+                    method(C.byref(c),BASE+0xd0d8);self.assertEqual(c.r[4],1)
+                    self.assertEqual(self.read(BASE+0x1675c,1),b'\0')
+                    party=self.read(BASE+0x168ec,120)
+                    loaded=loaded_orders[order] if original_bug else order
+                    self.assertEqual(tuple(party[40*i+1] for i in range(3)),loaded)
+                    restored=[]
+                    for slot,identity in enumerate(loaded):
+                        if not identity:continue
+                        actor=party[40*slot:40*slot+40];pointers=struct.unpack_from('<4I',actor,20)
+                        packed=actor[:11]+actor[12:18]+b''.join(self.read(p,size) for p,size in zip(pointers,(12,26,8,100)))
+                        self.assertEqual(packed,expected[identity]);restored.append(packed)
+                    results.append((snapshot,archive,restored))
+                if not clamp_seek or order==(1,2,3):self.assertEqual(*results)
 
     def test_optional_request_and_empty_platform_hooks(self):
         from tools.restore_c import PLATFORM_SEMANTICS,PLATFORM_STUB_SEMANTICS
@@ -3179,6 +3312,73 @@ class HostChecks(unittest.TestCase):
         from tools.restore_c import ENTITY_CHAIN_SEMANTICS
         self.check_battle_menu_chain(ENTITY_CHAIN_SEMANTICS)
 
+    def test_actor_creation_order_with_original_resources(self):
+        """Party identities and script NPC slots can start above one in 9288T."""
+        original=(ROOT/'../tmp/fumu9288t-native/original.exe').read_bytes()
+        initial=original[0x248+0x16350:0x248+0x16350+8060]
+        resource=0x02900000;arena=0x028d0000;script=0x02b00000
+        gui=0x02a80000;crt=0x02a90000;fs=0x02aa0000
+        # Execute the original script handlers, including their operand decoding.
+        cases=[('party-2',[(2,(2,7,5))],[2,0,0],[]),
+               ('party-3',[(2,(3,7,5))],[3,0,0],[]),
+               ('party-3-1-2',[(2,(i,7,5)) for i in (3,1,2)],[3,1,2],[]),
+               ('npc-2',[(38,(2,1,2,3))],[0,0,0],[2]),
+               ('npc-3-1-2',[(38,(i,1,2+i,3)) for i in (3,1,2)],[0,0,0],[1,2,3]),
+               ('npc-40',[(38,(40,1,2,3))],[0,0,0],[40])]
+        handlers={2:0x12154,38:0x121ac}
+        for label,commands,party_ids,npc_ids in cases:
+            with self.subTest(case=label):
+                results=[]
+                for method in (self.lib.test_run_oracle,self.lib.test_run):
+                    rng=random.Random(0x121542)
+                    game=bytearray(initial)
+                    struct.pack_into('<III',game,0x34,gui,crt,fs)
+                    struct.pack_into('<I',game,0x410,arena)
+                    struct.pack_into('<I',game,0x470,resource)
+                    game[0x40c]=0;game[0x43b]=255;game[0x7e5]=0
+                    game[0x59c:0x614]=bytes(120);game[0x614:0x6b4]=bytes(160)
+                    game[0x588:0x58c]=bytes([0,0,40,30]);game[0x594:0x596]=bytes([16,16])
+                    struct.pack_into('<H',game,0x7f4,0)
+                    struct.pack_into('<I',game,0x7f8,script)
+                    self.write(BASE+0x16350,bytes(game))
+                    self.write(resource,original[0x18514:-4]+bytes(4))
+                    self.write(arena,bytes(65536));self.write(0x028a0000,bytes(0x20000))
+                    self.write(gui,b''.join(struct.pack('<I',0x02400000+i) for i in range(0,0x800,4)))
+                    self.write(crt,struct.pack('<II',0x02100000,0x02100004))
+                    self.write(fs,b''.join(struct.pack('<I',0x02200000+i) for i in range(0,0x80,4)))
+                    self.lib.test_configure_graphics();self.lib.test_configure_input()
+                    self.lib.test_configure_heap(MASK);self.configure_fs(records=[])
+                    C.c_uint32.in_dll(self.lib,'test_graphics_rasterize').value=1
+                    C.c_uint32.in_dll(self.lib,'test_allocation_stride').value=4096
+                    trace=[]
+                    for opcode,args in commands:
+                        stream=bytes([opcode])+b''.join(struct.pack('<H',arg) for arg in args)
+                        self.write(script,stream);self.write(BASE+0x16b44,bytes(2))
+                        c=self.random_context(rng);self.write(c.sp-1024,bytes(1280))
+                        method(C.byref(c),BASE+handlers[opcode])
+                        self.assertEqual(self.read(BASE+0x1675c,1),b'\0',label)
+                        self.assertEqual(int.from_bytes(self.read(BASE+0x16b44,2),'little'),len(stream))
+                        party=self.read(BASE+0x168ec,120)
+                        slots=struct.unpack('<40I',self.read(BASE+0x16964,160))
+                        trace.append(([party[40*i+1] for i in range(3)],
+                                      [i+1 for i,pointer in enumerate(slots) if pointer]))
+                    self.assertEqual(trace[-1],(party_ids,npc_ids))
+                    # Later party lookup and map hit testing must also cross holes.
+                    if party_ids[0]:
+                        c=self.random_context(rng,r6=party_ids[0]);self.write(c.sp-1024,bytes(1280))
+                        method(C.byref(c),BASE+0x06462)
+                        self.assertEqual(self.read(BASE+0x16b35,1),b'\0')
+                    if npc_ids:
+                        pointer=slots[npc_ids[-1]-1];xy=self.read(pointer+5,2)
+                        c=self.random_context(rng,r6=xy[0],r7=xy[1])
+                        self.write(c.sp-1024,bytes(1280));method(C.byref(c),BASE+0x0eba0)
+                        self.assertEqual(c.r[4],npc_ids[-1])
+                    count=C.c_uint32.in_dll(self.lib,'test_graphics_count').value
+                    results.append((trace,self.read(BASE+0x16350,8060),
+                                    self.read(0x028a0000,0x20000),self.read(arena,65536),
+                                    tuple((C.c_uint32*(count*12)).in_dll(self.lib,'test_graphics_log'))))
+                self.assertEqual(*results,label)
+
     def test_scene_restart_chain_batch(self):
         from tools.restore_c import SCENE_RESTART_SEMANTICS
         self.check_map_and_message(SCENE_RESTART_SEMANTICS)
@@ -3218,6 +3418,18 @@ class HostChecks(unittest.TestCase):
     def test_map_equipment_chain_batch(self):
         from tools.restore_c import MAP_EQUIPMENT_SEMANTICS
         self.check_battle_menu_chain(MAP_EQUIPMENT_SEMANTICS)
+
+    def test_external_resource_loading(self):
+        from resource_loading_checks import check_external_resource_loading
+        check_external_resource_loading(self)
+
+    def test_walking_speed_menu(self):
+        from movement_checks import check_speed_menu
+        check_speed_menu(self)
+
+    def test_separate_movement_clock(self):
+        from movement_checks import check_separate_movement_clock
+        check_separate_movement_clock(self)
 
     def test_resource_initialization_batch(self):
         rng=random.Random(0xbd22);gui=0x02a80000;crt=0x02a90000;fs=0x02aa0000;heap=0x028a0000

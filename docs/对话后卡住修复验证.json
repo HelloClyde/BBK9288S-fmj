@@ -1,0 +1,193 @@
+{
+  "date": "2026-11-30",
+  "executable_sha256": "8278b1aeaf292b506fb69d43167cdd2528c28b93aec6d76b63695554bc2a343a",
+  "executable_bytes": 514520,
+  "package_sha256": "b862d4061279d1d13185d6e4da5fd7a23223431deb1bb82c679182d9ce8ec0ca",
+  "resource_sha256": "861e9db104ded6dae51db020a08b0595d62ed2404e9916904562028f72b32931",
+  "firmware": "0100200608021118",
+  "firmware_sha256": "767d4ac9f9c80a6c007014bbdfa6969bb3e12274b6a893da409982490265df9b",
+  "baseline_executable_sha256": "d6b0875743724af6c3ca1d371624c7d0e18f68c7c10c0eba401496c9f8e2a8c7",
+  "header_modified": false,
+  "code_injected": false,
+  "game_state_modified": false,
+  "native_s_gui": {
+    "steps": [
+      "new game",
+      "opening dialogs",
+      "还是先去见师父吧",
+      "single enter to close dialog",
+      "direction key to finish map name prompt",
+      "escape to open menu",
+      "escape to close menu",
+      "single direction key to walk",
+      "tap reachable map tile to walk",
+      "escape to open menu again"
+    ],
+    "camera_bytes": {
+      "before": [
+        12,
+        254,
+        24,
+        15
+      ],
+      "after": [
+        11,
+        254,
+        24,
+        15
+      ],
+      "touch": [
+        10,
+        254,
+        24,
+        15
+      ]
+    },
+    "visible_lcd_matches_submitted_frame": {
+      "walked": true,
+      "touch": true,
+      "menu": true
+    },
+    "error": 0,
+    "fault": 0,
+    "captures": {
+      "对话退出-最后一句.png": "a0c1eed19a6ffbe617a3f62a97d01298b088e61f851609edf3c18038e060671a",
+      "对话退出-地图移动.png": "c17d152d812db1ee06bdc98285a88e17ab93c6207758e6ff9842d06060f1fcdf",
+      "对话退出-地图菜单.png": "f95f1520c3025b43025081a878f61e634e3ca998cebed6f9090b97d159325953"
+    }
+  },
+  "diagnostics": {
+    "backing_store_only_mode": 0,
+    "visible_and_backing_mode": 1,
+    "intermediate_paint_mode_only_executable_sha256": "27e491838db662d341eb743bb8df4be644a7699bdd71b641313db188ec08173e",
+    "intermediate_repeated_gui_messages": [
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177
+    ]
+  },
+  "startup_resource_io": {
+    "resource_bytes": 701577,
+    "old_block_bytes": 1024,
+    "new_block_bytes": 32768,
+    "old_payload_read_calls": 686,
+    "new_payload_read_calls": 22,
+    "trailer_read_calls": 1,
+    "hardware_timing_measured": false
+  },
+  "host_regression": {
+    "passed": 118,
+    "seconds": 169.649
+  },
+  "native_component": {
+    "executable_sha256": "8278b1aeaf292b506fb69d43167cdd2528c28b93aec6d76b63695554bc2a343a",
+    "raw_sha256": "76280b1ce3a187d24c03a219d585330fecf72100e779f88de0d9b07a21b916f9",
+    "resource_sha256": "861e9db104ded6dae51db020a08b0595d62ed2404e9916904562028f72b32931",
+    "display_geometry_checks": [
+      {
+        "width": 240,
+        "height": 160,
+        "pitch": 60,
+        "rotated": false,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 320,
+        "height": 240,
+        "pitch": 80,
+        "rotated": false,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 160,
+        "height": 240,
+        "pitch": 40,
+        "rotated": true,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 244,
+        "height": 164,
+        "pitch": 61,
+        "rotated": false,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      },
+      {
+        "width": 166,
+        "height": 244,
+        "pitch": 42,
+        "rotated": true,
+        "full_frame_matches": true,
+        "glyph_matches": true,
+        "touch_matches": true,
+        "paint_blit_precedes_end_paint": true
+      }
+    ],
+    "qemu_sha256": "b6fba0350f667b15147bdd2f7a5c7f17c3b22213abc15f45658d3744c6a8071c",
+    "checks": [
+      "D300 type/magic/payload",
+      "SDK CRT entry at 0x02700000",
+      "entire BSS reset",
+      "SDK and recovered service table initialization",
+      "native CreateMainWindow ABI and 240x160 geometry",
+      "callback binding",
+      "failed-create return path",
+      "R15 and stack preserved",
+      "original EXE path unchanged; no LIB embedded in EXE",
+      "actual resource initializer opens system/data/game LIB path",
+      "firmware screen-size query before window creation",
+      "full native frame, font pitch and touch at five screen geometries",
+      "packed rotation and unaligned centering fallback",
+      "coalesced invalidation; one blit inside paint; clean frames do not redraw",
+      "visible LCD submission and restoration of both firmware paint modes",
+      "single title key/tap reused without another OS message",
+      "firmware input yield, internal paint dispatch, idle filtering and original thread-queue selection",
+      "9288S direction/keypad mapping",
+      "native dialog down/up confirmation",
+      "three same-position dialog taps with delivered events",
+      "outside-origin and drag cancellation",
+      "no unknown-call fault"
+    ],
+    "gui_rendering": "not tested",
+    "hardware": "not tested"
+  },
+  "build": {
+    "recovered_sha256": "8278b1aeaf292b506fb69d43167cdd2528c28b93aec6d76b63695554bc2a343a",
+    "code_bytes": 513736,
+    "memory_limit_bytes": 1048576,
+    "resource_bytes": 701577,
+    "resource_storage": "external",
+    "resource_sha256": "861e9db104ded6dae51db020a08b0595d62ed2404e9916904562028f72b32931",
+    "initialized_data_bytes": 8060,
+    "original_text_bytes": 90960,
+    "original_text_embedded": false,
+    "original_code_range_zeroed": true,
+    "resource_library_identical": true
+  },
+  "v600_build": {
+    "sha256": "ac052a9959ff57ff0dc470aaee3967e4101cab32e06479acd1eb770438652cff",
+    "bytes": 1215834,
+    "category": "游戏",
+    "magic": "0xD500",
+    "scope": "build and resource audit; no new full-firmware gameplay test"
+  },
+  "hardware_verified": false,
+  "full_game_verified": false
+}

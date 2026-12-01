@@ -28,6 +28,12 @@ void fumu_map_event_loop(const FumuGameHost *h)
         CALL(h, RESUME_OPTIONAL_REQUEST, 0);
         switch (ws->event.message)
         {
+        case FUMU_EVENT_WALK:
+            /* Faster movement must not accelerate NPC clocks or story timers. */
+            ws->held_key = (unsigned char)ws->event.key;
+            pending_event = (unsigned char)CALL(h, WALK_MAP_STEP, FUMU_TOKEN(&ws->held_key));
+            BYTE(h, 0x16b34) |= 0x60;
+            break;
         case 0x11:
             if (ws->event.key == 32)
                 BYTE(h, 0x16b3a) = !BYTE(h, 0x16b3a);

@@ -107,6 +107,9 @@ FumuWord fumu_play_resource_timeline(FumuInteraction *ui, unsigned char code, un
     unsigned char current = 0;
     unsigned int drawn_through = 0, draw_new = 1, redraw = 1;
     FumuWord result = 255;
+    unsigned int paced = !(flags & 1) && ui->pace_animation;
+    if (paced)
+        fumu_ui_set_timer(ui, 2, 1);
     while (!*fumu_ui_quit_flag(ui))
     {
         if (flags & 1)
@@ -160,6 +163,13 @@ FumuWord fumu_play_resource_timeline(FumuInteraction *ui, unsigned char code, un
             fumu_copy_graphics_frame(ui->graphics, frame, 0);
             draw_new = redraw = 0;
         }
+        /* Original untimed animations relied on the cost of LCD writes.
+         * Buffered ports need an explicit presentation clock for every tick. */
+        if (paced)
+        {
+            ui->pace_animation(ui->context);
+            fumu_wait_game_delay(ui, 0, 0);
+        }
         if (delay[current])
             --delay[current];
         if (delay[current] <= 1 && current + first < last)
@@ -178,6 +188,8 @@ FumuWord fumu_play_resource_timeline(FumuInteraction *ui, unsigned char code, un
                 break;
         }
     }
+    if (paced)
+        fumu_ui_kill_timer(ui, 2);
     ui->heap->release(ui->heap->context, delays);
     ui->heap->release(ui->heap->context, durations);
     ui->heap->release(ui->heap->context, records);

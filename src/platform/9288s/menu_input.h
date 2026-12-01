@@ -15,5 +15,6 @@ T_WORD get_item_message(T_WORD, void *);
 T_WORD get_touch_menu_message(T_WORD, void *);
 int menu_owns_touch(T_WORD, T_GUI_LPARAM);
 void cancel_menu_press(void);
+void remember_title_key(T_GUI_WPARAM);
 T_WORD touch_menu_message(T_GUI_HWND, T_WORD, T_GUI_WPARAM, T_GUI_LPARAM);
 #endif

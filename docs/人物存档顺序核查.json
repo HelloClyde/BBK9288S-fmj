@@ -1,0 +1,141 @@
+{
+  "firmware": "0100200701202201",
+  "table": "0x20002cc",
+  "cases": [
+    {
+      "order": [
+        1,
+        2,
+        3
+      ],
+      "trace": [
+        {
+          "identity": 1,
+          "seek": 0,
+          "position": 0,
+          "wrote": 163
+        },
+        {
+          "identity": 2,
+          "seek": 163,
+          "position": 163,
+          "wrote": 163
+        },
+        {
+          "identity": 3,
+          "seek": 326,
+          "position": 326,
+          "wrote": 163
+        }
+      ],
+      "size": 489,
+      "read": 489,
+      "records": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "order": [
+        1,
+        3,
+        2
+      ],
+      "trace": [
+        {
+          "identity": 1,
+          "seek": 0,
+          "position": 0,
+          "wrote": 163
+        },
+        {
+          "identity": 3,
+          "seek": 163,
+          "position": 163,
+          "wrote": 163
+        },
+        {
+          "identity": 2,
+          "seek": 163,
+          "position": 163,
+          "wrote": 163
+        }
+      ],
+      "size": 326,
+      "read": 326,
+      "records": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "order": [
+        3,
+        1,
+        2
+      ],
+      "trace": [
+        {
+          "identity": 3,
+          "seek": 0,
+          "position": 0,
+          "wrote": 163
+        },
+        {
+          "identity": 1,
+          "seek": 0,
+          "position": 0,
+          "wrote": 163
+        },
+        {
+          "identity": 2,
+          "seek": 163,
+          "position": 163,
+          "wrote": 163
+        }
+      ],
+      "size": 326,
+      "read": 326,
+      "records": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "order": [
+        2
+      ],
+      "trace": [
+        {
+          "identity": 2,
+          "seek": 0,
+          "position": 0,
+          "wrote": 163
+        }
+      ],
+      "size": 163,
+      "read": 163,
+      "records": [
+        2,
+        0,
+        0
+      ]
+    }
+  ],
+  "remove": 0,
+  "scope": "Actual vendor V600 firmware filesystem calls through GDB; full save/load verified separately with instruction oracle and recovered C using the observed seek semantics.",
+  "production_save_logic_changed": true,
+  "fix": {
+    "method": "Extend forward-clamped work-file seeks with zero writes before writing the packed actor record. Applies to party, temporary actor files, and previous archive records. Abort on incomplete gap writes.",
+    "host_tests": 117,
+    "host_test_seconds": 166.209,
+    "native_report": "人物存档修复原生验证.json",
+    "native_archive_cases": 9,
+    "executable_bytes": 513532,
+    "executable_sha256": "04c528ea3b1b2fe4151a2abfc38fe75021a7a681b24394ec42c43353be9e99de",
+    "package_sha256": "d45c97191b38753de6b769ddd42ba9f346c886563a01a5b1a18c7a3f653d0342"
+  }
+}

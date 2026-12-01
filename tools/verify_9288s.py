@@ -27,16 +27,18 @@ def verify(build, executable, sdk, qemu, report):
     syms = {p[7]: int(p[1], 16) for line in listing.splitlines()
             if len(p := line.split()) >= 8 and p[0].rstrip(':').isdigit()}
     fields=('GetScrWidth','GetScrHeight','SysBltFrame','GetSysCharWidth','GetSysCharHeight','SysPrintString',
-            'BeginPaint','EndPaint','InvalidateRect')
+            'BeginPaint','EndPaint','InvalidateRect','SetInstantPaint','CheckInstantPaint','SetTimer','KillTimer')
     probe=build/'verification_gui_offsets.c'
     probe.write_text('#include "9288s_sdk.h"\n#include <stddef.h>\nunsigned int offsets[] = {'+
-        ','.join(f'offsetof(T_GUI_RelocationTable,{name})' for name in fields)+'};\n')
+        ','.join(f'offsetof(T_GUI_RelocationTable,{name})' for name in fields)+
+        ',offsetof(T_ROS33_RelocationTable,ros33_rot_rdq)};\n')
     subprocess.run([str(tc/'bin/clang.exe'),'--target=s1c33-none-elf','-DDL_DOWN',
         '-Wno-nonportable-include-path',
         '-I'+str(sdk/'include'),'-I'+str(build/'sdk'),'-c',str(probe),'-o',str(probe.with_suffix('.o'))],check=True)
     subprocess.run([str(tc/'bin/llvm-objcopy.exe'),'-O','binary','--only-section=.data',
         str(probe.with_suffix('.o')),str(probe.with_suffix('.bin'))],check=True)
-    slots=dict(zip(fields,struct.unpack(f'<{len(fields)}I',probe.with_suffix('.bin').read_bytes())))
+    offsets=struct.unpack(f'<{len(fields)+1}I',probe.with_suffix('.bin').read_bytes())
+    slots=dict(zip(fields,offsets));yield_slot=offsets[-1]
     raw = (build/'landscape.bin').read_bytes()
     package = executable.read_bytes()
     offset, size = struct.unpack_from('<II', package, 0x98)
@@ -45,6 +47,8 @@ def verify(build, executable, sdk, qemu, report):
     library=executable.with_suffix('.lib').read_bytes()
     assert len(library)>4 and struct.unpack_from('<I',library,len(library)-4)[0]==0
     assert syms['DL_AppMain'] == 0x02700000
+    assert len(raw)==syms['__payload_end__']-0x02700000
+    assert 0x02700000+len(raw)<=syms['__bss_start__']<syms['__bss_end__']<=0x02800000
     assert package[0x0c:0x14] == '娱乐'.encode('gbk').ljust(8, b'\0')
     assert struct.unpack_from('<I', package, 0x50)[0] == 0x12345678
     stub = bytearray(64)
@@ -78,6 +82,8 @@ def verify(build, executable, sdk, qemu, report):
             def write(address, data):
                 for i in range(0, len(data), 512):
                     r.write(address+i, data[i:i+512])
+            def read(address,size):
+                return b''.join(r.read(a,min(512,address+size-a)) for a in range(address,address+size,512))
             def registers():
                 return list(struct.unpack('<21I', bytes.fromhex(r.command('g'))))
             def set_registers(values):
@@ -89,12 +95,34 @@ def verify(build, executable, sdk, qemu, report):
                 values[16]=struct.unpack('<I',r.read(values[18],4))[0]
                 values[18]+=4
                 set_registers(values)
+            heap_calls,heap_live,heap_fail=[],{},[False]
+            heap_cursor=[0x02400000]
+            malloc_call,free_call=0x026e1500,0x026e1540
+            def resume():
+                while True:
+                    stop=r.command('c');regs=registers()
+                    if regs[16]==malloc_call:
+                        size=regs[6]
+                        if heap_fail[0]:
+                            heap_fail[0]=False;reply(regs,0);continue
+                        address=heap_cursor[0];heap_cursor[0]+=(size+63)&~31
+                        assert heap_cursor[0]<0x02600000
+                        heap_live[address]=size;heap_calls.append(('allocate',size))
+                        write(address,b'\xa5'*size+b'\x5a'*32);reply(regs,address)
+                    elif regs[16]==free_call:
+                        address=regs[6];assert address in heap_live,hex(address)
+                        size=heap_live.pop(address)
+                        assert read(address+size,32)==b'\x5a'*32,'heap buffer overflow'
+                        heap_calls.append(('free',size));reply(regs)
+                    else:return stop
             write(0x02700000, raw)
             bss, end = syms['__bss_start__'], syms['__bss_end__']
             write(bss, b'\xa5'*(end-bss))
             services = [0x026d0000+i*0x1000 for i in range(7)]
             gui = services[1]
             write(0x02000200, struct.pack('<7I', *services))
+            write(services[4],struct.pack('<II',malloc_call,free_call))
+            breakpoint(malloc_call);breakpoint(free_call)
             mock, create = 0x026e0000, 0x026e0100
             write(gui, struct.pack('<I', mock)*(1876//4))
             write(gui+0x84, struct.pack('<I', create))
@@ -108,7 +136,7 @@ def verify(build, executable, sdk, qemu, report):
             values[6], values[15], values[16], values[18] = 0x42, 0x13579bdf, 0x02700000, stack
             set_registers(values)
             breakpoint(syms['App_Main'])
-            r.command('c')
+            resume()
             assert registers()[16] == syms['App_Main']
             expected = bytearray(end-bss)
             for name, value in zip(('tpDL_ROS33Table','tpDL_GUITable','tpDL_FSTable','tpDL_CRTLTable'),
@@ -119,13 +147,13 @@ def verify(build, executable, sdk, qemu, report):
             breakpoint(syms['App_Main'], False)
             for address in (query_width,query_height):breakpoint(address)
             for address,result in ((query_width,240),(query_height,160)):
-                r.command('c')
+                resume()
                 values=registers()
                 assert values[16]==address
                 reply(values,result)
                 breakpoint(address,False)
             breakpoint(create)
-            r.command('c')
+            resume()
             values = registers()
             assert values[16] == create
             window = struct.unpack('<13I', r.read(values[6], 52))
@@ -143,22 +171,23 @@ def verify(build, executable, sdk, qemu, report):
             set_registers(values)
             breakpoint(create, False)
             breakpoint(sentinel)
-            r.command('c')
+            resume()
             values = registers()
             assert values[16] == sentinel and values[4] == 0xffffffff
             assert values[15] == 0x13579bdf and values[18] == stack+4
+            assert not heap_live,'failed window creation leaked application buffers'
 
-            def invoke(name, *args, handlers=None):
-                write(stack, struct.pack('<I', sentinel))
+            def invoke(name, *args, handlers=None, call_stack=stack):
+                write(call_stack, struct.pack('<I', sentinel))
                 call = [0]*21
-                call[15], call[16], call[18] = 0x13579bdf, syms[name], stack
+                call[15], call[16], call[18] = 0x13579bdf, syms[name], call_stack
                 call[6:6+min(4,len(args))] = args[:4]
-                for i,value in enumerate(args[4:]):write(stack+4+4*i,struct.pack('<I',value))
+                for i,value in enumerate(args[4:]):write(call_stack+4+4*i,struct.pack('<I',value))
                 set_registers(call)
                 handlers=handlers or {}
                 for address in handlers:breakpoint(address)
                 while True:
-                    r.command('c')
+                    resume()
                     after=registers()
                     if after[16]==sentinel:break
                     assert after[16] in handlers,hex(after[16])
@@ -193,6 +222,55 @@ def verify(build, executable, sdk, qemu, report):
             event(2, inside)
             assert r.read(0x02716d6c, 4) == bytes(4)
 
+            # A single title key/tap must satisfy the legacy second read without
+            # waiting for key-up, repeat or another OS message.
+            title_event=0x026c0800
+            def title_first_press(regs):
+                inner=stack-1024
+                invoke('window_proc',0x1234,0x10,80,0,call_stack=inner)
+                write(title_event,b'\xa5'*12)
+                assert invoke('get_touch_menu_message',0,title_event,call_stack=inner)[4]==0
+                assert read(title_event+4,6)==struct.pack('<Ih',0x10,108)
+                invoke('window_proc',0x1234,0x12,80,0,call_stack=inner)
+                assert invoke('get_touch_menu_message',0,title_event,call_stack=inner)[4]==0xffffffff
+                for row in (0,1):
+                    point=((70+row*16)<<16)|80
+                    invoke('window_proc',0x1234,1,0,point,call_stack=inner)
+                    assert invoke('get_touch_menu_message',0,title_event,call_stack=inner)[4]==0
+                    assert read(title_event+4,6)==struct.pack('<Ih',0x10,28)
+                    invoke('window_proc',0x1234,2,0,point,call_stack=inner)
+                    assert invoke('get_touch_menu_message',0,title_event,call_stack=inner)[4]==0xffffffff
+                return 0
+            assert invoke('select_title_menu',handlers={syms['restored_select_title']:title_first_press})[4]==1
+            yield_call,get_message=0x026e1300,0x026e1340
+            translate,dispatch=0x026e1400,0x026e1440
+            write(gui+0x50,struct.pack('<I',translate));write(gui+0x54,struct.pack('<I',dispatch))
+            write(services[0]+yield_slot,struct.pack('<I',yield_call))
+            write(gui+0x30,struct.pack('<I',get_message))
+            for requested_window in (0,0x1234):
+                calls=[]
+                def yielded(regs):
+                    assert regs[6]==0;calls.append('yield')
+                def message_read(regs):
+                    assert regs[6:8]==[title_event,requested_window]
+                    number=(0x142,0xb1,0x10)[calls.count('read')]
+                    calls.append('read');write(title_event,struct.pack('<4I',0x1234,number,28,0))
+                    return 1
+                def paint_translated(regs):
+                    assert regs[6]==title_event;calls.append('translate')
+                    return 0
+                def paint_dispatched(regs):
+                    assert regs[6]==title_event;calls.append('paint')
+                    assert read(title_event+4,4)==struct.pack('<I',0xb1)
+                    return 0
+                assert invoke('get_game_message',title_event,requested_window,
+                              handlers={yield_call:yielded,get_message:message_read,
+                                        translate:paint_translated,dispatch:paint_dispatched})[4]==1
+                assert calls==['yield','read','yield','read','translate','paint','yield','read'],calls
+                assert read(title_event+4,4)==struct.pack('<I',0x10)
+            write(services[0]+yield_slot,bytes(4));write(gui+0x30,struct.pack('<I',mock))
+            write(gui+0x50,struct.pack('<I',mock));write(gui+0x54,struct.pack('<I',mock))
+
             # Execute the real initializer up to its first external file open.
             resource_path='a:\\系统\\数据\\游戏\\伏魔记.lib\0'.encode('gbk')
             opened=0x026e0200
@@ -206,7 +284,7 @@ def verify(build, executable, sdk, qemu, report):
             call[15],call[16],call[18]=0x13579bdf,syms['fumu_0bd22'],stack
             set_registers(call)
             breakpoint(opened)
-            r.command('c')
+            resume()
             values=registers()
             assert values[16]==opened
             assert r.read(values[6],len(resource_path))==resource_path
@@ -216,7 +294,7 @@ def verify(build, executable, sdk, qemu, report):
             values[18]+=4
             set_registers(values)
             breakpoint(opened,False)
-            r.command('c')
+            resume()
             assert registers()[16]==sentinel
 
             # Exercise the actual renderer and font raster reader at physical
@@ -225,14 +303,22 @@ def verify(build, executable, sdk, qemu, report):
             for field,address in [('SysBltFrame',blit),('GetSysCharWidth',font_width),
                                   ('GetSysCharHeight',font_height),('SysPrintString',print_string)]:
                 write(gui+slots[field],struct.pack('<I',address))
-            def read(address,size):
-                return b''.join(r.read(a,min(512,address+size-a)) for a in range(address,address+size,512))
             def put(frame,pitch,x,y,color):
                 index=y*pitch+x//4;shift=6-2*(x%4)
                 frame[index]=(frame[index]&~(3<<shift))|(color<<shift)
             geometry_checks=[]
-            for width,height in [(240,160),(320,240),(160,240)]:
+            for width,height in [(240,160),(320,240),(160,240),(244,164),(166,244)]:
+                invoke('close_display')
                 assert invoke('fumu_configure_display',width,height)[4]==1
+                heap_fail[0]=True
+                assert invoke('open_display')[4]==0
+                assert read(syms['canvas'],4)==bytes(4)
+                assert invoke('open_display')[4]==1
+                allocations=len(heap_calls)
+                assert invoke('open_display')[4]==1 and len(heap_calls)==allocations
+                canvas_address=struct.unpack('<I',read(syms['canvas'],4))[0]
+                frame_address=struct.unpack('<I',read(syms['lcd_frame'],4))[0]
+                assert heap_live[canvas_address]==9600+((width+3)//4)*(height+32)
                 pitch=(width+3)//4;rotated=width<240
                 left=(width-(160 if rotated else 240))//2
                 top=(height-(240 if rotated else 160))//2
@@ -242,28 +328,60 @@ def verify(build, executable, sdk, qemu, report):
                         color=(x//9+y//7)%4
                         put(canvas,60,x,y,color)
                         put(expected,pitch,left+(y if rotated else x),top+(239-x if rotated else y),color)
-                write(syms['canvas'],canvas)
+                write(canvas_address,canvas)
                 write(syms['screen_dc'],struct.pack('<I',1))
-                write(syms['dirty'],struct.pack('<I',1))
-                write(syms['lcd_frame'],b'\xa5'*25600)
+                write(syms['dirty'],b'\1');write(syms['paint_pending'],b'\0')
+                write(syms['game_window'],struct.pack('<I',0x1234))
+                write(frame_address,b'\xa5'*(len(expected)+32))
                 def check_blit(regs):
-                    assert regs[6]==1 and regs[7]==syms['lcd_frame']
+                    assert regs[6]==1 and regs[7]==frame_address
                     assert read(regs[7],len(expected))==expected,(width,height,'frame pitch/rotation')
-                invoke('present',handlers={blit:check_blit})
-                assert read(syms['lcd_frame']+len(expected),32)==b'\xa5'*32
+                invalidate=0x026e1200
+                write(gui+slots['InvalidateRect'],struct.pack('<I',invalidate))
+                invalidations=[]
+                def invalidated(regs):
+                    assert regs[6:9]==[0x1234,0,0];invalidations.append(1);return 1
+                invoke('present',handlers={invalidate:invalidated})
+                invoke('present',handlers={invalidate:invalidated})
+                assert invalidations==[1]
+                assert read(frame_address,len(expected))==b'\xa5'*len(expected)
                 begin_paint,end_paint=0x026e1180,0x026e11c0
                 write(gui+slots['BeginPaint'],struct.pack('<I',begin_paint))
                 write(gui+slots['EndPaint'],struct.pack('<I',end_paint))
-                order=[]
+                order=[];paint_mode=[0]
+                check_paint,set_paint=0x026e1380,0x026e13c0
+                write(gui+slots['CheckInstantPaint'],struct.pack('<I',check_paint))
+                write(gui+slots['SetInstantPaint'],struct.pack('<I',set_paint))
+                def checked_paint(regs):
+                    order.append('check');return paint_mode[0]
+                def set_paint_mode(regs):
+                    paint_mode[0]=regs[6];order.append(('instant',regs[6]))
                 def begin(regs):
                     order.append('begin');return 1
                 def paint_blit(regs):
+                    assert paint_mode[0]==1,'frame was submitted to backing store only'
                     order.append('blit');return check_blit(regs)
                 def end_paint_call(regs):
                     assert regs[6:8]==[0x1234,1];order.append('end')
-                invoke('repaint_display',0x1234,handlers={begin_paint:begin,blit:paint_blit,end_paint:end_paint_call})
-                assert order==['begin','blit','end'],order
-                write(syms['canvas'],b'\xff'*9600)
+                paint_handlers={begin_paint:begin,blit:paint_blit,end_paint:end_paint_call,
+                                check_paint:checked_paint,set_paint:set_paint_mode}
+                invoke('repaint_display',0x1234,handlers=paint_handlers)
+                assert order==['begin','check',('instant',1),'blit',('instant',0),'end'],order
+                assert paint_mode[0]==0
+                order.clear();paint_mode[0]=1
+                invoke('repaint_display',0x1234,handlers=paint_handlers)
+                assert order==['begin','check',('instant',1),'blit',('instant',1),'end'],order
+                assert paint_mode[0]==1
+                assert read(frame_address+len(expected),32)==b'\xa5'*32
+                assert read(syms['paint_pending'],1)==b'\0'
+                # Untimed timelines must present before waiting for their
+                # timer event, without depending on another MSG_PAINT dispatch.
+                order.clear();write(syms['dirty'],b'\1')
+                invoke('pace_animation_frame',handlers=paint_handlers)
+                assert order.count('blit')==1 and order[-1]=='end'
+                invoke('present',handlers={invalidate:invalidated})
+                assert invalidations==[1]
+                write(canvas_address,b'\xff'*9600)
                 text=0x026c1000;write(text,b'\xb7\xfc\0')
                 glyph=bytearray(b'\xff'*(pitch*16));text_expected=bytearray(b'\xff'*9600)
                 for y in range(16):
@@ -276,7 +394,7 @@ def verify(build, executable, sdk, qemu, report):
                     write(address,glyph)
                 result=invoke('draw_text',1,12,20,text,0xffffffff,handlers={
                     font_width:lambda _:8,font_height:lambda _:16,print_string:draw_glyph})
-                assert result[4]==16 and read(syms['canvas'],9600)==text_expected,(width,height,'glyph pitch')
+                assert result[4]==16 and read(canvas_address,9600)==text_expected,(width,height,'glyph pitch')
                 invoke('window_proc',0x1234,0x10,72,0)
                 assert r.read(0x02716d70,2)==struct.pack('<H',106 if rotated else 103)
                 write(syms['page_input'],struct.pack('<I',5))
@@ -286,20 +404,67 @@ def verify(build, executable, sdk, qemu, report):
                 geometry_checks.append(dict(width=width,height=height,pitch=pitch,rotated=rotated,
                                             full_frame_matches=True,glyph_matches=True,touch_matches=True,
                                             paint_blit_precedes_end_paint=True))
+            movement_spec=importlib.util.spec_from_file_location('fumu_movement_check',ROOT/'tools/verify_movement.py')
+            movement=importlib.util.module_from_spec(movement_spec);movement_spec.loader.exec_module(movement)
+            movement_checks=movement.verify_movement(invoke,read,write,syms,gui,services[2],slots,
+                heap_live,(width,height,left,top))
+            # Route workspace stays unallocated until the first valid map tap.
+            # A failed allocation leaves keyboard navigation available.
+            map_data=0x026b0000
+            write(map_data,bytes(0x12)+b'\x81\0'*(24*15))
+            write(0x027167c0,struct.pack('<I',map_data));write(0x027168e0,bytes(4))
+            write(0x027168d8,bytes((0,0,24,15)));write(0x02716964,bytes(40*4))
+            point=((top+239-104)<<16)|(left+88)
+            before=dict(heap_live);heap_fail[0]=True
+            for message in (1,2):invoke('map_touch',0x1234,message,0,point)
+            assert not heap_fail[0] and heap_live==before
+            for message in (1,2):invoke('map_touch',0x1234,message,0,point)
+            assert sorted(heap_live.values())==sorted([*before.values(),49152])
+            invoke('close_map_input');assert heap_live==before
+            count=len(heap_calls);invoke('close_map_input');assert len(heap_calls)==count
+            # Description pixels are lazy too; low memory retains normal pages.
+            heap_fail[0]=True;invoke('scroll_description',0)
+            assert not heap_fail[0] and heap_live==before
+            invoke('close_display')
+            assert list(heap_live.values())==[65536]
+            count=len(heap_calls);invoke('close_display');assert len(heap_calls)==count
+            # Closing the root call frees its compatibility stack, including
+            # failure before a window exists. Stack allocation can fail safely.
+            heap_fail[0]=True
+            assert invoke('start_restored',handlers={query_width:lambda _:240,
+                query_height:lambda _:160})[4]==0xffffffff
+            assert not heap_live
+            heap_fail[0]=True
+            assert invoke('start_restored')[4]==0xffffffff and not heap_live
             assert r.read(syms['fumu_last_fault'], 4) == bytes(4)
             result = dict(executable_sha256=hashlib.sha256(package).hexdigest(),
                 raw_sha256=hashlib.sha256(raw).hexdigest(),
                 resource_sha256=hashlib.sha256(library).hexdigest(),
+                payload_bytes=len(raw),bss_bytes=syms['__bss_end__']-syms['__bss_start__'],
+                bss_stored_in_file=False,
+                movement_checks=movement_checks,
+                dynamic_memory_checks=dict(display_allocation_failure=True,
+                    display_reopen_reuses_allocation=True,description_lazy_failure=True,
+                    map_workspace_lazy_failure_and_release=True,heap_guards_intact=True,
+                    root_failure_releases_stack=True,stack_allocation_failure=True),
                 display_geometry_checks=geometry_checks,
                 qemu_sha256=hashlib.sha256(qemu.read_bytes()).hexdigest(),
                 checks=['D300 type/magic/payload', 'SDK CRT entry at 0x02700000',
                         'entire BSS reset', 'SDK and recovered service table initialization',
+                        'BSS excluded from file; CRT clears poisoned storage outside loaded payload',
                         'native CreateMainWindow ABI and 240x160 geometry',
                         'callback binding', 'failed-create return path', 'R15 and stack preserved',
                         'original EXE path unchanged; no LIB embedded in EXE',
                         'actual resource initializer opens system/data/game LIB path',
                         'firmware screen-size query before window creation',
-                        'full native frame, font pitch and touch at three screen geometries',
+                        'full native frame, font pitch and touch at five screen geometries',
+                        'packed rotation and unaligned centering fallback',
+                        'coalesced invalidation; one blit inside paint; clean frames do not redraw',
+                        'visible LCD submission and restoration of both firmware paint modes',
+                        'untimed animation submits each dirty frame before waiting for its timer event',
+                        'display allocation failure, bounded heap buffers and cleanup on failed window creation',
+                        'single title key/tap reused without another OS message',
+                        'firmware input yield, internal paint dispatch, idle filtering and original thread-queue selection',
                         '9288S direction/keypad mapping', 'native dialog down/up confirmation',
                         'three same-position dialog taps with delivered events',
                         'outside-origin and drag cancellation',

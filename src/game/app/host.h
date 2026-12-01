@@ -17,6 +17,7 @@ typedef struct
     FumuWord base, workspace;
     void *context;
     FumuWord (*invoke)(void *, FumuGameOperation, const FumuWord arguments[4], FumuWord workspace);
+    FumuWord (*walking_speed)(void *, FumuWord value);
 } FumuGameHost;
 
 #endif

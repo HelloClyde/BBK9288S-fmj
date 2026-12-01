@@ -114,6 +114,7 @@ PLATFORM_SOURCES=(
     "src/platform/9288s/display.c",
     "src/platform/9288s/input.c",
     "src/platform/9288s/map_input.c",
+    "src/platform/9288s/movement_settings.c",
     "src/platform/9288s/menu_input.c",
 )
 SHARED_RUNTIME=("src/compat/9288t/runtime.c",)
