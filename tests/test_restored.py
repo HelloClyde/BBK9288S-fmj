@@ -3431,6 +3431,14 @@ class HostChecks(unittest.TestCase):
         from movement_checks import check_separate_movement_clock
         check_separate_movement_clock(self)
 
+    def test_fast_walking_batch_stops(self):
+        from movement_checks import check_fast_batch_stops
+        check_fast_batch_stops(self)
+
+    def test_end_game_below_speed(self):
+        from movement_checks import check_end_game_below_speed
+        check_end_game_below_speed(self)
+
     def test_resource_initialization_batch(self):
         rng=random.Random(0xbd22);gui=0x02a80000;crt=0x02a90000;fs=0x02aa0000;heap=0x028a0000
         initial=(ROOT/'../tmp/fumu9288t-native/original.exe').read_bytes()[0x248+0x16350:0x248+0x16350+8060]

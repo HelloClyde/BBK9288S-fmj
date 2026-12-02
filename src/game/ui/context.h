@@ -15,6 +15,10 @@ enum
 };
 enum
 {
+    FUMU_WALK_DOUBLE_STEP = 0x100
+};
+enum
+{
     FUMU_INPUT_GAME,
     FUMU_INPUT_TOUCH_LIST,
     FUMU_INPUT_SPELL_MENU,

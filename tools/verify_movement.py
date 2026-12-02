@@ -46,7 +46,7 @@ def verify_movement(invoke, read, write, syms, gui, filesystem, slots, heap_live
     def clear():write(0x02716d6c,bytes(6))
     write(syms['page_input'],struct.pack('<I',3))
     profiles=[]
-    for speed,delay,interval in ((0,40,20),(1,12,8)):
+    for speed,delay,interval in ((0,40,20),(1,6,4)):
         call('cancel_map_movement');call('set_map_walk_speed',speed);timers.clear()
         call('window_proc',0x1234,0x10,80,0)  # rotated down -> logical left
         assert read(0x02716d6c,6)==struct.pack('<IH',0x10,105)
@@ -54,7 +54,7 @@ def verify_movement(invoke, read, write, syms, gui, filesystem, slots, heap_live
         clear();call('window_proc',0x1234,0x10,80,0)
         assert read(0x02716d6c,4)==bytes(4) and timers==[('start',delay)]
         call('window_proc',0x1234,0x144,3,0)
-        assert read(0x02716d6c,6)==struct.pack('<IH',0x148,105)
+        assert read(0x02716d6c,6)==struct.pack('<IH',0x148,105|(0x100 if speed else 0))
         assert timers[-2:]==[('stop',),('start',interval)]
         call('window_proc',0x1234,0x12,80,0)
         clear();count=len(timers);call('window_proc',0x1234,0x144,3,0)
@@ -64,7 +64,7 @@ def verify_movement(invoke, read, write, syms, gui, filesystem, slots, heap_live
     # cancel the new direction. Focus loss and a menu cancel pending repeats.
     call('window_proc',0x1234,0x10,80,0);call('window_proc',0x1234,0x10,72,0)
     call('window_proc',0x1234,0x12,80,0);clear();call('window_proc',0x1234,0x144,3,0)
-    assert read(0x02716d6c,6)==struct.pack('<IH',0x148,106)
+    assert read(0x02716d6c,6)==struct.pack('<IH',0x148,106|0x100)
     call('window_proc',0x1234,0x31,0,0);clear();call('window_proc',0x1234,0x144,3,0)
     assert read(0x02716d6c,4)==bytes(4)
     call('window_proc',0x1234,0x10,80,0)
@@ -92,7 +92,10 @@ def verify_movement(invoke, read, write, syms, gui, filesystem, slots, heap_live
         write(0x027168d8,bytes((camera[0]&255,camera[1]&255,24,15)))
         write(0x02716964,bytes(40*4));clear()
         before=set(heap_live)
-        for message in (1,2):call('map_touch',0x1234,message,0,point(*click))
+        timer_count=len(timers)
+        call('map_touch',0x1234,1,0,point(*click))
+        assert read(0x02716d6c,4)==bytes(4) and len(timers)==timer_count,name
+        call('map_touch',0x1234,2,0,point(*click))
         assert read(0x02716d6c,6)==struct.pack('<IH',0x148,0),name
         buffers=set(heap_live)-before;assert len(buffers)==1
         address=buffers.pop();assert heap_live[address]==49152
@@ -108,8 +111,16 @@ def verify_movement(invoke, read, write, syms, gui, filesystem, slots, heap_live
         else:assert goal in ((9,6),(11,6),(10,5),(10,7)),(name,goal)
         route_checks.append(dict(case=name,goal=list(goal),steps=len(path)-1))
     call('close_map_input')
+    clear();call('map_touch',0x1234,1,0,point(104,88))
+    call('map_walk_timer',0x1234,1)
+    assert read(0x02716d6c,4)==bytes(4),'press must not move before release'
+    call('map_touch',0x1234,4,0,point(120,88))
+    call('map_touch',0x1234,2,0,point(104,88))
+    assert read(0x02716d6c,4)==bytes(4),'dragged press must discard prepared route'
+    call('close_map_input')
     write(gui+slots['SetTimer'],struct.pack('<I',0x026e0000))
     write(gui+slots['KillTimer'],struct.pack('<I',0x026e0000))
     return dict(profiles=profiles,settings_roundtrip=True,invalid_settings_fall_back=True,
                 duplicate_keydown_ignored=True,release_turn_focus_menu_cancel=True,
-                nearest_reachable_routes=route_checks)
+                nearest_reachable_routes=route_checks,press_prepares_without_moving=True,
+                drag_discards_prepared_route=True,rapid_steps_per_tick=2)

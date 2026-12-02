@@ -33,6 +33,8 @@ T_WORD read_paged_message(T_WORD filter, void *message, enum InputMode mode)
     if (mode != INPUT_DESCRIPTION && mode != INPUT_SPELL_TARGET)
         hide_description();
     page_input = mode;
+    if (mode == INPUT_DIALOG || mode == INPUT_MAP)
+        pace_animation_frame();
     T_WORD result = native_read_message(filter, message);
     page_input = INPUT_NORMAL;
     return result;

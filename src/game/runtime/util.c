@@ -1,4 +1,5 @@
 #include "game/runtime/util.h"
+#include <stddef.h>
 
 /* High-level equivalents confirmed against the original routines. The adapter
  * below also preserves their observable register/flag side effects. */
@@ -12,12 +13,25 @@ FumuWord fumu_string_length(const unsigned char *text)
 void fumu_copy_bytes(unsigned char *out, const unsigned char *in, FumuWord count)
 {
     /* Forward copying is intentional: this is the original memcpy behavior. */
-    for (FumuWord i = 0; i < count; ++i)
+    FumuWord i = 0;
+    if (!(((size_t)out | (size_t)in) & 3) && count >= 4)
+        for (; i <= count - 4; i += 4)
+            ((FumuFull *)(void *)(out + i))->v = ((const FumuFull *)(const void *)(in + i))->v;
+    for (; i < count; ++i)
         out[i] = in[i];
 }
 void fumu_fill_bytes(unsigned char *out, unsigned char value, FumuWord count)
 {
-    for (FumuWord i = 0; i < count; ++i)
+    FumuWord i = 0;
+    while (i < count && ((size_t)(out + i) & 3))
+        out[i++] = value;
+    if (count >= 4)
+    {
+        FumuWord packed = (FumuWord)value * 0x01010101u;
+        for (; i <= count - 4; i += 4)
+            ((FumuFull *)(void *)(out + i))->v = packed;
+    }
+    for (; i < count; ++i)
         out[i] = value;
 }
 unsigned char *fumu_string_copy(unsigned char *out, const unsigned char *in)

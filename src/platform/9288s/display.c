@@ -1,5 +1,6 @@
 #include "platform/9288s/display.h"
 #include "compat/9288t/native_api.h"
+#include "game/runtime/util.h"
 #include "platform/9288s/context.h"
 #include "platform/9288s/coordinates.h"
 #include "platform/9288s/memory.h"
@@ -26,6 +27,12 @@ static int frame_ready;
 static int paint_pending;
 static int defer_paint;
 static int pen_x, pen_y;
+static struct
+{
+    unsigned char *pixels;
+    unsigned short *codes;
+    int width, height, pitch;
+} font_cache;
 static struct
 {
     int visible, cached, rasterizing;
@@ -155,6 +162,37 @@ static int draw_virtual_picture(int x, int y, int w, int h, const unsigned char 
         return 0;
 
     int image_pitch = (w + 3) / 4;
+    if (!((left | x | (right - left)) & 3))
+    {
+        for (int row = top; row < bottom; ++row)
+        {
+            const unsigned char *source = image + (row - y) * image_pitch + (left - x) / 4;
+            unsigned char *destination = frame + row * GAME_PITCH + left / 4;
+            for (int byte = 0; byte < (right - left) / 4; ++byte)
+            {
+                unsigned char value = source[byte];
+                switch (mode)
+                {
+                case 1:
+                    value |= destination[byte];
+                    break;
+                case 2:
+                    value &= destination[byte];
+                    break;
+                case 3:
+                    value ^= 0xff;
+                    break;
+                case 4:
+                    value = destination[byte] ^ 0xff;
+                    break;
+                default:
+                    break;
+                }
+                destination[byte] = value;
+            }
+        }
+        return 0;
+    }
     for (int row = top; row < bottom; ++row)
     {
         const unsigned char *source = image + (row - y) * image_pitch;
@@ -204,8 +242,7 @@ static void draw_complete_frame(T_GUI_HDC dc, const unsigned char *frame)
     (void)dc;
     if (defer_paint)
         return;
-    for (unsigned int i = 0; i < GAME_BYTES; ++i)
-        canvas[i] = frame[i];
+    fumu_copy_bytes(canvas, frame, GAME_BYTES);
     dirty = 1;
     present();
 }
@@ -220,7 +257,12 @@ static void fill_box(T_GUI_HDC dc, T_WORD x, T_WORD y, T_WORD w, T_WORD h)
     for (int row = top; row < bottom; ++row)
     {
         unsigned char *line = canvas + row * GAME_PITCH;
-        for (int column = left; column < right; ++column)
+        int column = left;
+        for (; column < right && (column & 3); ++column)
+            write_pixel(line, column, color);
+        for (; column + 4 <= right; column += 4)
+            line[column / 4] = (unsigned char)((color & 3) * 0x55);
+        for (; column < right; ++column)
             write_pixel(line, column, color);
     }
     dirty = 1;
@@ -317,6 +359,44 @@ static void rectangle(T_GUI_HDC dc, T_WORD x1, T_WORD y1, T_WORD x2, T_WORD y2)
     move_to(dc, old_x, old_y);
 }
 
+static void prepare_font_cache(int width, int height)
+{
+    if (font_cache.pixels && font_cache.width == width && font_cache.height == height)
+        return;
+    platform_release(font_cache.pixels);
+    font_cache.width = width;
+    font_cache.height = height;
+    font_cache.pitch = (width * 2 + 3) / 4;
+    unsigned int bytes = font_cache.pitch * height * 64;
+    font_cache.pixels = platform_allocate(bytes + 64 * sizeof(unsigned short));
+    font_cache.codes = 0;
+    if (font_cache.pixels)
+    {
+        font_cache.codes = (unsigned short *)(void *)(font_cache.pixels + bytes);
+        for (unsigned int i = 0; i < 64; ++i)
+            font_cache.codes[i] = 0;
+    }
+}
+
+static void copy_glyph_row(unsigned char *destination, int x, const unsigned char *source,
+                           int width)
+{
+    unsigned int shift = (x & 3) * 2;
+    destination += x / 4;
+    if (!shift)
+        for (int i = 0; i < width / 4; ++i)
+            destination[i] = source[i];
+    else
+    {
+        unsigned int low = 0xffu >> shift, high = 0xffu << (8 - shift);
+        for (int i = 0; i < width / 4; ++i)
+        {
+            destination[i] = (destination[i] & ~low) | (source[i] >> shift);
+            destination[i + 1] = (destination[i + 1] & ~high) | (source[i] << (8 - shift));
+        }
+    }
+}
+
 static T_WORD draw_text(T_GUI_HDC dc, T_WORD x, T_WORD y, const T_BYTE *text, T_WORD length)
 {
     (void)dc;
@@ -329,10 +409,10 @@ static T_WORD draw_text(T_GUI_HDC dc, T_WORD x, T_WORD y, const T_BYTE *text, T_
 
     unsigned char *frame = description.rasterizing ? description.raster : canvas;
     int height = description.rasterizing ? DESCRIPTION_HEIGHT : HEIGHT;
-    /* The 600 font raster uses zero for glyph strokes in the scratch bitmap. */
-    T_GUI_PIXEL old_color =
-        firmware->SetTextColor(screen_dc, firmware->RGB2Pixel(screen_dc, 255, 255, 255));
-    T_WORD old_mode = firmware->SetBkMode(screen_dc, BM_TRANSPARENT);
+    prepare_font_cache(char_width, glyph_height);
+    T_GUI_PIXEL old_color = 0;
+    T_WORD old_mode = 0;
+    int font_state_changed = 0;
     int drawn = 0;
     for (int offset = 0; (length < 0 || offset < length) && text[offset];)
     {
@@ -343,15 +423,46 @@ static T_WORD draw_text(T_GUI_HDC dc, T_WORD x, T_WORD y, const T_BYTE *text, T_
             glyph[1] = text[offset++];
             glyph_width *= 2;
         }
-        for (int i = 0; i < glyph_height * fumu_display.pitch; ++i)
-            glyphs[i] = 0xff;
-        firmware->SysPrintString(screen_dc, 0, 0, glyph, glyphs);
+        unsigned int code = glyph[0] | ((unsigned int)glyph[1] << 8);
+        unsigned int slot = (code + (code >> 8) * 33) & 63;
+        unsigned char *cached =
+            font_cache.pixels ? font_cache.pixels + slot * font_cache.pitch * glyph_height : 0;
+        if (!cached || font_cache.codes[slot] != code)
+        {
+            if (!font_state_changed)
+            {
+                old_color = firmware->SetTextColor(screen_dc,
+                                                   firmware->RGB2Pixel(screen_dc, 255, 255, 255));
+                old_mode = firmware->SetBkMode(screen_dc, BM_TRANSPARENT);
+                font_state_changed = 1;
+            }
+            fumu_fill_bytes(glyphs, 0xff, glyph_height * fumu_display.pitch);
+            firmware->SysPrintString(screen_dc, 0, 0, glyph, glyphs);
+            if (cached)
+            {
+                for (int row = 0; row < glyph_height; ++row)
+                    for (int byte = 0; byte < font_cache.pitch; ++byte)
+                    {
+                        unsigned int value = glyphs[row * fumu_display.pitch + byte];
+                        value = (value | (value >> 1)) & 0x55;
+                        cached[row * font_cache.pitch + byte] = value | (value << 1);
+                    }
+                font_cache.codes[slot] = code;
+            }
+        }
         for (int row = 0; row < glyph_height; ++row)
         {
             if ((unsigned int)(y + row) >= (unsigned int)height)
                 continue;
             unsigned char *destination = frame + (y + row) * GAME_PITCH;
-            const unsigned char *source = glyphs + row * fumu_display.pitch;
+            const unsigned char *source =
+                cached ? cached + row * font_cache.pitch : glyphs + row * fumu_display.pitch;
+            int left = x + drawn;
+            if (cached && !(glyph_width & 3) && left >= 0 && left + glyph_width <= WIDTH)
+            {
+                copy_glyph_row(destination, left, source, glyph_width);
+                continue;
+            }
             for (int col = 0; col < glyph_width; ++col)
             {
                 unsigned int px = x + drawn + col;
@@ -364,8 +475,11 @@ static T_WORD draw_text(T_GUI_HDC dc, T_WORD x, T_WORD y, const T_BYTE *text, T_
         if (x + drawn >= WIDTH)
             break;
     }
-    firmware->SetBkMode(screen_dc, old_mode);
-    firmware->SetTextColor(screen_dc, old_color);
+    if (font_state_changed)
+    {
+        firmware->SetBkMode(screen_dc, old_mode);
+        firmware->SetTextColor(screen_dc, old_color);
+    }
     if (!description.rasterizing)
         dirty = 1;
     return drawn;
@@ -501,6 +615,9 @@ void close_display(void)
     description.visible = description.cached = description.rasterizing = 0;
     platform_release(canvas);
     canvas = glyphs = lcd_frame = 0;
+    platform_release(font_cache.pixels);
+    font_cache.pixels = 0;
+    font_cache.codes = 0;
 }
 
 void repaint_display(T_GUI_HWND window)

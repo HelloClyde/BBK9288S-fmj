@@ -24,8 +24,9 @@ void fumu_open_map_menu(const FumuGameHost *h)
     fumu_copy_bytes(ws->system_menu, FUMU_ADDRESS(h->base + 0x0271788c), 34);
     if (h->walking_speed)
     {
-        /* GBK: 走路速度; 标准, 迅速. Keep the original three menu entries. */
-        fumu_copy_bytes(ws->system_menu + 24,
+        /* Put walking speed above the final End Game command. */
+        fumu_copy_bytes(ws->system_menu + 24, ws->system_menu + 16, 8);
+        fumu_copy_bytes(ws->system_menu + 16,
                         (const unsigned char *)"\xd7\xdf\xc2\xb7\xcb\xd9\xb6\xc8", 8);
         ws->system_menu[32] = 0;
     }
@@ -123,9 +124,9 @@ void fumu_open_map_menu(const FumuGameHost *h)
                 }
                 return;
             }
-            if (choice == 2)
+            if (choice == (h->walking_speed ? 3 : 2))
                 *fumu_game_error(h) = 253;
-            if (choice == 3 && h->walking_speed)
+            if (choice == 2 && h->walking_speed)
             {
                 unsigned char speed = (unsigned char)h->walking_speed(h->context, FUMU_WALK_QUERY);
                 ws->sub_first = 0;

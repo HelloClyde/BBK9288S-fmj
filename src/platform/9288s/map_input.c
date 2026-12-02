@@ -43,6 +43,8 @@ static void start_walk_timer(unsigned int interval)
 
 unsigned int set_map_walk_speed(unsigned int value)
 {
+    if (value == FUMU_WALK_CONTINUE_TICK)
+        return walk_timer_running && !map_route.pressed && (held_direction || map_route.tiles);
     unsigned int result = walking_speed_setting(value);
     if (value <= FUMU_WALK_RAPID && walk_timer_running)
         start_walk_timer(held_direction && !repeating ? walking_repeat_delay()
@@ -89,6 +91,8 @@ int map_key(T_WORD message, T_GUI_WPARAM key, int map_active)
 
 T_WORD map_walk_timer(T_GUI_HWND window, int map_active)
 {
+    if (map_route.pressed || !walk_timer_running)
+        return 0;
     if (!map_active || (!held_direction && !map_route.tiles))
     {
         cancel_map_movement();
@@ -99,8 +103,10 @@ T_WORD map_walk_timer(T_GUI_HWND window, int map_active)
         repeating = 1;
         start_walk_timer(walking_step_interval());
     }
-    route_step_ready = map_route.tiles != 0;
-    return game_proc(window, FUMU_EVENT_WALK, held_direction, 0);
+    unsigned int rapid = walking_speed_setting(FUMU_WALK_QUERY) == FUMU_WALK_RAPID;
+    route_step_ready = map_route.tiles ? (rapid ? 2 : 1) : 0;
+    return game_proc(window, FUMU_EVENT_WALK, held_direction | (rapid ? FUMU_WALK_DOUBLE_STEP : 0),
+                     0);
 }
 
 static const signed char route_dx[] = {-1, 1, 0, 0};
@@ -155,33 +161,24 @@ static void plan_map_route(int screen_x, int screen_y)
             return;
         map_route.queue = (unsigned short *)(void *)(map_route.directions + MAP_CELLS);
     }
-    for (int i = 0; i < MAP_CELLS; ++i)
+    /* Only rows belonging to this map can be visited. */
+    for (int i = 0; i < MAP_SIDE * height; ++i)
         map_route.directions[i] = 0;
     for (int i = 0; i < 40; ++i)
     {
         const NativeMapNpc *npc = native_map_npcs[i];
-        if (npc && npc->x < MAP_SIDE && npc->y < MAP_SIDE)
+        if (npc && npc->x < width && npc->y < height)
             map_route.directions[npc->y * MAP_SIDE + npc->x] = 0xff;
     }
     int goal = start;
-    unsigned int best = 0xffffffffu;
     int head = 0, tail = 1;
+    int found = 0;
     map_route.queue[0] = start;
     map_route.directions[start] = 0xff;
-    while (head < tail)
+    while (head < tail && !found)
     {
         int cell = map_route.queue[head++];
         int x = cell % MAP_SIDE, y = cell / MAP_SIDE;
-        int dx = x * TILE_SIZE + TILE_SIZE / 2 - target_x;
-        int dy = y * TILE_SIZE + TILE_SIZE / 2 - target_y;
-        unsigned int distance = (unsigned int)(dx * dx + dy * dy);
-        if (distance < best)
-        {
-            best = distance;
-            goal = cell;
-        }
-        if (cell == requested)
-            break;
         for (int d = 0; d < 4; ++d)
         {
             x = cell % MAP_SIDE + route_dx[d];
@@ -197,6 +194,29 @@ static void plan_map_route(int screen_x, int screen_y)
                 continue;
             map_route.directions[next] = d + 1;
             map_route.queue[tail++] = next;
+            if (next == requested)
+            {
+                found = 1;
+                break;
+            }
+        }
+    }
+    if (found)
+        goal = requested;
+    else
+    {
+        unsigned int best = 0xffffffffu;
+        for (int i = 0; i < tail; ++i)
+        {
+            int cell = map_route.queue[i];
+            int dx = (cell % MAP_SIDE) * TILE_SIZE + TILE_SIZE / 2 - target_x;
+            int dy = (cell / MAP_SIDE) * TILE_SIZE + TILE_SIZE / 2 - target_y;
+            unsigned int distance = (unsigned int)(dx * dx + dy * dy);
+            if (distance < best)
+            {
+                best = distance;
+                goal = cell;
+            }
         }
     }
     if (goal == start)
@@ -214,15 +234,13 @@ static void plan_map_route(int screen_x, int screen_y)
     map_route.directions[start] = forward;
     map_route.tiles = tiles;
     map_route.next = start;
-    route_step_ready = 1;
-    start_walk_timer(walking_step_interval());
 }
 
 T_WORD walk_map_step(unsigned char *held_key)
 {
     if (*held_key || !map_route.tiles || !route_step_ready)
         return native_map_step(held_key);
-    route_step_ready = 0;
+    --route_step_ready;
 
     int cell = map_player_tile();
     if (map_route.tiles != map_tiles() || cell != map_route.next)
@@ -269,19 +287,26 @@ T_WORD map_touch(T_GUI_HWND window, T_WORD msg, T_GUI_WPARAM flags, T_GUI_LPARAM
         map_route.pressed = 1;
         map_route.x = x;
         map_route.y = y;
+        /* Prepare during the press, so release can execute the first step
+         * without a search. Drag cancellation still prevents movement. */
+        plan_map_route(x, y);
     }
     else if (tap_moved(x, y, map_route.x, map_route.y))
     {
-        map_route.pressed = 0;
+        cancel_map_touch();
     }
     else if (msg == MSG_LBUTTONUP)
     {
         if (map_route.pressed)
         {
-            plan_map_route(x, y);
+            if (map_route.tiles &&
+                (map_route.tiles != map_tiles() || map_route.next != map_player_tile()))
+                plan_map_route(x, y);
             if (map_route.tiles)
             {
                 map_route.pressed = 0;
+                route_step_ready = 1;
+                start_walk_timer(walking_step_interval());
                 return game_proc(window, FUMU_EVENT_WALK, 0, 0);
             }
         }

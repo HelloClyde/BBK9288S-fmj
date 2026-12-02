@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "target": "BBK9288S",
   "repository": "HelloClyde/BBK9288S-fmj",
   "sdk_repository": "HelloClyde/BBK9288S-sdk",
@@ -21,8 +21,8 @@
     }
   },
   "build": {
-    "recovered_sha256": "61429b37dd2c16d77a244a40bb49403cbc5eaf9bc73c9be0fafbdefe6bb5af16",
-    "code_bytes": 325912,
+    "recovered_sha256": "1dc11e4bc8fd320d3b35efadcc9fa2aac5f0d48d13f3691ba15b713353eecd00",
+    "code_bytes": 327552,
     "memory_limit_bytes": 1048576,
     "resource_bytes": 701577,
     "resource_storage": "external",
@@ -33,16 +33,16 @@
     "original_code_range_zeroed": true,
     "resource_library_identical": true
   },
-  "executable_bytes": 326696,
+  "executable_bytes": 328336,
   "category": "娱乐",
   "magic": "0x12345678",
   "display": "240x160 game canvas; native LCD geometry queried from firmware",
   "native_component": {
-    "executable_sha256": "61429b37dd2c16d77a244a40bb49403cbc5eaf9bc73c9be0fafbdefe6bb5af16",
-    "raw_sha256": "ee023ec0a95dd7d0ccdf3de7a1f614df50217796c5189fb4facedd0ab5bbcff9",
+    "executable_sha256": "1dc11e4bc8fd320d3b35efadcc9fa2aac5f0d48d13f3691ba15b713353eecd00",
+    "raw_sha256": "ac5b21aa83a291c1d23faa326eb701de219f5a40b5c29c76b9ece3acd7f9eb4a",
     "resource_sha256": "861e9db104ded6dae51db020a08b0595d62ed2404e9916904562028f72b32931",
-    "payload_bytes": 325912,
-    "bss_bytes": 2400,
+    "payload_bytes": 327552,
+    "bss_bytes": 2420,
     "bss_stored_in_file": false,
     "movement_checks": {
       "profiles": [
@@ -53,8 +53,8 @@
         },
         {
           "speed": 1,
-          "first_repeat_ticks": 12,
-          "step_ticks": 8
+          "first_repeat_ticks": 6,
+          "step_ticks": 4
         }
       ],
       "settings_roundtrip": true,
@@ -126,7 +126,14 @@
           ],
           "steps": 3
         }
-      ]
+      ],
+      "press_prepares_without_moving": true,
+      "drag_discards_prepared_route": true,
+      "rapid_steps_per_tick": 2
+    },
+    "rendering_checks": {
+      "packed_bitmap_vectors": 30,
+      "packed_fill_vectors": 12
     },
     "dynamic_memory_checks": {
       "display_allocation_failure": true,
@@ -207,6 +214,7 @@
       "packed rotation and unaligned centering fallback",
       "coalesced invalidation; one blit inside paint; clean frames do not redraw",
       "visible LCD submission and restoration of both firmware paint modes",
+      "dialog and map flush before waiting; cached fonts match at all alignments and clipping edges",
       "untimed animation submits each dirty frame before waiting for its timer event",
       "display allocation failure, bounded heap buffers and cleanup on failed window creation",
       "single title key/tap reused without another OS message",
@@ -220,20 +228,20 @@
     "gui_rendering": "not tested",
     "hardware": "not tested"
   },
-  "host_test_groups": 120,
-  "host_seconds": 170.13,
+  "host_test_groups": 122,
+  "host_seconds": 248.414,
   "handwritten_files_formatted": 169,
   "production_sources": 88,
   "host_sources": 78,
   "original_gui_rendering_verified": true,
   "hardware_verified": false,
-  "package_sha256": "42ec57abe1ed401cea77d0886da66e4096df581aeeb7572f502bbd4a1847110c",
+  "package_sha256": "a329383548463b39d47c180e837fc5d08c0184ee5d59950db42309f65a007281",
   "v600_build": {
-    "sha256": "940e2d7d7ead40bcd3b4a6d0660e734315eb09f7bcde40e553c168846838127f",
-    "bytes": 1030422,
+    "sha256": "703a9a7c35f7b384f5e7ad5335c974acb4b364508ee896060022a04b77eda313",
+    "bytes": 1032082,
     "category": "游戏",
     "magic": "0xD500",
-    "scope": "build and resource audit; no new full-firmware test"
+    "scope": "Build and resource audit; no new V600 full-firmware test."
   },
   "build_history": [
     {
@@ -779,6 +787,323 @@
           "startup-final-reexited": "4d1c7dd202b727953bec875d42dad3cea0dc2bcfb32714c66819ad4f927aeb61"
         }
       }
+    },
+    {
+      "date": "2026-11-30",
+      "build": {
+        "recovered_sha256": "61429b37dd2c16d77a244a40bb49403cbc5eaf9bc73c9be0fafbdefe6bb5af16",
+        "code_bytes": 325912,
+        "memory_limit_bytes": 1048576,
+        "resource_bytes": 701577,
+        "resource_storage": "external",
+        "resource_sha256": "861e9db104ded6dae51db020a08b0595d62ed2404e9916904562028f72b32931",
+        "initialized_data_bytes": 8060,
+        "original_text_bytes": 90960,
+        "original_text_embedded": false,
+        "original_code_range_zeroed": true,
+        "resource_library_identical": true
+      },
+      "executable_bytes": 326696,
+      "native_component": {
+        "executable_sha256": "61429b37dd2c16d77a244a40bb49403cbc5eaf9bc73c9be0fafbdefe6bb5af16",
+        "raw_sha256": "ee023ec0a95dd7d0ccdf3de7a1f614df50217796c5189fb4facedd0ab5bbcff9",
+        "resource_sha256": "861e9db104ded6dae51db020a08b0595d62ed2404e9916904562028f72b32931",
+        "payload_bytes": 325912,
+        "bss_bytes": 2400,
+        "bss_stored_in_file": false,
+        "movement_checks": {
+          "profiles": [
+            {
+              "speed": 0,
+              "first_repeat_ticks": 40,
+              "step_ticks": 20
+            },
+            {
+              "speed": 1,
+              "first_repeat_ticks": 12,
+              "step_ticks": 8
+            }
+          ],
+          "settings_roundtrip": true,
+          "invalid_settings_fall_back": true,
+          "duplicate_keydown_ignored": true,
+          "release_turn_focus_menu_cancel": true,
+          "nearest_reachable_routes": [
+            {
+              "case": "left outside",
+              "goal": [
+                4,
+                3
+              ],
+              "steps": 5
+            },
+            {
+              "case": "right letterbox",
+              "goal": [
+                14,
+                3
+              ],
+              "steps": 9
+            },
+            {
+              "case": "top outside",
+              "goal": [
+                6,
+                2
+              ],
+              "steps": 4
+            },
+            {
+              "case": "bottom letterbox",
+              "goal": [
+                6,
+                9
+              ],
+              "steps": 5
+            },
+            {
+              "case": "negative camera and map border",
+              "goal": [
+                18,
+                2
+              ],
+              "steps": 2
+            },
+            {
+              "case": "right map border",
+              "goal": [
+                19,
+                2
+              ],
+              "steps": 1
+            },
+            {
+              "case": "disconnected goal",
+              "goal": [
+                8,
+                7
+              ],
+              "steps": 3
+            },
+            {
+              "case": "blocked target",
+              "goal": [
+                10,
+                5
+              ],
+              "steps": 3
+            }
+          ]
+        },
+        "dynamic_memory_checks": {
+          "display_allocation_failure": true,
+          "display_reopen_reuses_allocation": true,
+          "description_lazy_failure": true,
+          "map_workspace_lazy_failure_and_release": true,
+          "heap_guards_intact": true,
+          "root_failure_releases_stack": true,
+          "stack_allocation_failure": true
+        },
+        "display_geometry_checks": [
+          {
+            "width": 240,
+            "height": 160,
+            "pitch": 60,
+            "rotated": false,
+            "full_frame_matches": true,
+            "glyph_matches": true,
+            "touch_matches": true,
+            "paint_blit_precedes_end_paint": true
+          },
+          {
+            "width": 320,
+            "height": 240,
+            "pitch": 80,
+            "rotated": false,
+            "full_frame_matches": true,
+            "glyph_matches": true,
+            "touch_matches": true,
+            "paint_blit_precedes_end_paint": true
+          },
+          {
+            "width": 160,
+            "height": 240,
+            "pitch": 40,
+            "rotated": true,
+            "full_frame_matches": true,
+            "glyph_matches": true,
+            "touch_matches": true,
+            "paint_blit_precedes_end_paint": true
+          },
+          {
+            "width": 244,
+            "height": 164,
+            "pitch": 61,
+            "rotated": false,
+            "full_frame_matches": true,
+            "glyph_matches": true,
+            "touch_matches": true,
+            "paint_blit_precedes_end_paint": true
+          },
+          {
+            "width": 166,
+            "height": 244,
+            "pitch": 42,
+            "rotated": true,
+            "full_frame_matches": true,
+            "glyph_matches": true,
+            "touch_matches": true,
+            "paint_blit_precedes_end_paint": true
+          }
+        ],
+        "qemu_sha256": "b6fba0350f667b15147bdd2f7a5c7f17c3b22213abc15f45658d3744c6a8071c",
+        "checks": [
+          "D300 type/magic/payload",
+          "SDK CRT entry at 0x02700000",
+          "entire BSS reset",
+          "SDK and recovered service table initialization",
+          "BSS excluded from file; CRT clears poisoned storage outside loaded payload",
+          "native CreateMainWindow ABI and 240x160 geometry",
+          "callback binding",
+          "failed-create return path",
+          "R15 and stack preserved",
+          "original EXE path unchanged; no LIB embedded in EXE",
+          "actual resource initializer opens system/data/game LIB path",
+          "firmware screen-size query before window creation",
+          "full native frame, font pitch and touch at five screen geometries",
+          "packed rotation and unaligned centering fallback",
+          "coalesced invalidation; one blit inside paint; clean frames do not redraw",
+          "visible LCD submission and restoration of both firmware paint modes",
+          "untimed animation submits each dirty frame before waiting for its timer event",
+          "display allocation failure, bounded heap buffers and cleanup on failed window creation",
+          "single title key/tap reused without another OS message",
+          "firmware input yield, internal paint dispatch, idle filtering and original thread-queue selection",
+          "9288S direction/keypad mapping",
+          "native dialog down/up confirmation",
+          "three same-position dialog taps with delivered events",
+          "outside-origin and drag cancellation",
+          "no unknown-call fault"
+        ],
+        "gui_rendering": "not tested",
+        "hardware": "not tested"
+      },
+      "host_test_groups": 120,
+      "host_seconds": 170.13,
+      "package_sha256": "42ec57abe1ed401cea77d0886da66e4096df581aeeb7572f502bbd4a1847110c",
+      "v600_build": {
+        "sha256": "940e2d7d7ead40bcd3b4a6d0660e734315eb09f7bcde40e553c168846838127f",
+        "bytes": 1030422,
+        "category": "游戏",
+        "magic": "0xD500",
+        "scope": "build and resource audit; no new full-firmware test"
+      },
+      "original_gui_rendering_scope": {
+        "hold_profiles": {
+          "standard": {
+            "label": "standard",
+            "timer_ticks": [
+              0.10592180000094231,
+              0.18264860000635963,
+              0.23170879999815952,
+              0.2826832999999169,
+              0.33346560000791214,
+              0.3828646000038134,
+              0.4343756000016583,
+              0.48481990001164377,
+              0.5359942000068258,
+              0.5874516000039876
+            ],
+            "speed": 0,
+            "held_seconds": 0.5944352000078652,
+            "first_repeat_seconds": 0.10592180000094231,
+            "median_repeat_seconds": 0.050974500001757406
+          },
+          "rapid": {
+            "label": "rapid",
+            "timer_ticks": [
+              0.03384129999903962,
+              0.058624700002837926,
+              0.0833802000124706,
+              0.10865510000439826,
+              0.1348137000022689,
+              0.15941530000418425,
+              0.18542510000406764,
+              0.21684440001263283,
+              0.23551420000148937,
+              0.2620279000111623,
+              0.28659390000393614,
+              0.312130000005709,
+              0.3373384000005899,
+              0.3626984000002267,
+              0.3875181000039447,
+              0.4131560000096215,
+              0.43801140000869054,
+              0.46340480000071693,
+              0.4898583000031067,
+              0.5149492000055034,
+              0.5402714000083506,
+              0.5650036000006367,
+              0.5901699000096414
+            ],
+            "speed": 1,
+            "held_seconds": 0.6102740000060294,
+            "first_repeat_seconds": 0.03384129999903962,
+            "median_repeat_seconds": 0.02524164999340428
+          }
+        },
+        "hold_timing_scope": "emulator with debugger observation; callbacks may occur at blocked tiles; not hardware timings",
+        "released_position_unchanged": true,
+        "settings_restored_after_restart": {
+          "speed_after_application_restart": 1
+        },
+        "configuration_file": {
+          "path": "A:\\系统\\数据\\伏魔记.cfg",
+          "hex": "464d4a0101a4",
+          "bytes": 6
+        },
+        "outside_click_observed": {
+          "camera": [
+            4,
+            254,
+            24,
+            15
+          ],
+          "goal": [
+            11,
+            3
+          ],
+          "click": [
+            20,
+            1
+          ],
+          "frame_matches_visible_lcd": true,
+          "error": 0,
+          "fault": 0,
+          "speed": 1
+        },
+        "outside_click_reference": {
+          "click": [
+            20,
+            1
+          ],
+          "nearest_reachable": [
+            [
+              11,
+              3
+            ]
+          ],
+          "squared_distance": 7585,
+          "steps": [
+            10
+          ]
+        },
+        "reference_reachable_count": 87,
+        "captures": {
+          "走路速度-系统菜单.png": "bd9c83b26d10091e09fdd59b840b44768e666eedd71fa1761d28b4ea60daa0f7",
+          "走路速度-档位选择.png": "354c698a3797e344528f892c8041b62b24a519ae9169bbada336830217544cfd"
+        }
+      },
+      "current_validation": "走路速度与寻路验证.json"
     }
   ],
   "resource_bytes": 701577,
@@ -822,111 +1147,109 @@
     "limitation": "Not a complete original 9288S firmware test or a hardware test; 240x160 and 320x240 output also checked with controlled native service mocks."
   },
   "original_gui_rendering_scope": {
-    "hold_profiles": {
-      "standard": {
-        "label": "standard",
-        "timer_ticks": [
-          0.10592180000094231,
-          0.18264860000635963,
-          0.23170879999815952,
-          0.2826832999999169,
-          0.33346560000791214,
-          0.3828646000038134,
-          0.4343756000016583,
-          0.48481990001164377,
-          0.5359942000068258,
-          0.5874516000039876
-        ],
-        "speed": 0,
-        "held_seconds": 0.5944352000078652,
-        "first_repeat_seconds": 0.10592180000094231,
-        "median_repeat_seconds": 0.050974500001757406
+    "kernel": "0100200608021118",
+    "kernel_sha256": "767d4ac9f9c80a6c007014bbdfa6969bb3e12274b6a893da409982490265df9b",
+    "executable_sha256": "1dc11e4bc8fd320d3b35efadcc9fa2aac5f0d48d13f3691ba15b713353eecd00",
+    "unmodified_d300_loaded_from_nand": true,
+    "ram_code_injected": false,
+    "dialog_profile": [
+      {
+        "script_before": 945,
+        "font_requests": 0,
+        "seconds_to_next_dialog_wait": 0.01461450001806952,
+        "script_after": 974
       },
-      "rapid": {
-        "label": "rapid",
-        "timer_ticks": [
-          0.03384129999903962,
-          0.058624700002837926,
-          0.0833802000124706,
-          0.10865510000439826,
-          0.1348137000022689,
-          0.15941530000418425,
-          0.18542510000406764,
-          0.21684440001263283,
-          0.23551420000148937,
-          0.2620279000111623,
-          0.28659390000393614,
-          0.312130000005709,
-          0.3373384000005899,
-          0.3626984000002267,
-          0.3875181000039447,
-          0.4131560000096215,
-          0.43801140000869054,
-          0.46340480000071693,
-          0.4898583000031067,
-          0.5149492000055034,
-          0.5402714000083506,
-          0.5650036000006367,
-          0.5901699000096414
-        ],
-        "speed": 1,
-        "held_seconds": 0.6102740000060294,
-        "first_repeat_seconds": 0.03384129999903962,
-        "median_repeat_seconds": 0.02524164999340428
+      {
+        "script_before": 974,
+        "font_requests": 3,
+        "seconds_to_next_dialog_wait": 0.01676119997864589,
+        "script_after": 1003
+      },
+      {
+        "script_before": 1003,
+        "font_requests": 5,
+        "seconds_to_next_dialog_wait": 0.016758699988713488,
+        "script_after": 1035
       }
-    },
-    "hold_timing_scope": "emulator with debugger observation; callbacks may occur at blocked tiles; not hardware timings",
-    "released_position_unchanged": true,
-    "settings_restored_after_restart": {
-      "speed_after_application_restart": 1
-    },
-    "configuration_file": {
-      "path": "A:\\系统\\数据\\伏魔记.cfg",
-      "hex": "464d4a0101a4",
-      "bytes": 6
-    },
-    "outside_click_observed": {
+    ],
+    "touch_profile": {
       "camera": [
-        4,
+        12,
         254,
         24,
         15
       ],
-      "goal": [
-        11,
+      "hero": [
+        19,
         3
       ],
-      "click": [
-        20,
-        1
-      ],
-      "frame_matches_visible_lcd": true,
+      "speed": 1,
       "error": 0,
       "fault": 0,
-      "speed": 1
-    },
-    "outside_click_reference": {
+      "frame_matches_visible_lcd": true,
       "click": [
         20,
         1
       ],
-      "nearest_reachable": [
-        [
-          11,
-          3
-        ]
+      "expected_goal": [
+        13,
+        3
       ],
-      "squared_distance": 7585,
-      "steps": [
-        10
-      ]
+      "expected_steps": 10,
+      "reachable_count": 87,
+      "press_route_preparation_seconds": 0.004274900013115257,
+      "press_did_not_move": true,
+      "release_to_first_frame_seconds": 0.010896599997067824,
+      "first_frame": {
+        "camera": [
+          11,
+          254,
+          24,
+          15
+        ],
+        "hero": [
+          18,
+          3
+        ],
+        "speed": 1,
+        "error": 0,
+        "fault": 0,
+        "frame_matches_visible_lcd": true
+      }
     },
-    "reference_reachable_count": 87,
+    "touch_destination": {
+      "camera": [
+        6,
+        254,
+        24,
+        15
+      ],
+      "hero": [
+        13,
+        3
+      ],
+      "speed": 1,
+      "error": 0,
+      "fault": 0,
+      "frame_matches_visible_lcd": true,
+      "nearest_goal_matches": true
+    },
+    "system_menu_order": [
+      "读入进度",
+      "存储进度",
+      "走路速度",
+      "结束游戏"
+    ],
+    "rapid_selected_from_third_system_item": true,
     "captures": {
-      "走路速度-系统菜单.png": "bd9c83b26d10091e09fdd59b840b44768e666eedd71fa1761d28b4ea60daa0f7",
-      "走路速度-档位选择.png": "354c698a3797e344528f892c8041b62b24a519ae9169bbada336830217544cfd"
-    }
+      "响应速度-系统菜单.png": "18d63df9bb1ce937e896d01ca3b06d893c4e411c883b65c41f03876d2f9242ab",
+      "响应速度-档位选择.png": "6fd71f2c043e57e14d0e81955b4f264ab84da72b6609c4426d5655ee4a1f1642",
+      "响应速度-寻路终点.png": "9e41667407063921302a72439d394e5cdbb7698d092f4c9ebafce9657084efb3"
+    },
+    "timing_scope": "Full original 9288S firmware under QEMU with debugger observation; includes debugger overhead, not hardware timings.",
+    "end_game_fourth_item_returns_title": true,
+    "application_exited_to_firmware": true
   },
   "full_game_verified": false,
-  "current_validation": "走路速度与寻路验证.json"
+  "current_validation": "响应速度优化验证.json"
 }

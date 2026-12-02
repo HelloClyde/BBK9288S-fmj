@@ -27,7 +27,7 @@ def verify(build, executable, sdk, qemu, report):
     syms = {p[7]: int(p[1], 16) for line in listing.splitlines()
             if len(p := line.split()) >= 8 and p[0].rstrip(':').isdigit()}
     fields=('GetScrWidth','GetScrHeight','SysBltFrame','GetSysCharWidth','GetSysCharHeight','SysPrintString',
-            'BeginPaint','EndPaint','InvalidateRect','SetInstantPaint','CheckInstantPaint','SetTimer','KillTimer')
+            'BeginPaint','EndPaint','InvalidateRect','SetInstantPaint','CheckInstantPaint','SetTimer','KillTimer','GetBrushColor')
     probe=build/'verification_gui_offsets.c'
     probe.write_text('#include "9288s_sdk.h"\n#include <stddef.h>\nunsigned int offsets[] = {'+
         ','.join(f'offsetof(T_GUI_RelocationTable,{name})' for name in fields)+
@@ -178,6 +178,7 @@ def verify(build, executable, sdk, qemu, report):
             assert not heap_live,'failed window creation leaked application buffers'
 
             def invoke(name, *args, handlers=None, call_stack=stack):
+                args=tuple(value&0xffffffff for value in args)
                 write(call_stack, struct.pack('<I', sentinel))
                 call = [0]*21
                 call[15], call[16], call[18] = 0x13579bdf, syms[name], call_stack
@@ -381,20 +382,47 @@ def verify(build, executable, sdk, qemu, report):
                 assert order.count('blit')==1 and order[-1]=='end'
                 invoke('present',handlers={invalidate:invalidated})
                 assert invalidations==[1]
+                for mode in (3,5):
+                    order.clear();write(syms['dirty'],b'\1')
+                    def read_after_frame(regs):
+                        assert order[-1]=='end';order.append('read');return 0xffffffff
+                    invoke('read_paged_message',0,title_event,mode,
+                           handlers={**paint_handlers,syms['restored_read_message']:read_after_frame})
+                    assert order.count('blit')==1 and order[-1]=='read'
                 write(canvas_address,b'\xff'*9600)
                 text=0x026c1000;write(text,b'\xb7\xfc\0')
                 glyph=bytearray(b'\xff'*(pitch*16));text_expected=bytearray(b'\xff'*9600)
                 for y in range(16):
                     for x in range(16):
-                        color=0 if (x*3+y*5)%7<3 else 3
-                        put(glyph,pitch,x,y,color);put(text_expected,60,12+x,20+y,color)
+                        color=0 if (x*3+y*5)%7<3 else 1+(x+y)%3
+                        put(glyph,pitch,x,y,color);put(text_expected,60,12+x,20+y,0 if not color else 3)
+                font_reads=[]
                 def draw_glyph(regs):
+                    font_reads.append(1)
                     assert r.read(regs[9],3)==b'\xb7\xfc\0'
                     address=struct.unpack('<I',r.read(regs[18]+4,4))[0]
                     write(address,glyph)
                 result=invoke('draw_text',1,12,20,text,0xffffffff,handlers={
                     font_width:lambda _:8,font_height:lambda _:16,print_string:draw_glyph})
                 assert result[4]==16 and read(canvas_address,9600)==text_expected,(width,height,'glyph pitch')
+                assert len(font_reads)==1
+                for left_text in (13,14,15,224,230,-2):
+                    write(canvas_address,b'\xff'*9600)
+                    cached_expected=bytearray(b'\xff'*9600)
+                    for y in range(16):
+                        for x in range(16):
+                            if 0<=left_text+x<240:
+                                color=0 if (x*3+y*5)%7<3 else 3
+                                put(cached_expected,60,left_text+x,20+y,color)
+                    invoke('draw_text',1,left_text,20,text,0xffffffff,handlers={
+                        font_width:lambda _:8,font_height:lambda _:16,print_string:draw_glyph})
+                    assert read(canvas_address,9600)==cached_expected,(width,height,'cached glyph',left_text)
+                assert len(font_reads)==1,'repeated glyph accessed firmware font service'
+                write(canvas_address,b'\xff'*9600);heap_fail[0]=True
+                invoke('draw_text',1,12,20,text,0xffffffff,handlers={
+                    font_width:lambda _:8,font_height:lambda _:17,print_string:draw_glyph})
+                assert not heap_fail[0] and len(font_reads)==2
+                assert read(canvas_address,9600)==text_expected,'glyph cache allocation failure fallback'
                 invoke('window_proc',0x1234,0x10,72,0)
                 assert r.read(0x02716d70,2)==struct.pack('<H',106 if rotated else 103)
                 write(syms['page_input'],struct.pack('<I',5))
@@ -404,6 +432,9 @@ def verify(build, executable, sdk, qemu, report):
                 geometry_checks.append(dict(width=width,height=height,pitch=pitch,rotated=rotated,
                                             full_frame_matches=True,glyph_matches=True,touch_matches=True,
                                             paint_blit_precedes_end_paint=True))
+            render_spec=importlib.util.spec_from_file_location('fumu_render_check',ROOT/'tools/verify_rendering.py')
+            rendering=importlib.util.module_from_spec(render_spec);render_spec.loader.exec_module(rendering)
+            rendering_checks=rendering.verify_rendering(invoke,read,write,syms,gui,slots)
             movement_spec=importlib.util.spec_from_file_location('fumu_movement_check',ROOT/'tools/verify_movement.py')
             movement=importlib.util.module_from_spec(movement_spec);movement_spec.loader.exec_module(movement)
             movement_checks=movement.verify_movement(invoke,read,write,syms,gui,services[2],slots,
@@ -443,6 +474,7 @@ def verify(build, executable, sdk, qemu, report):
                 payload_bytes=len(raw),bss_bytes=syms['__bss_end__']-syms['__bss_start__'],
                 bss_stored_in_file=False,
                 movement_checks=movement_checks,
+                rendering_checks=rendering_checks,
                 dynamic_memory_checks=dict(display_allocation_failure=True,
                     display_reopen_reuses_allocation=True,description_lazy_failure=True,
                     map_workspace_lazy_failure_and_release=True,heap_guards_intact=True,
@@ -461,6 +493,7 @@ def verify(build, executable, sdk, qemu, report):
                         'packed rotation and unaligned centering fallback',
                         'coalesced invalidation; one blit inside paint; clean frames do not redraw',
                         'visible LCD submission and restoration of both firmware paint modes',
+                        'dialog and map flush before waiting; cached fonts match at all alignments and clipping edges',
                         'untimed animation submits each dirty frame before waiting for its timer event',
                         'display allocation failure, bounded heap buffers and cleanup on failed window creation',
                         'single title key/tap reused without another OS message',

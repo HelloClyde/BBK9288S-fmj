@@ -50,10 +50,10 @@ unsigned int walking_speed_setting(unsigned int value)
 
 unsigned int walking_repeat_delay(void)
 {
-    return speed == FUMU_WALK_RAPID ? 12 : 40;
+    return speed == FUMU_WALK_RAPID ? 6 : 40;
 }
 
 unsigned int walking_step_interval(void)
 {
-    return speed == FUMU_WALK_RAPID ? 8 : 20;
+    return speed == FUMU_WALK_RAPID ? 4 : 20;
 }

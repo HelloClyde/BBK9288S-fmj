@@ -1,5 +1,6 @@
 #include "game/world/input.h"
 #include "game/app/internal.h"
+#include "game/world/movement.h"
 
 typedef struct
 {
@@ -30,8 +31,19 @@ void fumu_map_event_loop(const FumuGameHost *h)
         {
         case FUMU_EVENT_WALK:
             /* Faster movement must not accelerate NPC clocks or story timers. */
-            ws->held_key = (unsigned char)ws->event.key;
-            pending_event = (unsigned char)CALL(h, WALK_MAP_STEP, FUMU_TOKEN(&ws->held_key));
+            for (unsigned int step = 0; step < ((ws->event.key & FUMU_WALK_DOUBLE_STEP) ? 2u : 1u);
+                 ++step)
+            {
+                if (step && h->walking_speed &&
+                    !h->walking_speed(h->context, FUMU_WALK_CONTINUE_TICK))
+                    break;
+                unsigned char x = BYTE(h, 0x168d8), y = BYTE(h, 0x168d9);
+                ws->held_key = (unsigned char)ws->event.key;
+                pending_event = (unsigned char)CALL(h, WALK_MAP_STEP, FUMU_TOKEN(&ws->held_key));
+                if (pending_event || (x == BYTE(h, 0x168d8) && y == BYTE(h, 0x168d9)))
+                    break;
+            }
+            ws->held_key = 0;
             BYTE(h, 0x16b34) |= 0x60;
             break;
         case 0x11:
