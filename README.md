@@ -50,5 +50,6 @@ python -X utf8 tools/package_install.py
 - [构建与验证](docs/9288S构建.md) · [最新响应优化记录](docs/响应速度优化.md)
 - [源码结构](src/README.md) · [C 还原进度](docs/C还原进度.md) · [游戏主流程](docs/游戏主流程.md)
 - [触屏操作](docs/触屏操作.md) · [走路速度与寻路](docs/走路速度与寻路.md) · [人物存档修复](docs/人物存档顺序核查.md)
+- 相关工具：[bbk9288s-qemu](https://github.com/HelloClyde/bbk9288s-qemu) · [BBK9288S-600-BBasic](https://github.com/HelloClyde/BBK9288S-600-BBasic)
 
-游戏及资源来自 9288T 原版《伏魔记》。感谢原开发团队，以及 [BBK9288S-sdk](https://github.com/HelloClyde/BBK9288S-sdk)、[bbk9288s-qemu](https://github.com/HelloClyde/bbk9288s-qemu)、[llvm-s1c33](https://github.com/autch/llvm-s1c33) 和 [BBK9288S-600-BBasic](https://github.com/HelloClyde/BBK9288S-600-BBasic) 的维护者。
+游戏及资源来自 9288T 原版《伏魔记》。感谢原开发团队及 [llvm-s1c33](https://github.com/autch/llvm-s1c33) 的维护者。
