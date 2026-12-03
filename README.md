@@ -1,6 +1,6 @@
 # 伏魔记 · BBK9288S
 
-将 9288T 原版《伏魔记》还原为 C，并移植到 9288S。基于 [BBK9288S-sdk](https://github.com/HelloClyde/BBK9288S-sdk)，采用 240×160 横屏画面，兼容听说王 600。
+将 9288T 原版《伏魔记》还原为 C，并移植到 9288S。基于 [BBK9288S-sdk](https://github.com/HelloClyde/BBK9288S-sdk)，采用 240×160 横屏画面。
 
 398/398 个索引入口已恢复为高层 C，正式产物不包含原机器码。支持实体键、触屏对话与战斗、地图自动寻路和两档走路速度，兼容原存档并修复人物乱序存档丢失问题。
 
@@ -41,7 +41,7 @@ python -X utf8 build.py 'C:/path/to/原版伏魔记.exe'
 python -X utf8 tools/package_install.py
 ```
 
-输出程序、独立资源和 `dist/BBK9288S-fmj-9288S.zip` 安装包。V600 构建增加 `--target v600 -o dist/伏魔记-V600.exe`，安装时仍命名为 `伏魔记.exe`。
+输出程序、独立资源和 `dist/BBK9288S-fmj-9288S.zip` 安装包。
 
 ## 验证与文档
 
@@ -50,6 +50,6 @@ python -X utf8 tools/package_install.py
 - [构建与验证](docs/9288S构建.md) · [最新响应优化记录](docs/响应速度优化.md)
 - [源码结构](src/README.md) · [C 还原进度](docs/C还原进度.md) · [游戏主流程](docs/游戏主流程.md)
 - [触屏操作](docs/触屏操作.md) · [走路速度与寻路](docs/走路速度与寻路.md) · [人物存档修复](docs/人物存档顺序核查.md)
-- 相关工具：[bbk9288s-qemu](https://github.com/HelloClyde/bbk9288s-qemu) · [BBK9288S-600-BBasic](https://github.com/HelloClyde/BBK9288S-600-BBasic)
+- 相关工具：[bbk9288s-qemu](https://github.com/HelloClyde/bbk9288s-qemu)
 
 游戏及资源来自 9288T 原版《伏魔记》。感谢原开发团队及 [llvm-s1c33](https://github.com/autch/llvm-s1c33) 的维护者。
